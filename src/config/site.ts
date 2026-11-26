@@ -33,7 +33,7 @@ export const MAIN_NAV: NavItem[] = [
   },
 ]
 
-export const X_USERNAME = "@itzKashan2912"
+export const X_USERNAME = "@itzka_shan"
 export const GITHUB_USERNAME = "Kashan-2912"
 export const SOURCE_CODE_GITHUB_REPO = "Kashan-2912/modern-portfolio"
 export const SOURCE_CODE_GITHUB_URL = "https://github.com/Kashan-2912/modern-portfolio"

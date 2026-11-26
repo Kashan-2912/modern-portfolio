@@ -95,7 +95,7 @@ export function SiteFooter({
 
             <a
               className="flex items-center text-muted-foreground transition-[color] hover:text-foreground"
-              href="https://x.com/itzKashan2912"
+              href="https://x.com/itzka_shan"
               target="_blank"
               rel="noopener noreferrer"
             >
