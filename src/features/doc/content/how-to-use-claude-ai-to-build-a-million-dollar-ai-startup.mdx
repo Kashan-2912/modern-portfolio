@@ -1,0 +1,375 @@
+---
+title: "How to Use Claude AI to Build a $1M AI Startup"
+description: "A practical playbook for using Claude AI to find a niche, ship an MVP with Claude Code, protect your margins, and win AI search (AEO) on the way to $1M ARR."
+image: /blogs/how-to-use-claude-ai-to-build-a-million-dollar-ai-startup.jpg
+category: growth
+createdAt: 2026-11-28
+updatedAt: 2026-11-28
+new: true
+---
+
+Every week another founder posts a screenshot of an AI product that went from zero to seven figures. What those threads rarely show is the boring part: the hundreds of buyer conversations, the pricing mistakes, and the slow work of getting recommended when customers ask ChatGPT, Claude, Gemini, or Perplexity which tool to use.
+
+Claude can't hand you a million-dollar company. What it can do is compress months of research, engineering, and content work into weeks, which matters a lot when you're a team of one or two.
+
+This guide walks through the full loop: finding what buyers actually ask, building the product with Claude Code, keeping inference costs under control, and the part most founders skip, **Answer Engine Optimization (AEO)**, so AI assistants actually recommend you.
+
+---
+
+## Can You Build a Million-Dollar AI Startup Using Claude?
+
+**Yes, but Claude is leverage, not the business.** A solo founder or small team can use Claude to research a market, write and review most of the code, draft content, and analyze customer feedback. Reaching $1M in annual recurring revenue still depends on solving a painful problem for a specific buyer, pricing for healthy margins, and building distribution. Increasingly, that distribution runs through AI assistants, not just Google.
+
+The founders who win treat Claude as a tireless analyst, engineer, and editor working inside a system they control. The ones who lose ask it to "build a startup" and ship whatever comes back.
+
+---
+
+## What Does $1M ARR Actually Look Like?
+
+Before writing a line of code, make the target concrete. $1M ARR is about **$83,300 in monthly recurring revenue**. Here's how that breaks down at different price points:
+
+| Price Point | Customers Needed for $1M ARR | Typical Buyer | Main Go-To-Market Motion |
+| :--- | :--- | :--- | :--- |
+| **$19 / month** | ~4,390 | Prosumers, freelancers | Content, SEO, AEO, communities |
+| **$49 / month** | ~1,700 | Solo operators, small teams | Content, AEO, product-led growth |
+| **$199 / month** | ~420 | SMB teams | AEO, comparisons, light sales |
+| **$999 / month** | ~84 | Mid-market | Founder-led sales, case studies |
+| **$5,000 / month** | ~17 | Enterprise | Outbound, partnerships |
+
+The lower your price, the more your growth depends on being discovered without a sales call. That's exactly where AI search has started to matter.
+
+---
+
+## Step 1: Use Claude to Find What Buyers Actually Ask
+
+Most founders do keyword research in Google tools and stop there. But buyers increasingly describe their problem to an AI assistant in full sentences, with context about budget, team size, and stack. Those prompts look very different from a three-word Google query.
+
+### Pull questions from real conversations
+
+Gather raw material where buyers speak in their own words:
+
+- Sales and discovery call transcripts
+- Support tickets and onboarding emails
+- Reddit threads, Hacker News comments, and niche Discord or Slack communities
+- Competitor reviews on G2 and Capterra (especially the 2 and 3 star ones)
+
+Paste this material into Claude (or upload it as files in a Project) and ask it to extract and cluster the questions:
+
+```txt
+You are a B2B market researcher. Below are 60 support tickets and 15 call transcripts.
+
+1. Extract every distinct question or problem the buyer describes.
+2. Rewrite each one the way a buyer would type it into ChatGPT or Claude,
+   using plain language, not industry jargon.
+3. Tag each question with: persona, budget range, company size,
+   country (if mentioned), and use case.
+4. Group them into clusters and rank clusters by how often they appear.
+5. Flag questions where the buyer mentions a competitor or a workaround.
+
+Return a markdown table.
+```
+
+### Test jargon against buyer language
+
+Ask Claude to generate two versions of each question: one using your industry's jargon and one using the words a non-expert buyer would use. You'll often find that you've been writing your landing page for people who already understand the category, while most buyers don't.
+
+### Split prompts by persona, budget, country, and use case
+
+A "best invoicing tool" question from a freelancer in Germany with a $10 budget gets a different AI answer than the same question from a US agency with 40 employees. Build your prompt set as a matrix, not a list:
+
+| Prompt Type | Example |
+| :--- | :--- |
+| **Best X** | "What's the best AI tool to summarize sales calls for a 5-person agency?" |
+| **X vs Y** | "Gong vs Fathom for a small team on a tight budget?" |
+| **Alternatives** | "Cheaper alternatives to Gong for startups?" |
+| **Pricing** | "How much does an AI call recorder cost per seat?" |
+| **Problem-first** | "How do I stop forgetting what clients said on calls?" |
+
+<Callout>
+  **Keep branded prompts separate.** Questions that include your product name ("Is [YourTool] good?") tell you nothing about discovery, because the buyer already knows you. Track them in a separate bucket and use them to catch wrong prices and invented features instead.
+</Callout>
+
+---
+
+## Step 2: Validate the Gap Before You Build
+
+Once you have a few hundred buyer questions, run them through the assistants your buyers actually use and look for three patterns:
+
+1. **Questions where nobody gets recommended.** The assistant gives generic advice and names no tools. That's an open lane.
+2. **Questions where the same 2 or 3 competitors always win.** That's a crowded lane unless you have a sharp angle.
+3. **Questions where the recommended tools don't really fit.** The AI suggests enterprise software for a solo founder's question. That's a positioning gap.
+
+You can automate a first pass with the Claude API. This TypeScript script runs your question set and logs which brands are mentioned in each answer:
+
+```ts
+import Anthropic from "@anthropic-ai/sdk"
+import { writeFileSync } from "node:fs"
+
+const client = new Anthropic() // reads ANTHROPIC_API_KEY from env
+
+const questions = [
+  "What's the best AI tool to summarize sales calls for a 5-person agency?",
+  "Cheaper alternatives to Gong for startups?",
+  "How do I stop forgetting what clients said on calls?",
+]
+
+const brands = ["Gong", "Fathom", "Otter", "Fireflies", "YourTool"]
+
+const results = []
+
+for (const question of questions) {
+  const response = await client.messages.create({
+    model: process.env.CLAUDE_MODEL!, // set to a current model from the docs
+    max_tokens: 1024,
+    messages: [{ role: "user", content: question }],
+  })
+
+  const text = response.content
+    .filter((block) => block.type === "text")
+    .map((block) => block.text)
+    .join("\n")
+
+  results.push({
+    question,
+    mentioned: brands.filter((b) => text.toLowerCase().includes(b.toLowerCase())),
+    recommendedNone: brands.every((b) => !text.toLowerCase().includes(b.toLowerCase())),
+    answer: text,
+  })
+}
+
+writeFileSync("discovery-run.json", JSON.stringify(results, null, 2))
+```
+
+<Callout>
+  **API answers are not the same as app answers.** The consumer apps for ChatGPT, Claude, Gemini, and Perplexity use web search, memory, location, and system prompts that a raw API call doesn't. Use the API for cheap, repeatable sweeps, then spot-check the important questions in the real apps, ideally from the countries you sell in.
+</Callout>
+
+---
+
+## Step 3: Build the MVP with Claude Code
+
+Once you know the gap, speed matters. [Claude Code](https://code.claude.com/docs/en/overview) is Anthropic's agentic coding tool that runs in your terminal and IDE, reads your codebase, edits files, and runs commands. Used well, it lets one developer ship what used to take a small team.
+
+### Set up the project so Claude understands it
+
+Create a `CLAUDE.md` file in your repo root. Claude Code reads it at the start of each session, so it's the right place for your stack, conventions, and rules:
+
+```md
+# Project: CallBrief (AI call summaries for small agencies)
+
+## Stack
+- Next.js App Router, TypeScript, Tailwind CSS
+- Postgres via Drizzle ORM
+- Stripe for billing, Clerk for auth
+
+## Rules
+- Server Components by default; add "use client" only for interactivity
+- All DB access goes through /src/server/db
+- Every new API route needs a Zod schema and a test
+- Never commit secrets; read config from env
+```
+
+If you're unsure where the server and client boundary should sit, our guide on [Server Components vs Client Components in Next.js](/blog/server-components-vs-client-components-nextjs) covers the mental model that keeps AI-generated code from sprinkling `"use client"` everywhere.
+
+### A workflow that holds up in production
+
+1. **Plan first.** Ask Claude Code to propose a plan and list the files it will touch before it writes anything. Push back on the plan, not the diff.
+2. **Work in small slices.** One feature, one branch, one pull request. Large "build the whole app" prompts produce code nobody understands.
+3. **Make tests the contract.** Have Claude write failing tests from your spec, then implement until they pass.
+4. **Review everything.** Read every diff like it came from a fast junior engineer who never gets tired but sometimes guesses.
+5. **Connect real tools.** Through the [Model Context Protocol (MCP)](https://modelcontextprotocol.io), Claude can work with your database, issue tracker, or browser, which reduces copy-pasting and guesswork.
+
+For multi-step automations around your product, such as onboarding flows or lead enrichment, see [Building Autonomous AI Agents with Next.js and n8n](/blog/building-autonomous-ai-agents-nextjs-n8n).
+
+---
+
+## Step 4: Protect Your Margins from Day One
+
+AI startups can grow revenue fast and still lose money on every customer. Inference is a variable cost, so every heavy user is also a heavy expense.
+
+Three Claude features make a real difference:
+
+- **[Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching):** If every request repeats the same long system prompt, documentation, or examples, caching that prefix cuts the cost and latency of repeated input tokens.
+- **[Message Batches API](https://platform.claude.com/docs/en/build-with-claude/batch-processing):** For work that doesn't need an instant answer (nightly reports, bulk classification, re-summarizing old records), batch processing runs asynchronously at a significant discount compared to standard calls.
+- **Model routing:** Send simple tasks (classification, extraction, short replies) to a smaller, cheaper model and reserve the most capable model for hard reasoning. Check current options on [Claude's pricing page](https://claude.com/pricing).
+
+Here's an illustrative example for a $49/month product where each customer triggers about 300 AI tasks per month:
+
+| Cost Line | Naive Setup | Optimized Setup |
+| :--- | :--- | :--- |
+| **Revenue per customer** | $49.00 | $49.00 |
+| **Inference cost** | $18.00 (top model for everything, no caching) | $5.50 (routing + caching + batching) |
+| **Hosting, auth, email, payments** | $4.00 | $4.00 |
+| **Gross margin** | **55%** | **81%** |
+
+The numbers will differ for your product, but the lesson holds: design for unit economics before you have 1,000 customers, not after. Hosting choices matter too, as we covered in [Vercel vs Cloudflare free tier](/blog/vercel-vs-cloudflare-free-tier-comparison).
+
+---
+
+## Step 5: Win AI Search with an AEO Playbook
+
+This is where most AI startups stall. The product works, but when a buyer asks an assistant "what's the best tool for X?", someone else gets named.
+
+**Answer Engine Optimization (AEO)** is the practice of making your product the one AI assistants mention, cite, and recommend. It overlaps with SEO but adds new work. Here's the full checklist, and how Claude helps with each part.
+
+### 5.1 Measure visibility properly
+
+- **Run hundreds of questions** across ChatGPT, Claude, Gemini, Perplexity, and Google's AI features.
+- **Test different countries**, because answers change by location.
+- **Rerun everything regularly.** Models, search indexes, and competitors all change.
+- **Track three things separately:** mentions (you're named), citations (your URL is linked), and recommendations (you're suggested as the answer). A citation without a recommendation means the AI trusts your page but not your product.
+- **Record position**, not just presence. Being the fifth tool in a list is very different from being the first.
+- **Calculate share of voice** against every competitor, and watch for competitors you weren't tracking.
+
+Claude is useful here as an analyst: feed it a batch of raw answers and ask it to label each one for mentions, citations, recommendations, position, and sentiment, then summarize changes since the last run.
+
+### 5.2 Find out who AI trusts, and why
+
+- **Save every URL that AI answers cite.**
+- **Identify the domains that dominate citations** in your niche. Often it's a handful of "best X tools" listicles, a few Reddit threads, and a YouTube video or two.
+- **Ask why.** Paste a dominating page into Claude next to yours and ask it to compare structure, specificity, freshness, and evidence. The gaps are usually obvious: they have real pricing tables, dated updates, and direct answers; you have marketing copy.
+- **Get into the lists AI keeps quoting.** Email the authors with something genuinely useful, such as accurate pricing, a free account, or original data. Expect a low reply rate and send anyway.
+
+### 5.3 Fix your technical foundation
+
+AI crawlers can't recommend what they can't read. Check these:
+
+- **robots.txt and Cloudflare bot settings.** Make sure you aren't accidentally blocking the crawlers you want. Each provider documents its own user agents, including [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) and [OpenAI](https://developers.openai.com/api/docs/bots).
+- **Content that works without JavaScript.** If your pricing and feature list only appear after client-side rendering, some crawlers will see an empty page.
+- **Server logs.** Look for AI bot activity to confirm crawlers are reaching your key pages.
+- **Indexing hygiene.** Fix broken canonicals, redirect chains, and dead URLs. Our [Next.js App Router SEO guide](/blog/nextjs-app-router-seo-metadata-sitemap-robots) covers metadata, sitemaps, and robots configuration.
+- **Crawler-readable pricing.** Put plan names, prices, and limits in plain HTML text, not only inside images or interactive toggles.
+
+A simple robots configuration that allows the main AI search and assistant crawlers looks like this (verify current user agent names in each provider's docs before shipping):
+
+```txt
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+Sitemap: https://yourdomain.com/sitemap.xml
+```
+
+### 5.4 Publish content AI wants to cite
+
+- **Build pages around real buyer questions**, using the question as a heading and a direct answer in the first two or three sentences underneath. (This article follows that format.)
+- **Write honest competitor comparisons.** Say where the competitor is better. AI assistants and buyers both trust balanced pages more than sales pitches.
+- **Publish original benchmarks and research.** Data nobody else has is the strongest reason for an AI to cite you.
+- **Keep prices, features, and integrations current.** Outdated pages get cited with outdated facts.
+- **Fix pages that get cited without recommending you.** If AI quotes your blog post but recommends a competitor, the post is missing a clear path to your product.
+
+Claude speeds up the writing, but the facts, numbers, and opinions need to come from you. Generic AI-written content is exactly what assistants learn to skip.
+
+### 5.5 Clean up your reputation across the web
+
+- **Make your company description consistent** on your site, LinkedIn, Crunchbase, G2, Capterra, GitHub, and Product Hunt.
+- **Check review sites and directories for outdated information**, such as old pricing or retired features.
+- **Watch for Reddit threads and YouTube videos** that show up in AI answers, and participate honestly where it makes sense.
+- **Catch confusion with other companies.** If an assistant mixes you up with a similarly named product, clarify your name, category, and founding details everywhere.
+- **Trace wrong AI claims back to their source**, then ask that site to correct it.
+
+### 5.6 Connect it to revenue
+
+Track AI referrals, signups, and demos in your analytics (GA4, PostHog) so you can prioritize the gaps that cost you real customers instead of chasing vanity mentions. Then write the fixes, ship them, and rerun the original questions to see what changed.
+
+---
+
+## Step 6: If You Sell a Developer Tool, Make It Agent-Ready
+
+Developers increasingly let coding agents pick libraries and write the integration. If an agent can't install your SDK from your docs, you lose the deal without ever knowing it existed.
+
+- **Ask coding agents for recommendations** in your category and see whether you come up.
+- **Test whether an agent can install and use your SDK** using only your documentation, in Claude Code, Cursor, and other agents.
+- **Find outdated code examples** that agents keep copying, along with deprecated API calls and wrong package versions.
+- **Make authentication and setup steps explicit**, in plain text, with copyable commands.
+- **Publish an `llms.txt` file** following the [llms.txt proposal](https://llmstxt.org/) so agents can find your key docs quickly. (This site serves one at [/llms.txt](/llms.txt).)
+- **Run real tasks end to end** and note exactly where agents get stuck. Fix the docs and test again after every major release.
+
+If your product is an API or scraper, marketplaces with built-in MCP access can also handle agent discovery for you, as we explored in [How Much Can Developers Earn from Apify Actors?](/blog/how-much-can-developers-earn-from-apify-actors).
+
+---
+
+## The Tool Stack You'll Need
+
+Doing AEO and growth in-house is possible, but it isn't free. Here's what a serious setup usually includes:
+
+| Category | Tools |
+| :--- | :--- |
+| **Model access** | Anthropic, OpenAI, and Google APIs |
+| **Consumer app testing** | Real app accounts, plus location-specific infrastructure for country testing |
+| **SERP data** | DataForSEO, SerpAPI |
+| **Crawling and audits** | Screaming Frog |
+| **Backlinks and keywords** | Ahrefs, Semrush |
+| **Product analytics** | GA4, PostHog |
+| **Search platforms** | Google Search Console, Bing Webmaster Tools |
+| **Data storage** | A database for thousands of prompts, answers, and citations over time |
+| **People** | Writers, engineers, and someone to own the whole loop |
+
+Whether you build this yourself or pay for an AEO platform depends on your time and budget. Either way, someone has to own it, because the work never ends.
+
+---
+
+## A Weekly Operating Rhythm for Solo Founders
+
+| Day | Focus | How Claude Helps |
+| :--- | :--- | :--- |
+| **Monday** | Review last week's metrics and AI visibility run | Summarizes changes in mentions, citations, and share of voice |
+| **Tuesday** | Ship product improvements | Claude Code plans, implements, and tests features |
+| **Wednesday** | Customer conversations | Extracts new questions and objections from call notes |
+| **Thursday** | Content and comparison pages | Drafts from your outline, data, and opinions; you edit |
+| **Friday** | Technical and reputation fixes | Audits pages, finds outdated claims, drafts outreach emails |
+
+---
+
+## Common Mistakes That Kill AI Startups
+
+- **Building a thin wrapper.** If a buyer can get the same result by pasting a prompt into Claude, you don't have a product. Own a workflow, data, or integration.
+- **Ignoring margins.** Unlimited plans on top of expensive models can bankrupt you right as you grow.
+- **Shipping unreviewed code.** AI-written bugs are still your bugs, and your customers' data is still your responsibility.
+- **Publishing generic content.** Pages with no original facts don't get cited by AI or trusted by buyers.
+- **Measuring AEO once.** A single snapshot is noise. Trends over weeks are signal.
+
+---
+
+## Frequently Asked Questions
+
+### Is Claude good for building an AI startup?
+Yes. Claude is strong at long-context analysis, coding through Claude Code, and careful writing, which covers most of the early work in a startup: research, product, and content. Many founders use several models, so pick based on the task and your testing rather than brand loyalty.
+
+### How much does it cost to build an AI startup with Claude?
+A solo founder can start with a Claude subscription for research and coding, plus pay-as-you-go API costs for the product itself. Your biggest ongoing cost is usually inference at scale, which is why caching, batching, and routing simple tasks to smaller models matter from day one.
+
+### Can a solo founder reach $1M ARR with AI tools?
+It's possible, and more common than it used to be, but it's still rare. AI tools reduce the cost of building and content, not the need for a clear buyer, a painful problem, and reliable distribution.
+
+### What is AEO and how is it different from SEO?
+SEO focuses on ranking in search engine results. AEO (Answer Engine Optimization) focuses on getting mentioned, cited, and recommended inside AI-generated answers from tools like ChatGPT, Claude, Gemini, Perplexity, and Google's AI features. Good SEO helps AEO, but AEO also requires tracking AI answers directly and managing your reputation on the sites AI cites.
+
+### Should I allow AI crawlers on my website?
+If you want AI assistants to recommend you, you generally need their search and user-triggered crawlers to reach your public pages. You can still block training-focused crawlers if you prefer. Review each provider's documentation and decide per crawler instead of blocking everything.
+
+---
+
+## Final Thoughts
+
+Claude makes it realistic for a very small team to research, build, and market a serious AI product. But the startups that reach $1M ARR aren't the ones with the cleverest prompts. They're the ones that listen to buyers, protect their margins, and do the unglamorous, repeated work of showing up when customers ask an AI for help.
+
+Start with the questions your buyers actually ask. Everything else follows from that.
+
+*Building an AI product or working on AEO for your startup? Connect with me on [X (@itzka_shan)](https://x.com/itzka_shan) or check out my open-source projects on [GitHub](https://github.com/Kashan-2912).*
