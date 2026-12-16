@@ -28,6 +28,26 @@ export function GitHubContributionGraph({
 }) {
   const data = use(contributions)
 
+  if (data.length === 0) {
+    return (
+      <div className="px-4 py-3 text-sm text-muted-foreground">
+        View recent contributions on{" "}
+        <a
+          className="font-medium text-foreground underline underline-offset-4"
+          href={addQueryParams(
+            `https://github.com/${GITHUB_USERNAME}`,
+            UTM_PARAMS
+          )}
+          target="_blank"
+          rel="noopener"
+        >
+          GitHub
+        </a>
+        .
+      </div>
+    )
+  }
+
   return (
     <ContributionGraph
       className="mx-auto py-2"
