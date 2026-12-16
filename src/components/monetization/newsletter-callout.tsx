@@ -15,9 +15,12 @@ export interface NewsletterCalloutProps {
   className?: string
 }
 
+const DEFAULT_SERVICE_NOTE =
+  "Need a 0-1 SaaS MVP, autonomous AI agent, or technical SEO/AEO audit?"
+
 /**
  * Restrained end-of-article / landing card linking to "The Art of Visibility" newsletter
- * and, when relevant, a 30-min Calendly architecture call with an anticlockwise orange edge glow.
+ * and a 30-min Calendly architecture call with an anticlockwise orange edge glow.
  */
 export function NewsletterCallout({
   context,
@@ -27,6 +30,7 @@ export function NewsletterCallout({
   className,
 }: NewsletterCalloutProps) {
   const pathname = usePathname()
+  const resolvedServiceNote = serviceNote ?? DEFAULT_SERVICE_NOTE
 
   const card = (
     <div className="newsletter-glow-shell">
@@ -65,32 +69,30 @@ export function NewsletterCallout({
           </a>
         </div>
 
-        {serviceNote && (
-          <div className="mt-4 flex flex-col items-start gap-2 border-t border-edge pt-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-            <p className="min-w-0 text-xs leading-relaxed text-muted-foreground">
-              {serviceNote}
-            </p>
-            <a
-              href={CALENDLY.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                trackEvent({
-                  name: "service_cta_click",
-                  properties: {
-                    service: serviceSlug ?? "architecture_call",
-                    page: pathname || "/",
-                  },
-                })
-              }}
-              className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-medium whitespace-nowrap text-foreground underline decoration-edge underline-offset-4 transition-colors hover:decoration-foreground"
-            >
-              <CalendarIcon className="size-3.5 shrink-0 text-muted-foreground" />
-              <span>{CALENDLY.label}</span>
-              <ArrowUpRightIcon className="size-3.5 shrink-0 text-muted-foreground" />
-            </a>
-          </div>
-        )}
+        <div className="mt-4 flex flex-col items-start gap-2 border-t border-edge pt-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <p className="min-w-0 text-xs leading-relaxed text-muted-foreground">
+            {resolvedServiceNote}
+          </p>
+          <a
+            href={CALENDLY.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => {
+              trackEvent({
+                name: "service_cta_click",
+                properties: {
+                  service: serviceSlug ?? "architecture_call",
+                  page: pathname || "/",
+                },
+              })
+            }}
+            className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-medium whitespace-nowrap text-foreground underline decoration-edge underline-offset-4 transition-colors hover:decoration-foreground"
+          >
+            <CalendarIcon className="size-3.5 shrink-0 text-muted-foreground" />
+            <span>{CALENDLY.label}</span>
+            <ArrowUpRightIcon className="size-3.5 shrink-0 text-muted-foreground" />
+          </a>
+        </div>
       </div>
     </div>
   )
@@ -99,7 +101,7 @@ export function NewsletterCallout({
     <aside
       className={cn(
         "not-prose",
-        showTopDivider ? "mt-8 border-t border-edge pt-8" : "mt-0",
+        showTopDivider ? "mt-8 border-t border-edge pt-8 pb-2" : "my-0",
         className
       )}
     >

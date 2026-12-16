@@ -283,7 +283,7 @@ export default async function Page({
         />
       </div>
 
-      <Prose className="px-4">
+      <Prose className="px-4 pb-8">
         <h1 className="screen-line-after text-3xl font-semibold tracking-tight">
           {doc.metadata.title}
         </h1>
@@ -334,7 +334,7 @@ export default async function Page({
       {relatedDocs.length > 0 && (
         <section
           aria-labelledby="related-articles-heading"
-          className="screen-line-before px-4 py-6"
+          className="screen-line-before px-4 py-8"
         >
           <h2
             id="related-articles-heading"
