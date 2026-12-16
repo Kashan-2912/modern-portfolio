@@ -1,6 +1,6 @@
 ---
 title: "Vercel vs Cloudflare Free Tier (2027 Data-Driven Comparison)"
-description: "A side-by-side 2027 look at Vercel and Cloudflare free plans, covering bandwidth caps, Worker memory limits, latency benchmarks, and an interactive threshold calculator."
+description: "Side-by-side 2027 comparison of Vercel and Cloudflare free plans: bandwidth limits, Worker memory caps, latency benchmarks, and an interactive calculator."
 image: /blogs/vercel-vs-cloudflare-free-tier-comparison.jpg
 imageAlt: "Matte black pyramid and matte orange cloud sculpture each tagged with a $0 paper label on warm cream paper"
 imageCaption: "Both platforms start at $0, but edge bandwidth, build minutes, and Worker memory caps diverge quickly under real traffic."
@@ -17,7 +17,29 @@ Both Vercel and Cloudflare offer generous free tiers that let developers ship st
 2. **How does raw performance compare under load?**  
 3. **Which feature set aligns with a typical Next.js or Cloudflare Worker workflow?**
 
-Below is a data‑driven breakdown that uses publicly available metrics, a small benchmark suite, and a few real‑world code samples.
+Below is a data-driven breakdown that uses publicly available metrics, a small benchmark suite, and a few real-world code samples.
+
+<EditorialResourceBox
+  variant="tldr"
+  title="TL;DR: Pick Hosting by Bottleneck (or Move Stateful Workers)"
+  subtitle="Choose Vercel for full Next.js SSR, Cloudflare for 500 GB+ bandwidth, or Railway when serverless timeouts block you."
+>
+  <EditorialResourceItem
+    id="railway"
+    placement="tldr_top"
+    title="Railway (For Always-On Workers & WebSockets)"
+    tag="No 60s Timeout"
+    note="When scrapers, n8n, or long-running AI agents exceed 30s-60s serverless caps, run stateful containers here."
+    ctaLabel="Try Railway"
+  />
+  <EditorialResourceItem
+    title="Next.js App Router SEO Checklist"
+    tag="Internal Guide"
+    note="Pair Vercel or Cloudflare hosting with clean canonicals, metadata, sitemaps, and robots hygiene."
+    href="/blog/nextjs-app-router-seo-metadata-sitemap-robots"
+    ctaLabel="Read checklist"
+  />
+</EditorialResourceBox>
 
 ## Table of limits (2027 reference)
 
@@ -192,7 +214,7 @@ Pick the platform that matches your workload’s bottleneck, and you’ll stay w
 
 ## When Serverless Free Tiers Stop Fitting
 
-Neither Vercel Free nor Cloudflare Workers Free is designed for persistent WebSockets, long-running background scrapers, Dockerized n8n instances, or jobs exceeding 30–60 seconds. When you hit those boundaries, moving stateful workers to a usage-based container platform such as <AffiliateLink id="railway" placement="vercel_cloudflare_post">Railway</AffiliateLink> alongside Cloudflare in front of your static edge keeps infrastructure predictable without paying for enterprise serverless plans.
+Neither Vercel Free nor Cloudflare Workers Free is designed for persistent WebSockets, long-running background scrapers, Dockerized n8n instances, or jobs exceeding 30–60 seconds. When you hit those boundaries, moving stateful workers to a usage-based container platform such as Railway (linked in the TL;DR card above) alongside Cloudflare in front of your static edge keeps infrastructure predictable without paying for enterprise serverless plans.
 
 ## Frequently Asked Questions
 

@@ -1,8 +1,10 @@
 ---
 title: "itzkashan.dev Portfolio: Full Stack Developer Site & Blog"
 description: "Personal portfolio of M. Kashan Ashraf (itzkashan.dev): a minimal full stack developer site and blog built with Next.js 16, TypeScript, and Tailwind CSS v4."
+image: /project-showcase/portfolio-showcase.png
+imageAlt: "itzkashan.dev monochrome blueprint Next.js 16 developer portfolio and blog showcase"
 createdAt: "2026-03-13"
-updatedAt: "2026-08-04"
+updatedAt: "2026-12-16"
 ---
 
 ## What Makes This Different
@@ -47,7 +49,7 @@ This isn't a template. It's a **hand-crafted, performance-obsessed** portfolio b
 | **Markdown** | react-markdown, remark-gfm, rehype-pretty-code (Shiki) |
 | **Animation** | Motion (Framer Motion), react-fast-marquee |
 | **State** | Jotai, nuqs (URL state) |
-| **Analytics** | PostHog, OpenPanel |
+| **Analytics** | PostHog, Vercel Analytics, GA4, SimpleAnalytics |
 | **Fonts** | Geist Sans & Geist Mono |
 | **SEO** | JSON-LD (schema-dts), RSS feed, OG images, sitemap |
 | **Deploy** | Vercel |
@@ -92,6 +94,19 @@ All content is data-driven — edit TypeScript files, not components:
 | Certifications | `certifications.ts` |
 | Blog posts | `content/blog/*.mdx` |
 | Project pages | `content/projects/*.mdx` |
+
+---
+
+## Frequently Asked Questions
+
+### How is content structured inside the itzkashan.dev portfolio?
+Structured sections live in typed TypeScript data files, while deep technical guides and project case studies are authored in MDX files compiled statically via `next-mdx-remote`.
+
+### What SEO and AEO features are built into this Next.js 16 portfolio?
+The site enforces canonical URLs, automated XML sitemaps, `SoftwareApplication`/`BlogPosting`/`FAQPage`/`Person` JSON-LD schemas, explicit AI crawler rules in `robots.ts`, and `X-Robots-Tag: noindex, follow` headers on raw `.txt`/`.md` exports.
+
+### Does the portfolio support full dark and light themes?
+Yes. Every border, crosshatch separator, code block, and surface adapts cleanly across light and dark modes via CSS custom properties.
 
 ---
 

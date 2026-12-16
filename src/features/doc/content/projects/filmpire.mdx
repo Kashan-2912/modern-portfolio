@@ -1,56 +1,62 @@
 ---
-title: "Filmpire — Movie Search Application"
-description: "A sleek movie search application for discovering movies with instant search, visual grid layout, and poster artwork from the OMDB API."
+title: "Filmpire: Movie Discovery & Search App"
+description: "Responsive movie discovery web app built with React, Redux, and Material UI using live TMDB and OMDB film metadata, filters, and search."
+image: /project-showcase/filmpire-showcase.png
+imageAlt: "Filmpire movie discovery web application grid showing searchable film cards and metadata"
 createdAt: "2023-04-01"
+updatedAt: "2026-12-16"
 ---
 
-## Overview
+## Project Overview
 
-Filmpire is your personal movie discovery engine. It allows you to easily search for any movie and instantly see its details — release year, media type, and original poster artwork. Opens with a default showcase so you can get started immediately.
-
----
-
-## Features
-
-- **Instant Search** — Type any movie name and get instant results
-- **Visual Grid** — Aesthetic, responsive grid layout with movie posters, titles, and release years
-- **Default Showcase** — Opens with pre-loaded movie results (no empty screen)
-- **Fallback Imagery** — Clean placeholder images when official posters aren't available
+**Filmpire** is a responsive movie discovery application designed around fast browse-and-search flows. Instead of greeting visitors with a blank search input, Filmpire hydrates immediately with curated film showcases and lets users filter titles, explore cast and release details, and paginate smoothly across large catalogs.
 
 ---
 
-## Tech Stack
+## Key Features
 
-- **Frontend**: React 18 (Create React App)
-- **Styling**: Custom Vanilla CSS — responsive glassmorphism and grid-based interface
-- **API**: Browser native `fetch` to OMDB API
-- **State**: React Hooks (`useState`, `useEffect`)
-
----
-
-## Core Components
-
-- **`App.js`** — The brain of the application. Stores search term and movies array state. Handles async fetch requests and conditionally renders movie grid or "No movies found" fallback.
-- **`MovieCard.jsx`** — Presentational component. Outputs poster image, type, title, and release year for each movie in the CSS grid.
+- **Instant Search & Category Filtering**: Query films quickly with debounced search state, genre filters, and responsive grid pagination.
+- **Pre-Loaded Showcase View**: Opens directly into popular and curated titles with poster artwork, release dates, and runtime metadata.
+- **Centralized Client State**: Uses **Redux** state management to coordinate active queries, selected categories, pagination pages, and loading indicators cleanly across components.
+- **Resilient Media Fallbacks**: Handles missing upstream poster URLs gracefully so cards retain aligned dimensions on mobile and desktop viewports.
 
 ---
 
-## Getting Started
+## Architecture and Stack
 
-```bash
-cd filmpire
-npm install
-npm start
-```
+| Component | Technology | Responsibility |
+| :--- | :--- | :--- |
+| **UI Library** | React | Declarative card grids, detail views, and search bars |
+| **State Layer** | Redux Toolkit / JavaScript | Predictable async API state, category slices, and pagination |
+| **Design System** | Material UI & Responsive CSS | Accessible component primitives, drawers, and adaptive grids |
+| **Film Metadata** | TMDB / OMDB APIs | Live title search, popularity feeds, ratings, and artwork URLs |
 
-### Environment Variables
+---
 
-```env
-REACT_APP_API_URL="https://www.omdbapi.com?apikey=[YOUR_API_KEY]"
-```
+## Engineering Takeaways
+
+Building Filmpire highlighted two core frontend patterns for media-heavy web apps: debouncing search inputs so typing a full film title fires one clean request instead of ten, and locking card aspect ratios upfront to eliminate cumulative layout shift (CLS) as poster images stream in.
+
+---
+
+## Frequently Asked Questions
+
+### Which movie API powers Filmpire?
+Filmpire integrates live film catalog data, genres, and poster metadata from TMDB and OMDB REST endpoints.
+
+### How does Filmpire manage application and search state?
+Search terms, active genre filters, and paginated catalog slices are managed centrally with Redux so nested UI components stay synchronized.
+
+### Where can I test the live version or source code?
+Both the hosted Netlify app and the full React repository on GitHub are linked below.
 
 ---
 
 ## Links
 
-- [GitHub](https://github.com/Kashan-2912/filmpire)
+- [Live Demo](https://filmpire-movies-app.netlify.app/)
+- [GitHub Repository](https://github.com/Kashan-2912/Filmpire-Movie-App)
+
+<NewsletterCallout
+  context="Follow The Art of Visibility for practical frontend engineering, Next.js upgrades, and SaaS architecture notes."
+/>

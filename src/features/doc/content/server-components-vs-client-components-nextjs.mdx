@@ -1,7 +1,8 @@
 ---
 title: Server Components vs Client Components in Next.js - When to Use Each
-description: Still sprinkling "use client" everywhere? Here's a clear mental model for Server vs Client Components in the Next.js App Router, and how choosing correctly keeps your apps fast and maintainable.
+description: Clear mental model for Server vs Client Components in Next.js App Router, reducing JS bundle size while keeping interactive islands fast.
 image: https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop
+imageAlt: Code editor displaying TypeScript and React Server Components boundaries in Next.js App Router
 createdAt: 2026-08-04
 updatedAt: 2026-08-04
 new: true
@@ -10,6 +11,28 @@ new: true
 If you're building with the Next.js App Router, you've probably hit this moment: something breaks, you slap `"use client"` at the top of the file, and it works. That reflex is understandable, and expensive. Every Client Component ships JavaScript the browser must download, parse, and hydrate. Choosing the wrong boundary is one of the fastest ways to slow a modern React app down.
 
 Let's break down the difference and when to use each.
+
+<EditorialResourceBox
+  variant="tldr"
+  title="TL;DR: Next.js Architecture & Hosting Guides"
+  subtitle="Default to Server Components for zero client JS, push interactive islands down, and pick the right edge runtime."
+>
+  <EditorialResourceItem
+    id="udemy"
+    placement="tldr_top"
+    title="Udemy: Mastering Next.js App Router & RSC"
+    tag="Deep Dive"
+    note="Practical patterns for React Server Components, streaming Suspense boundaries, and caching."
+    ctaLabel="Browse courses"
+  />
+  <EditorialResourceItem
+    title="Vercel vs Cloudflare Free Tier (2027)"
+    tag="Benchmarks"
+    note="See how RSC execution limits, bandwidth caps, and latency compare across free hosting tiers."
+    href="/blog/vercel-vs-cloudflare-free-tier-comparison"
+    ctaLabel="Read comparison"
+  />
+</EditorialResourceBox>
 
 ## What Are Server Components?
 
@@ -45,8 +68,28 @@ The better pattern is composition: keep the page on the server, pass data as pro
 
 This choice isn't just about Next.js trivia; it's the same spirit as clean code. Defaulting to Server Components means less JavaScript for users, clearer separation of data vs interaction, and apps that stay maintainable as they grow. You're writing code that cares about the next developer **and** the next page load.
 
+## Frequently Asked Questions
+
+### Are React Server Components good for SEO?
+Yes. Because Server Components fetch data and render HTML on the server with zero component JavaScript sent to the browser, search crawlers see complete HTML immediately and Core Web Vitals (INP, LCP) stay fast.
+
+### Can a Client Component import a Server Component directly?
+No, importing a Server Component directly inside a `"use client"` file pulls it into the client bundle. Instead, pass the Server Component as `children` or a ReactNode prop from a parent Server Component.
+
+### Do Client Components hurt initial page HTML rendering?
+Client Components still server-render initial HTML on the first request, so text stays visible. The cost is the JavaScript payload downloaded and hydrated for interactivity on the client.
+
+### Where should `"use client"` live in a Next.js App Router tree?
+Push `"use client"` down to the smallest leaf component that actually needs `useState`, `useEffect`, or event handlers, keeping route layouts and pages on the server.
+
+---
+
 ## Final Thoughts
 
 Treat Server Components as the default. Reach for Client Components only when interactivity or browser APIs demand it. Keep those islands small. Do that consistently and you'll ship faster pages, smaller bundles, and a codebase that scales without the `"use client"` tax on every file.
 
 If this helped, check out more notes on [the blog](/blog), and ship something a little leaner this week.
+
+<NewsletterCallout
+  context="I write practical Next.js App Router performance guides and full-stack architecture notes in The Art of Visibility."
+/>

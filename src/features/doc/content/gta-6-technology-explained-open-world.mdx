@@ -1,7 +1,8 @@
 ---
-title: "GTA 6 Technology Explained: How Rockstar Could Build a Living Open World"
-description: "A developer-focused look at the technology behind GTA 6, including world streaming, NPC systems, rendering, animation, physics, and why a PC version may take longer."
+title: "GTA 6 Technology Explained: Open World, AI NPCs & RAGE 9"
+description: "Developer breakdown of GTA 6 engineering: world streaming, LOD management, AI NPC systems, RAGE 9 rendering, physics simulation, and PC optimization."
 image: /blogs/gta-6-technology-explained.png
+imageAlt: "GTA 6 technology and open-world game engine architecture illustration showing RAGE 9 streaming and crowd simulation"
 createdAt: 2026-11-20
 updatedAt: 2026-12-16
 new: true
@@ -10,6 +11,29 @@ new: true
 GTA 6 is more than a highly anticipated game. It is a useful case study in large-scale software engineering: how do you stream a huge world, animate dense crowds, simulate vehicles and weather, and keep everything responsive while a player moves through it at speed?
 
 The short answer is that Rockstar Games almost certainly relies on several systems working together: a proprietary engine, aggressive level-of-detail management, background asset streaming, navigation and behavior systems, animation blending, physics simulation, and platform-specific optimization. Rockstar has not published a complete technical breakdown of GTA 6, so this article separates publicly observable details from reasonable developer inference rather than presenting speculation as fact.
+
+<EditorialResourceBox
+  variant="tldr"
+  title="TL;DR: Essential Engineering References for Open-World Systems"
+  subtitle="The streaming, memory allocator, and real-time rendering textbooks behind AAA engines like RAGE 9."
+>
+  <EditorialResourceItem
+    id="bookGameEngine"
+    placement="tldr_top"
+    title="Game Engine Architecture (Jason Gregory)"
+    tag="Engine Textbook"
+    note="Standard reference on AAA subsystems: asset streaming, memory allocators, animation, physics, and rendering."
+    ctaLabel="View on Amazon"
+  />
+  <EditorialResourceItem
+    id="udemy"
+    placement="tldr_top"
+    title="Udemy: C++, Graphics & Game Engine Courses"
+    tag="Video Labs"
+    note="Hands-on walkthroughs for C++ memory management, rendering pipelines, and real-time game loops."
+    ctaLabel="Browse courses"
+  />
+</EditorialResourceBox>
 
 ## What technology is GTA 6 expected to use?
 
@@ -311,28 +335,6 @@ The most impressive technology behind GTA 6 is not one secret feature. It is the
 That is why GTA 6 is an interesting subject for developers. The same architectural idea appears in a fast website or a distributed service: do less work when full fidelity is unnecessary, load resources before they are needed, isolate responsibilities, and make graceful degradation part of the design.
 
 Until Rockstar publishes more technical details, the best analysis is evidence-led rather than rumor-led. We can study what the trailers demonstrate, explain the engineering problems involved, and apply those lessons to the software we build ourselves.
-
-<EditorialResourceBox
-  title="Recommended Reading on Game Engine Engineering"
-  subtitle="For engineers who want to go deeper into streaming, memory budgets, animation blending, and rendering pipelines."
->
-  <EditorialResourceItem
-    id="bookGameEngine"
-    placement="gta6_architecture_books"
-    title="Game Engine Architecture (Jason Gregory)"
-    tag="Engine Reference"
-    note="Comprehensive textbook on AAA engine subsystems: asset streaming, memory allocators, animation, physics, and rendering."
-    ctaLabel="View on Amazon"
-  />
-  <EditorialResourceItem
-    id="udemy"
-    placement="gta6_architecture_education"
-    title="Udemy: C++, Graphics & Game Engine Courses"
-    tag="Video Courses"
-    note="Practical walkthroughs on C++ memory management, rendering pipelines, and real-time game loops."
-    ctaLabel="Browse courses"
-  />
-</EditorialResourceBox>
 
 <NewsletterCallout
   context="Follow The Art of Visibility for deep dives on software systems, AI engineering, and technical growth."

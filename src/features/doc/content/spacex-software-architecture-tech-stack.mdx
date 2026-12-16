@@ -1,17 +1,41 @@
 ---
-title: "Inside SpaceX's Software Architecture: Tech Stack, Redundancy, and How They Build Fault-Tolerant Code"
-description: A deep technical breakdown of the SpaceX software stack, flight computer architecture, triple modular redundancy, Chromium in Crew Dragon, and resilience lessons for web engineers.
+title: "SpaceX Software Architecture: C++, Linux & Flight Systems"
+description: "Inside SpaceX's software architecture: C/C++ flight loops, stripped Linux, triple modular redundancy, Crew Dragon Chromium UI, and reliability lessons."
 image: /spacex-crew-dragon.jpg
+imageAlt: "SpaceX Crew Dragon touchscreen avionics and flight computer architecture overview"
 createdAt: 2026-08-17
 updatedAt: 2026-12-16
 new: true
 ---
 
-When most people think about SpaceX, they picture stainless steel Starship prototypes, towering Falcon 9 boosters, and fire-breathing Raptor engines. But the real magic that makes a 70-meter rocket land autonomously on a moving autonomous spaceport drone ship isn't just propulsion—it is **software**.
+When most people think about SpaceX, they picture stainless steel Starship prototypes, towering Falcon 9 boosters, and fire-breathing Raptor engines. But the real magic that makes a 70-meter rocket land autonomously on a moving autonomous spaceport drone ship isn't just propulsion: it is **software**.
 
 SpaceX revolutionized aerospace not by using ultra-expensive, radiation-hardened 1990s microchips, but by leveraging **modern software engineering principles**, commercial off-the-shelf (COTS) hardware, and relentless testing paradigms.
 
 Whether you are building distributed web backends, microservices, or mission-critical cloud infrastructure, the architectural patterns SpaceX uses to fly rockets provide some of the best lessons in fault tolerance and resilient systems engineering.
+
+<EditorialResourceBox
+  variant="tldr"
+  title="TL;DR: Fault-Tolerant & Distributed Systems Stack"
+  subtitle="Recommended references for consensus, replication, real-time C++, and embedded Linux architecture."
+>
+  <EditorialResourceItem
+    id="bookDdia"
+    placement="tldr_top"
+    title="Designing Data-Intensive Applications (Martin Kleppmann)"
+    tag="Systems Classic"
+    note="The gold-standard reference on consensus, replication, fault tolerance, and distributed state."
+    ctaLabel="View on Amazon"
+  />
+  <EditorialResourceItem
+    id="udemy"
+    placement="tldr_top"
+    title="Udemy: Distributed Systems, C++ & Embedded Linux"
+    tag="Video Labs"
+    note="Structured hands-on engineering courses for real-time C++, concurrency, and embedded systems."
+    ctaLabel="Browse courses"
+  />
+</EditorialResourceBox>
 
 ---
 
@@ -32,7 +56,7 @@ SpaceX uses a pragmatically layered technology stack. They do not reinvent wheel
 
 ## 1. The Flight Computer Architecture & Triple Modular Redundancy
 
-Space environment is unforgiving. Cosmic rays and solar radiation frequently cause **single-event upsets (SEUs)**—bit-flips in RAM or CPU registers that can corrupt calculations.
+Space environment is unforgiving. Cosmic rays and solar radiation frequently cause **single-event upsets (SEUs)**: bit-flips in RAM or CPU registers that can corrupt calculations.
 
 Traditional aerospace programs solved this by buying specialized radiation-hardened processors (like the RAD750), which cost hundreds of thousands of dollars each and run at meager clock speeds (~133 MHz).
 
@@ -189,31 +213,9 @@ When radiation triggers a single-event upset or one processor's dual cores disag
 
 ## Conclusion
 
-SpaceX's greatest software breakthrough wasn't an exotic new programming language—it was the disciplined application of **fault-tolerant distributed architecture**, **triple modular redundancy**, **strict boundary isolation**, and **uncompromising simulation**.
+SpaceX's greatest software breakthrough wasn't an exotic new programming language. It was the disciplined application of **fault-tolerant distributed architecture**, **triple modular redundancy**, **strict boundary isolation**, and **uncompromising simulation**.
 
 Next time you design a web application, distributed service, or mission-critical API, ask yourself: *How would this system behave if a node vanished right now?* Design for resilience from day one.
-
-<EditorialResourceBox
-  title="Recommended Reading on Fault-Tolerant Systems"
-  subtitle="The distributed consensus, replication, and failure-recovery patterns behind aerospace and large-scale backend engineering."
->
-  <EditorialResourceItem
-    id="bookDdia"
-    placement="spacex_architecture_books"
-    title="Designing Data-Intensive Applications (Martin Kleppmann)"
-    tag="Systems Classic"
-    note="The gold-standard technical reference on consensus, replication, fault tolerance, and distributed state."
-    ctaLabel="View on Amazon"
-  />
-  <EditorialResourceItem
-    id="udemy"
-    placement="spacex_architecture_education"
-    title="Udemy: Distributed Systems, C++ & Embedded Linux"
-    tag="Video Courses"
-    note="Structured hands-on courses if you prefer interactive labs over textbook reading."
-    ctaLabel="Browse courses"
-  />
-</EditorialResourceBox>
 
 <NewsletterCallout
   context="I break down real-world software architecture, AI systems, and search engineering weekly in The Art of Visibility."

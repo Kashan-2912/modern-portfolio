@@ -1,7 +1,8 @@
 ---
-title: "Building Autonomous AI Agents with Next.js and n8n (Workflow JSON Included)"
+title: "Building Autonomous AI Agents With Next.js & n8n (2027 Guide)"
 description: "Step-by-step guide to connect a Next.js UI to n8n workflows, including an e-commerce AI agent JSON template, HMAC webhook signing, and low-cost hosting."
 image: /blogs/building-autonomous-ai-agents-nextjs-n8n.jpg
+imageAlt: "Minimalist ceramic architecture blocks and copper data cable illustrating Next.js connected to n8n autonomous AI agent workflows"
 createdAt: 2026-09-12
 updatedAt: 2026-12-16
 new: true
@@ -22,7 +23,30 @@ The guide builds a simple “Task‑assistant” that can:
 * Trigger the chosen action via n8n.  
 * Return a confirmation to the user.
 
-All code is TypeScript, and the n8n side uses low‑code nodes only.
+All code is TypeScript, and the n8n side uses low-code nodes only.
+
+<EditorialResourceBox
+  variant="tldr"
+  title="TL;DR: Production Stack for Self-Hosted AI Agent Workflows"
+  subtitle="Pair Next.js API routes with self-hosted n8n containers to avoid per-execution cloud automation bills."
+>
+  <EditorialResourceItem
+    id="railway"
+    placement="tldr_top"
+    title="Railway Container Hosting"
+    tag="Self-Host n8n"
+    note="Run Dockerized n8n + PostgreSQL with pay-per-usage CPU/RAM instead of per-task SaaS pricing."
+    ctaLabel="Deploy on Railway"
+  />
+  <EditorialResourceItem
+    id="udemy"
+    placement="tldr_top"
+    title="Udemy: AI Agents, n8n & TypeScript Courses"
+    tag="Hands-On Labs"
+    note="Step-by-step courses on LLM tool calling, webhook security, and workflow automation."
+    ctaLabel="Browse courses"
+  />
+</EditorialResourceBox>
 
 ---
 
@@ -286,7 +310,7 @@ N8N_WEBHOOK_SECRET=super-secret-123
 
 ### Self-hosting n8n to avoid high per-execution API bills
 
-If your Next.js service triggers thousands of multi-step agent runs per month, per-task SaaS automation pricing scales quickly. Self-hosting n8n with PostgreSQL on a container platform like <AffiliateLink id="railway" placement="n8n_self_hosting">Railway</AffiliateLink> lets you pay strictly for container CPU/RAM while keeping webhook latency low and pairing small, fast models (or prompt caching) for classification steps.
+If your Next.js service triggers thousands of multi-step agent runs per month, per-task SaaS automation pricing scales quickly. Self-hosting n8n with PostgreSQL on a container platform like Railway (linked in the TL;DR box above) lets you pay strictly for container CPU/RAM while keeping webhook latency low and pairing small, fast models (or prompt caching) for classification steps.
 
 ---
 

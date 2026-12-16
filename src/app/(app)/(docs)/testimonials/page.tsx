@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import type { BreadcrumbList, WithContext } from "schema-dts"
 
 import {
   Testimonial,
@@ -17,28 +18,57 @@ import {
 } from "@/features/portfolio/data/testimonials"
 import { cn } from "@/lib/utils"
 
+const TESTIMONIALS_TITLE = "Loved by Devs Worldwide"
+const TESTIMONIALS_DESCRIPTION =
+  "See what clients & developers are saying about my work and projects."
+
 export const metadata: Metadata = {
-  title: "Loved by Devs Worldwide",
-  description: "See what clients & developers are saying about my work and projects.",
+  title: TESTIMONIALS_TITLE,
+  description: TESTIMONIALS_DESCRIPTION,
   alternates: {
     canonical: "/testimonials",
   },
   openGraph: {
+    title: TESTIMONIALS_TITLE,
+    description: TESTIMONIALS_DESCRIPTION,
     url: "/testimonials",
     type: "website",
     images: {
       url: SITE_INFO.ogImage,
       width: 1200,
       height: 630,
-      alt: "Loved by Devs Worldwide",
+      alt: TESTIMONIALS_TITLE,
     },
   },
   twitter: {
     card: "summary_large_image",
+    title: TESTIMONIALS_TITLE,
+    description: TESTIMONIALS_DESCRIPTION,
     site: X_USERNAME,
     creator: X_USERNAME,
     images: [SITE_INFO.ogImage],
   },
+}
+
+function getTestimonialsBreadcrumbJsonLd(): WithContext<BreadcrumbList> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_INFO.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Testimonials",
+        item: `${SITE_INFO.url}/testimonials`,
+      },
+    ],
+  }
 }
 
 const TESTIMONIALS = [
@@ -53,6 +83,15 @@ const TESTIMONIALS = [
 export default function TestimonialsPage() {
   return (
     <div className="min-h-svh">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(getTestimonialsBreadcrumbJsonLd()).replace(
+            /</g,
+            "\\u003c"
+          ),
+        }}
+      />
       <div className="screen-line-after px-4">
         <h1 className="text-3xl font-semibold tracking-tight">
           Loved by Devs Worldwide

@@ -21,10 +21,16 @@ export const USER: User = {
   jobTitle: "Product Developer, AI Agents Engineer & Automation Specialist",
   jobs: [
     {
+      title: "Co-Founder & CTO",
+      company: "Grothiv",
+      website: "https://grothiv.com/",
+      experienceId: "grothiv",
+    },
+    {
       title: "Full Stack Developer",
       company: "Upwork",
       website: "https://www.upwork.com/freelancers/~01ec288c31651818ea",
-      experienceId: "Upwork",
+      experienceId: "freelance",
     },
   ],
   about: `

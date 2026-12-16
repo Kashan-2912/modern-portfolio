@@ -5,7 +5,6 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { getSkillIcon } from "@/components/icons"
-import { Tag } from "@/components/ui/tag"
 import { cn } from "@/lib/utils"
 
 import type { Project } from "../../types/projects"

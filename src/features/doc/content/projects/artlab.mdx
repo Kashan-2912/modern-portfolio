@@ -1,29 +1,64 @@
 ---
-title: "ArtLab — AI Text-to-Image Generator"
-description: "A cutting-edge text-to-image generation platform powered by the Gemini API with a clean, modern UI."
+title: "ArtLab: AI Text-to-Image Generator With Gemini"
+description: "Next.js AI text-to-image platform powered by Google Gemini, MongoDB persistence, Clerk auth, and a fast Tailwind CSS interface."
+image: /project-showcase/artlab-showcase.png
+imageAlt: "ArtLab Next.js AI text-to-image workspace showcase powered by Google Gemini"
 createdAt: "2024-06-01"
+updatedAt: "2026-12-16"
 ---
 
-## Features
+## Project Overview
 
-- **Text-to-Image Generation** — Generate images from any text prompt
-- **Fast & Responsive UI** — Built for speed and usability
-- **Dark Mode Support** — Full theme support
-- **Clean Design** — Tailwind CSS and shadcn/ui components
-- **High-Resolution Output** — AI-generated images in high quality
+**ArtLab** is a full-stack Next.js web application for turning written prompts into high-resolution AI artwork using the Google Gemini API. Built to make prompt-driven image generation fast without cluttered menus, it combines clean authentication, persistent prompt galleries, and responsive mobile-first layouts in one workspace.
 
 ---
 
-## Tech Stack
+## Core Capabilities
 
-- **Framework**: Next.js — React framework for production
-- **Styling**: Tailwind CSS — Utility-first CSS framework
-- **UI Components**: shadcn/ui — Beautifully crafted components
-- **AI Model**: Gemini API — Google's text-to-image model
+- **Prompt-to-Artwork Pipeline**: Type detailed scene prompts, aspect-ratio preferences, and style directions to generate structured images quickly.
+- **Persistent User Galleries**: Authenticated accounts via **Clerk** store creation history in **MongoDB** so users can revisit earlier outputs and refine prompts cleanly.
+- **Responsive Canvas & Dark Mode**: Designed with **Tailwind CSS** and accessible **shadcn/ui** primitives to feel responsive across laptops and phones.
+- **Fast Download & Sharing Flow**: Clean export actions let creators save generated assets directly without compression artifacts.
+
+---
+
+## Architecture and Stack
+
+| Layer | Technology | Role |
+| :--- | :--- | :--- |
+| **Frontend Framework** | Next.js & React | App Router pages, fast navigation, and API route orchestration |
+| **UI Styling** | Tailwind CSS & shadcn/ui | Clean monochrome dark/light surfaces and accessible form controls |
+| **Authentication** | Clerk | User sessions, sign-up flows, and protected API boundaries |
+| **Database** | MongoDB | Stores prompt metadata and per-user creation history |
+| **AI Model** | Google Gemini API | Prompt processing and creative generation backend |
+
+---
+
+## Key Engineering Takeaways
+
+1. **Protecting API Routes**: Wrapping prompt generation endpoints behind Clerk session validation prevents anonymous API key abuse and credit drain.
+2. **Latency Feedback**: Keeping clear loading states and progressive previews keeps users engaged while waiting for upstream generation APIs to respond.
+
+---
+
+## Frequently Asked Questions
+
+### How does ArtLab authenticate users and store image history?
+ArtLab handles sign-in and session tokens through Clerk and persists prompt history and user gallery metadata in MongoDB.
+
+### What tech stack powers ArtLab?
+The frontend and server routes run on Next.js with Tailwind CSS and shadcn/ui, connected to the Google Gemini API for generation.
+
+### Is the source code for ArtLab available?
+Yes, the full source repository is public on GitHub and deployed live on Vercel.
 
 ---
 
 ## Links
 
-- [Live Demo](https://artlab-ai.vercel.app/)
-- [GitHub](https://github.com/Kashan-2912/artlab)
+- [Live Demo](https://artlab-seven.vercel.app/)
+- [GitHub Repository](https://github.com/Kashan-2912/artlab)
+
+<NewsletterCallout
+  context="Follow The Art of Visibility for full-stack AI app architectures, Next.js guides, and search visibility notes."
+/>

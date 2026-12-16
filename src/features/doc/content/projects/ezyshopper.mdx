@@ -1,77 +1,58 @@
 ---
-title: "EzyShopper — Full-Stack E-Commerce Platform"
-description: "A dynamic e-commerce platform with admin dashboard, analytics, Redis caching, Stripe payments, and product recommendations."
+title: "EzyShopper: Full-Stack MERN E-Commerce Platform"
+description: "MERN e-commerce store with Redis featured caching, Stripe checkout, JWT auth, MongoDB recommendation pipelines, and admin revenue analytics."
+image: /project-showcase/ezyshopper-showcase.png
+imageAlt: "EzyShopper full-stack MERN e-commerce storefront, cart, and admin analytics showcase"
 createdAt: "2023-11-01"
+updatedAt: "2026-12-16"
 ---
 
-## Overview
+## Project Overview
 
-EzyShopper is a dynamic e-commerce platform designed to revolutionize your online shopping experience. With an intuitive interface, seamless navigation, and personalized recommendations, EzyShopper makes shopping easy, enjoyable, and efficient.
-
----
-
-## Administrator Features
-
-- **Product Management** — Add products with details including image upload via Cloudinary
-- **Featured Products** — Mark any product as featured for homepage promotion
-- **Product Deletion** — Remove products from the catalog
-- **Analytics Dashboard** — View total users, total products, total sales, and total revenue in interactive chart format
+**EzyShopper** is a full-stack e-commerce web application built on the **MERN** stack (**MongoDB**, **Express**, **React**, **Node.js**) with **Redis** caching and **Stripe** checkout integration. It separates customer shopping flows from an internal admin portal so store operators can manage catalog inventory, issue loyalty discount coupons, and track real-time sales metrics in one place.
 
 ---
 
-## User Features
+## Storefront and Admin Capabilities
 
-- **Home Page** — Browse all products in one place
-- **Authentication** — Login / Signup with JWT-based auth
-- **Shopping Cart** — Full cart management with order summary
-- **Featured Products** — Highlighted products served from Redis cache for fast loading
-- **Product Recommendations** — "People also bought" powered by MongoDB aggregation pipelines
-- **Coupon System** — Apply coupons on cart if last order was $200+
-- **Stripe Payments** — Secure credit/debit card payments via Stripe
-- **Order Flow** — Purchase success / cancel pages after payment
+- **Admin Catalog & Revenue Analytics**: Store admins upload products with Cloudinary media storage, toggle homepage featured items, delete listings, and inspect daily revenue, orders, and customer totals through interactive Recharts visualizations.
+- **Redis-Cached Featured Products**: Frequently requested homepage featured items are cached in **Redis** to reduce repeat MongoDB queries and keep initial storefront loads snappy.
+- **Cart, Coupons, and Stripe Checkout**: Customers manage quantities via Zustand state, automatically unlock discount coupons on qualifying orders (`$200+`), and complete card payments securely through Stripe hosted checkout with verified success/cancel flows.
+- **Product Recommendations**: Surfaces *"People also bought"* items using MongoDB aggregation pipelines rather than static hard-coded lists.
+- **JWT Session Security**: Protects admin mutations, cart checkout sessions, and order history endpoints with stateless JSON Web Token validation.
 
 ---
 
-## Tech Stack
+## Architecture and Stack
 
-### Frontend
-- React
-- Tailwind CSS
-- Framer Motion (animations)
-
-### Backend
-- Node.js & Express
-- MongoDB
-
-### Other
-- Zustand (state management)
-- Recharts (analytics charts)
-- Stripe.js (payments)
-- Cloudinary (image uploads)
-- Redis (caching)
-- JWT (authentication)
+| Layer | Technology | Role |
+| :--- | :--- | :--- |
+| **Frontend Storefront** | React, Tailwind CSS, Zustand, Framer Motion, Recharts | Store UI, cart state, smooth transitions, and admin charts |
+| **Backend API** | Node.js & Express | REST endpoints, Stripe webhooks, and role-based middleware |
+| **Database & Pipelines** | MongoDB | Products, users, coupons, orders, and aggregation recommendations |
+| **Caching & Media** | Redis & Cloudinary | Sub-millisecond featured catalog cache and CDN image uploads |
+| **Payments & Auth** | Stripe & JWT | Secure card checkout sessions and token-based access control |
 
 ---
 
-## Getting Started
+## Frequently Asked Questions
 
-```bash
-git clone https://github.com/Kashan-2912/EzyShopper.git
-cd EzyShopper
-npm install          # Install root dependencies
-cd frontend && npm install  # Install frontend dependencies
-```
+### How does EzyShopper speed up featured product queries?
+EzyShopper stores featured catalog payloads in Redis so repeat storefront page loads serve cached JSON instead of hitting MongoDB on every visitor request.
 
-### Run the Server
+### How are payments and discount coupons handled?
+Checkout sessions run through Stripe with order-threshold coupon validation ($200+ qualifying orders) verified on the Express backend before confirming payment.
 
-```bash
-npm run dev          # Start backend (root)
-cd frontend && npm run dev  # Start frontend
-```
+### Where can I inspect the source code or live storefront?
+Both the live Vercel deployment and the full frontend/backend GitHub repository are linked below.
 
 ---
 
 ## Links
 
 - [Live Demo](https://ezyshopper.vercel.app/)
-- [GitHub](https://github.com/Kashan-2912/ezyshopper)
+- [GitHub Repository](https://github.com/Kashan-2912/ezyshopper)
+
+<NewsletterCallout
+  context="Follow The Art of Visibility for full-stack e-commerce architecture, Redis caching, and developer SEO breakdowns."
+/>

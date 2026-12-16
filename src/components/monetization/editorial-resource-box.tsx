@@ -80,18 +80,18 @@ export function EditorialResourceItem({
                 : "noopener noreferrer"
             }
             onClick={handleTrack}
-            className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium text-foreground underline decoration-edge underline-offset-4 transition-colors hover:decoration-foreground"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-foreground/15 bg-foreground px-3.5 py-1.5 font-mono text-xs font-medium text-background transition-opacity hover:opacity-90"
           >
             {ctaLabel ?? "Reference"}
-            <ArrowUpRightIcon className="size-3.5 text-muted-foreground" />
+            <ArrowUpRightIcon className="size-3.5" />
           </a>
         ) : (
           <Link
             href={resolvedHref}
-            className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium text-foreground underline decoration-edge underline-offset-4 transition-colors hover:decoration-foreground"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-foreground/15 bg-foreground px-3.5 py-1.5 font-mono text-xs font-medium text-background transition-opacity hover:opacity-90"
           >
             {ctaLabel ?? "Read breakdown"}
-            <ArrowUpRightIcon className="size-3.5 text-muted-foreground" />
+            <ArrowUpRightIcon className="size-3.5" />
           </Link>
         ))}
     </li>
@@ -105,6 +105,7 @@ export interface EditorialResourceBoxProps {
   children?: React.ReactNode
   showDisclosure?: boolean
   placement?: string
+  variant?: "default" | "tldr"
 }
 
 /**
@@ -119,13 +120,27 @@ export function EditorialResourceBox({
   children,
   showDisclosure = true,
   placement = "resource_box",
+  variant = "default",
 }: EditorialResourceBoxProps) {
   return (
-    <aside className="not-prose my-6 rounded-xl border border-edge bg-muted/20 p-4 sm:p-5">
+    <aside
+      className={
+        variant === "tldr"
+          ? "not-prose my-6 rounded-xl border border-edge bg-muted/30 p-4 sm:p-5"
+          : "not-prose my-6 rounded-xl border border-edge bg-muted/20 p-4 sm:p-5"
+      }
+    >
       <div className="mb-3 space-y-1">
-        <p className="font-mono text-xs font-medium tracking-wider uppercase text-muted-foreground">
-          {title}
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          {variant === "tldr" && (
+            <span className="inline-flex items-center rounded-md border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider uppercase text-amber-600 dark:text-amber-400">
+              TL;DR
+            </span>
+          )}
+          <p className="font-mono text-xs font-medium tracking-wider uppercase text-muted-foreground">
+            {title}
+          </p>
+        </div>
         {subtitle && (
           <p className="text-sm leading-relaxed text-muted-foreground">
             {subtitle}

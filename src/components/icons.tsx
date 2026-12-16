@@ -1,20 +1,4 @@
-import {
-  BoxIcon,
-  BriefcaseBusinessIcon,
-  CopyIcon,
-  FileIcon,
-  GalleryHorizontalEndIcon,
-  GlobeIcon,
-  MoonStarIcon,
-  MouseIcon,
-  QuoteIcon,
-  SeparatorHorizontalIcon,
-  SquareTerminalIcon,
-  TerminalSquareIcon,
-  ToggleLeftIcon,
-  VibrateIcon,
-  ZapIcon,
-} from "lucide-react"
+import { FileIcon, TerminalSquareIcon } from "lucide-react"
 
 type IconProps = React.HTMLAttributes<SVGElement>
 

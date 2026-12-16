@@ -45,6 +45,7 @@ export const EXPERIENCES: Experience[] = [
         title: "Junior Software Engineer",
         employmentPeriod: {
           start: "2025",
+          end: "Apr 2026",
         },
         employmentType: "Full-time",
         icon: "code",
@@ -64,7 +65,6 @@ export const EXPERIENCES: Experience[] = [
         isExpanded: true,
       },
     ],
-    isCurrentEmployer: true,
   },
   {
     id: "sybrid",

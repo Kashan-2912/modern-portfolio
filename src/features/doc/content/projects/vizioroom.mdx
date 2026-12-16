@@ -1,7 +1,10 @@
 ---
-title: "VizioRoom — AI-Powered Interior Designer"
-description: "Transform your space with the power of AI! Upload any room screenshot, choose your desired aesthetic, and let AI redesign it into your dream space."
+title: "VizioRoom: AI-Powered Interior Designer"
+description: "AI interior design SaaS built with Next.js, Clerk auth, Replicate image generation, Paddle credit billing, Appwrite storage, and Firebase."
+image: /project-showcase/vizioroom-showcase.png
+imageAlt: "VizioRoom AI interior designer web application transforming uploaded room photos into custom aesthetic styles"
 createdAt: "2024-12-01"
+updatedAt: "2026-12-16"
 ---
 
 ## Features
@@ -92,6 +95,19 @@ Credits are required per image transformation. Buy more credits anytime securely
 - 3D visualization of redesign
 - Multi-language support
 - More design styles (e.g., Japandi, Rustic, Mid-century)
+
+---
+
+## Frequently Asked Questions
+
+### How does VizioRoom redesign uploaded room images?
+Users upload a photo of any room, pick a design style or enter a custom prompt, and VizioRoom runs AI image-to-image generation through the Replicate API while saving outputs in Appwrite storage.
+
+### How does credit billing and payment verification work?
+Each redesign deducts one credit from the user's account; purchasing credit packs runs through Paddle checkout with server-verified webhooks updating user balances.
+
+### What database and authentication stack powers VizioRoom?
+VizioRoom uses Clerk for account authentication, Appwrite for file storage, and NeonDB/Firebase for user and design metadata.
 
 ---
 

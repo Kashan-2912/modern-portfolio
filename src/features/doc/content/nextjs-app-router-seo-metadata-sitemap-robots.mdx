@@ -2,6 +2,7 @@
 title: "Next.js App Router SEO: Metadata, Sitemap, and Robots.txt"
 description: A practical Next.js App Router SEO guide covering metadata, generateMetadata, canonical URLs, Open Graph, sitemap.ts, robots.ts, and JSON-LD.
 image: https://images.unsplash.com/photo-1781914476939-91a41b914899?auto=format&fit=crop&w=1200&h=630&q=85
+imageAlt: Next.js App Router technical SEO architecture showing metadata, sitemap generation, and robots configuration
 createdAt: 2026-08-11
 updatedAt: 2026-08-11
 new: true
@@ -10,6 +11,28 @@ new: true
 A fast Next.js site can still miss search traffic if search engines cannot understand what each page is about. In the App Router, SEO is not one plugin or one meta tag. It is a small set of conventions that describe your pages, expose URLs for crawling, and connect your content to the right search intent.
 
 The good news is that Next.js already includes most of the pieces. You can build a solid technical SEO foundation with the Metadata API, `sitemap.ts`, `robots.ts`, and structured data without adding a large SEO dependency.
+
+<EditorialResourceBox
+  variant="tldr"
+  title="TL;DR: Production SEO Toolkit & Case Study"
+  subtitle="Ship clean App Router metadata, test live programmatic SEO, and learn full-stack optimization."
+>
+  <EditorialResourceItem
+    id="udemy"
+    placement="tldr_top"
+    title="Udemy: Next.js & Technical SEO Engineering"
+    tag="Video Courses"
+    note="Hands-on courses covering Next.js App Router rendering, Core Web Vitals, and search optimization."
+    ctaLabel="Browse courses"
+  />
+  <EditorialResourceItem
+    title="Case Study: AI Credits (3,000+ Monthly Users)"
+    tag="Live Results"
+    note="How programmatic Next.js SEO and expired-deal noindex hygiene drove 100+ daily users without ads."
+    href="/projects/aicredits"
+    ctaLabel="Read case study"
+  />
+</EditorialResourceBox>
 
 ## Start With the Next.js Metadata API
 
@@ -232,8 +255,30 @@ A sitemap is an index of URLs, not a content plan. It cannot make thin, duplicat
 
 Repeating “Next.js App Router SEO” in every paragraph makes an article harder to read and does not create topical depth. Use related concepts naturally: metadata, canonical tags, crawlability, structured data, page speed, and search intent.
 
+## Frequently Asked Questions
+
+### Does Next.js App Router handle SEO without external plugins?
+Yes. Built-in `metadata`, `generateMetadata`, `sitemap.ts`, `robots.ts`, and native `<script type="application/ld+json">` tags give you full technical SEO control without third-party wrappers.
+
+### Why is `metadataBase` required for Open Graph images in Next.js?
+Without `metadataBase` set to your production domain in the root `layout.tsx`, relative OG paths like `/og-image.jpg` cannot resolve to absolute `https://` URLs during social and search crawls.
+
+### Should `llms.txt` or raw markdown routes be indexed in Google?
+No. Raw LLM/markdown routes such as `/llms.txt` and `.md` exports should serve `X-Robots-Tag: noindex, follow` headers so they help AI agents discover content without competing with HTML pages in Google Search.
+
+### When should I use `generateMetadata` instead of static `metadata`?
+Use `generateMetadata` on dynamic routes like `/blog/[slug]` or `/projects/[slug]` where the title, description, canonical path, and OG image depend on each document's frontmatter or database record.
+
+---
+
 ## Final Thoughts
 
 Next.js App Router SEO becomes manageable when you treat it as part of the page architecture. Use the Metadata API for accurate page descriptions, `generateMetadata` for content-driven routes, canonical URLs for duplicate control, `sitemap.ts` for discovery, `robots.ts` for crawl rules, and JSON-LD for structured context.
 
 These tools do not guarantee rankings, but they remove common technical obstacles and give every article a clear identity. If you are comparing the underlying frameworks first, [Next.js vs React.js](/blog/next-js-vs-react-js) is a useful starting point. For more practical notes, explore [the rest of the blog](/blog) and keep improving one page at a time.
+
+<NewsletterCallout
+  context="I share practical technical SEO checklists, Next.js patterns, and AEO playbooks in The Art of Visibility."
+  serviceNote="Need a Next.js technical SEO or AEO audit for your SaaS?"
+  serviceSlug="nextjs-seo-audit"
+/>

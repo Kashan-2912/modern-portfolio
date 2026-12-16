@@ -1,7 +1,10 @@
 ---
-title: "Cyberfiction Clone — 3D Scroll-Animated Experience"
+title: "Cyberfiction Clone: 3D Scroll-Animated Experience"
 description: "An immersive, 3D scroll-animated web experience exploring the Metaverse with 300-frame image sequence rendering on HTML Canvas, GSAP, and Locomotive Scroll."
+image: /project-showcase/cyberfiction-showcase.png
+imageAlt: "Cyberfiction Clone HTML Canvas 300-frame 3D scroll animation showcase"
 createdAt: "2023-02-01"
+updatedAt: "2026-12-16"
 ---
 
 ## About
@@ -50,6 +53,19 @@ npx serve .
 ```
 
 Or open `index.html` with VS Code Live Server.
+
+---
+
+## Frequently Asked Questions
+
+### How does the 300-frame scroll animation stay smooth without video lag?
+The page preloads an ordered PNG frame sequence and draws each exact frame onto an HTML5 `<canvas>` indexed cleanly to scroll progress via GSAP ScrollTrigger.
+
+### Why combine Locomotive Scroll with GSAP ScrollTrigger?
+Locomotive Scroll delivers momentum-based smooth scrolling, while `ScrollTrigger.scrollerProxy` synchronizes canvas pinning and scroll choreography to that virtual scroll offset.
+
+### Can this image-sequence canvas pattern work across different screen sizes?
+Yes. A responsive draw helper scales frames with aspect-ratio-preserving cover logic whenever the viewport resizes.
 
 ---
 

@@ -1,8 +1,10 @@
 ---
 title: "Share Pad: Collaborative Notepad That Lives in the URL"
-description: "Share Pad is an ephemeral collaborative notepad with no database and no login. Compress notes into a shareable URL hash, use read-only links, and export to txt, md, or html."
+description: "Zero-database collaborative notepad living inside URL hashes via LZ-String compression, Slate.js rich editing, read-only links, and HTML/MD export."
+image: /project-showcase/sharepad-showcase.png
+imageAlt: "Share Pad zero-database URL-hash collaborative rich text editor showcase"
 createdAt: "2024-09-01"
-updatedAt: "2026-08-04"
+updatedAt: "2026-12-16"
 ---
 
 Share Pad (also searched as share pad, pad share, or collaborative notepad) is a modern ephemeral notepad for quick sharing. There is no account, no server-side note store, and no sync backend: your content is compressed into the URL itself so anyone with the link can open the same note.
@@ -63,6 +65,19 @@ Share Pad is built with a focus on **visual impact** and **simplicity**.
 - **The "Electric" aesthetic** — High-voltage borders and neon accents give life to the static text editor.
 - **Micro-interactions** — Every hover, click, and movement is rewarded with subtle animations.
 - **No Friction** — Open the app, type, copy the URL. No sign-up walls.
+
+---
+
+## Frequently Asked Questions
+
+### How does Share Pad store documents without a database?
+Every keystroke serializes editor state and compresses it using LZ-String directly inside the URL fragment hash, so sharing the URL shares the complete note with zero server persistence.
+
+### Does Share Pad support read-only sharing and file exports?
+Yes. Users can generate read-only locked links that prevent edits as well as export notes instantly to `.txt`, `.md`, or `.html`.
+
+### Does using Share Pad require creating an account?
+No. There is zero sign-up wall or backend database; everything stays client-side in your browser and share URL.
 
 ---
 

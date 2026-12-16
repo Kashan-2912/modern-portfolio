@@ -16,7 +16,7 @@ export function ProfileHeader() {
           <AvatarElectricEffect>
             <img
               className="size-30 rounded-full ring-1 ring-border ring-offset-2 ring-offset-background select-none sm:size-40"
-              alt="Avatar"
+              alt="M. Kashan Ashraf - Product & AI Agents Developer in Pakistan"
               src={USER.avatar}
               fetchPriority="high"
             />

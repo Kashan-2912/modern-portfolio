@@ -1,71 +1,57 @@
 ---
-title: "Clario Docs — API Documentation Generator"
-description: "Transform API specs into beautiful documentation. Upload OpenAPI or Postman collections for AI-powered docs generation with interactive editing."
+title: "Clario Docs: AI-Powered API Documentation Generator"
+description: "Convert OpenAPI specs and Postman collections into interactive developer docs using Next.js, Supabase, Monaco Editor, and OpenRouter AI."
+image: /project-showcase/clario-showcase.png
+imageAlt: "Clario Docs API documentation generator showcase showing split-pane editor and OpenAPI parsing"
 createdAt: "2024-10-01"
+updatedAt: "2026-12-16"
 ---
 
-## Features
+## Project Overview
 
-- **Easy API Spec Upload** — Upload OpenAPI (JSON/YAML) or Postman collections in seconds
-- **AI-Powered Enhancement** — Auto-generate clear descriptions, code examples, and usage patterns using advanced LLMs (Anthropic Claude 3.5 Sonnet via OpenRouter)
-- **Beautiful Documentation UI** — Modern, responsive interface with dark mode support
-- **Multiple Templates** — Minimal, Developer Hub, Enterprise, or Interactive templates
-- **Interactive Editor** — Tweak generated documentation in a split-pane Monaco Editor
-- **Custom Domain Support** — Host on the platform or bring your own domain
-- **Export Options** — Download as PDF or ZIP files
+**Clario Docs** turns raw OpenAPI (JSON/YAML) schemas and Postman collections into clean, interactive API documentation without manual Markdown boilerplate. Teams upload an endpoint specification, enrich sparse descriptions and code examples with LLM assistance, edit in a live split-pane MDX editor, and publish across custom themes or domains.
 
 ---
 
-## Tech Stack
+## Core Capabilities
 
-| Tech | Purpose |
-|---|---|
-| **Next.js 15.2** | Framework (React 19) |
-| **Tailwind CSS v4** | Styling with Framer Motion and Radix UI |
-| **Supabase** | Authentication & Database |
-| **OpenRouter** | LLM integration for AI generation |
-| **Monaco Editor** | Interactive code editor |
-| **@dnd-kit** | Drag & Drop functionality |
+- **One-Click Spec Ingestion**: Upload OpenAPI `3.x` JSON/YAML specs or Postman collections and parse route parameters, schemas, and auth headers automatically.
+- **AI-Powered Endpoint Enrichment**: Uses Anthropic Claude 3.5 Sonnet via OpenRouter to generate readable usage guides, edge-case notes, and multi-language request snippets where raw specs are bare.
+- **Split-Pane Monaco & MDX Editor**: Edit generated documentation side by side with real-time layout preview, section ordering via `@dnd-kit`, and MDX version tracking.
+- **Multiple Docs Themes & Export**: Switch between Minimal, Developer Hub, Enterprise, or Interactive layouts, connect custom domains, or export bundles as PDF or ZIP archives.
 
 ---
 
-## Project Structure
+## Architecture and Stack
 
-```
-clariodocs/
-├── src/
-│   ├── app/                 # Next.js App Router
-│   │   ├── (dashboard)/     # Dashboard, doc generation, editor
-│   │   └── api/             # API Routes
-│   ├── components/          # Reusable UI components
-│   ├── hooks/               # Custom React hooks
-│   ├── lib/                 # Service functions
-│   ├── services/            # Business logic
-│   └── types/               # TypeScript definitions
-```
+| Layer | Technology | Role |
+| :--- | :--- | :--- |
+| **Framework** | Next.js 15 & React 19 | App Router dashboard, docs rendering, and API routes |
+| **Styling & Motion** | Tailwind CSS v4, Radix UI, Framer Motion | Accessible navigation drawers and smooth transitions |
+| **Database & Auth** | Supabase | User authentication, team projects, and versioned doc storage |
+| **AI Generation** | OpenRouter API (Claude 3.5 Sonnet) | Structured prose and SDK example synthesis |
+| **Editor & DnD** | Monaco Editor & `@dnd-kit` | Live IDE-style Markdown/MDX editing and section reordering |
 
 ---
 
-## Getting Started
+## Frequently Asked Questions
 
-```bash
-git clone https://github.com/Kashan-2912/clarioo.git
-cd clariodocs
-npm install
-npm run dev
-```
+### What API specification formats does Clario Docs support?
+Clario Docs accepts standard OpenAPI (Swagger) JSON and YAML schemas as well as exported Postman collections.
 
-### Environment Variables
+### Can developers customize AI-generated documentation before publishing?
+Yes. Every generated page opens in a split-pane Monaco Editor where engineers can refine copy, reorder sections with drag-and-drop, and export to PDF or ZIP.
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-OPENROUTER_API_KEY=your_openrouter_api_key
-```
+### What database and AI provider power Clario Docs?
+Clario Docs runs on Supabase for authentication and persistence and connects to OpenRouter to generate clean endpoint examples with Claude models.
 
 ---
 
 ## Links
 
 - [Live Demo](https://clario-roan.vercel.app/)
-- [GitHub](https://github.com/Kashan-2912/clarioo)
+- [GitHub Repository](https://github.com/Kashan-2912/clarioo)
+
+<NewsletterCallout
+  context="Follow The Art of Visibility for full-stack Next.js developer tools, documentation systems, and technical SEO notes."
+/>

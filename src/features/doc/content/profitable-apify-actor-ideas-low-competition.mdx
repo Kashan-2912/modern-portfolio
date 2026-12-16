@@ -14,6 +14,37 @@ In [How Much Can Developers Earn from Apify Actors?](/blog/how-much-can-develope
 
 The fastest path from `$0` to `$500–$3,000/month` on Apify Store is targeting **fragmented B2B registries** where every extracted row saves an operations team hours of manual copy-pasting, and structuring the output so **AI agents over MCP** can call your Actor autonomously.
 
+<EditorialResourceBox
+  variant="tldr"
+  title="TL;DR: Builder Stack for Profitable Actors"
+  subtitle="Pick underserved B2B registries, favor HTTP/Cheerio over Playwright, and benchmark proxy + webhook hosting early."
+>
+  <EditorialResourceItem
+    id="iproyal"
+    placement="tldr_top"
+    title="IPRoyal Residential & ISP Proxies"
+    tag="Non-expiring GBs"
+    note="Carry-over pay-per-GB bandwidth for local selector testing and bursty B2B crawls."
+    ctaLabel="Check proxy tiers"
+  />
+  <EditorialResourceItem
+    id="smartproxy"
+    placement="tldr_top"
+    title="Smartproxy (Decodo)"
+    tag="High-concurrency"
+    note="Scalable residential and datacenter pools when benchmarking anti-bot pass rates."
+    ctaLabel="Check proxy tiers"
+  />
+  <EditorialResourceItem
+    id="railway"
+    placement="tldr_top"
+    title="Railway"
+    tag="Webhook & n8n host"
+    note="Usage-based container host for pairing Apify webhook outputs with custom n8n enrichment pipelines."
+    ctaLabel="View platform"
+  />
+</EditorialResourceBox>
+
 ---
 
 ## What Makes an Apify Actor Profitable?
@@ -59,36 +90,6 @@ Cutting Chromium out of the loop saves **`$147/month`** on a single modest Actor
 ## Testing Proxy Economics Before You Ship
 
 When you prototype scrapers locally or run hybrid extraction outside Apify's built-in proxy configuration, measuring how many megabytes a single run consumes prevents nasty margin surprises once paid traffic arrives.
-
-<EditorialResourceBox
-  title="Proxy & Hosting Benchmarks for Actor Builders"
-  subtitle="Cost-per-GB and always-on worker options when testing or extending B2B extraction pipelines."
->
-  <EditorialResourceItem
-    id="iproyal"
-    placement="apify_ideas_resource_box"
-    title="IPRoyal Residential & ISP Proxies"
-    tag="Non-expiring GBs"
-    note="Useful for local selector testing and low-waste bursty crawls where unused bandwidth carries over."
-    ctaLabel="Check proxy tiers"
-  />
-  <EditorialResourceItem
-    id="smartproxy"
-    placement="apify_ideas_resource_box"
-    title="Smartproxy (Decodo)"
-    tag="High-concurrency"
-    note="Predictable residential and datacenter proxy pools when benchmarking anti-bot pass rates."
-    ctaLabel="Check proxy tiers"
-  />
-  <EditorialResourceItem
-    id="railway"
-    placement="apify_ideas_resource_box"
-    title="Railway"
-    tag="Webhook & n8n host"
-    note="Clean usage-based container host if you pair Apify webhook outputs with a custom n8n enrichment pipeline."
-    ctaLabel="View platform"
-  />
-</EditorialResourceBox>
 
 ---
 
