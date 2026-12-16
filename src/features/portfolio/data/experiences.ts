@@ -2,6 +2,39 @@ import type { Experience } from "../types/experiences"
 
 export const EXPERIENCES: Experience[] = [
   {
+    id: "weroast-design",
+    companyName: "weroast.design",
+    companyLogo: "/experience-logo/weroast-logo.png",
+    companyWebsite: "https://weroast.design/",
+    positions: [
+      {
+        id: "1",
+        title: "Full Stack AI ML Developer",
+        employmentPeriod: {
+          start: "May 2026",
+          end: "Jul 2026",
+        },
+        employmentType: "Full-time · Remote",
+        icon: "code",
+        description: `- Developed 2 end-to-end production-ready sites with a modern tech stack, owning full development, responsiveness, and delivery.
+- Handled technical SEO setup and DNS propagations for production launches.
+- Implemented site tracking and event instrumentation across analytics tools.
+- Deployed to production following industry-standard engineering practices.`,
+        skills: [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "AI/ML",
+          "SEO",
+          "DNS",
+          "Analytics",
+        ],
+        isExpanded: true,
+      },
+    ],
+  },
+  {
     id: "svype",
     companyName: "Svype",
     companyLogo: "/experience-logo/svype-logo.png",

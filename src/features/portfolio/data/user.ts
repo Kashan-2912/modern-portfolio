@@ -7,18 +7,18 @@ export const USER: User = {
   username: "kashanashraf",
   gender: "male",
   pronouns: "he/him",
-  bio: "Full Stack Developer specializing in MERN & Next.js.",
+  bio: "Full-stack SaaS & product developer in Pakistan building 0-1 MVPs in under a week, from frontend and AI agents to AWS, Azure, security, and production scale.",
   flipSentences: [
-    "Full Stack Developer | MERN & Next.js",
-    "Building AI-Powered Web Apps",
-    "Open Source Contributor",
-    "BS Computer Science @ COMSATS",
+    "0-1 SaaS & Product Developer | Ship MVPs in Under a Week",
+    "Co-Founder & CTO @ Grothiv | Builder of Cadenzo & AI Credits",
+    "Full-Stack Software Engineer | AWS, Azure & Cloud Scale",
+    "Shipping Real Production Products, Not Thin AI Wrappers",
   ],
   address: "Islamabad, Pakistan",
   phoneNumber: "+92 345 8032912", // WhatsApp
   email: "mkashan2912@gmail.com",
   website: "https://itzkashan.dev",
-  jobTitle: "Full Stack Developer",
+  jobTitle: "Full-Stack SaaS & Product Developer | 0-1 MVP Engineer",
   jobs: [
     {
       title: "Full Stack Developer",
@@ -28,44 +28,41 @@ export const USER: User = {
     },
   ],
   about: `
-- **Full Stack Developer** with hands-on experience across the **MERN stack** and **Next.js**, specializing in building production-ready, high-performance web applications.
-- Proficient in **React**, **TypeScript**, **Node.js**, **MongoDB**, **PostgreSQL**, **TailwindCSS**, and cloud services like **Firebase** and **Appwrite**; comfortable with **Redux**, **Zustand**, **Framer Motion**, and **REST/GraphQL APIs**.
-- Built <strong style="color:#a8e524">7+</strong> **full-stack projects** including AI-powered apps with **Gemini AI**, **Clerk Auth**, **Convex DB**, and **Stripe** payments — from fitness trainers to e-commerce platforms.
-- <strong style="color:#a8e524">3</strong> **professional internships** — delivered frontend revamps at **Svype** (improved site speed by <strong style="color:#a8e524">20%</strong>), built pixel-perfect Figma-to-code at **Sybrid**, and developed a full e-learning platform at **Devsinz**.
-- Open source contributor with <strong style="color:#a8e524">40+</strong> **stars** on [GitQuest](https://gitquest.is-a.software/) and [API Doc Generator](https://clario-roan.vercel.app/); pursuing **BS Computer Science** at **COMSATS University Islamabad** (CGPA: 3.48/4.00).
+I engineer and ship **real SaaS products**, not throwaway AI wrappers. Based in **Islamabad, Pakistan**, I partner with founders and product teams globally as a **full-stack software engineer**, **SaaS product developer**, and **0-1 MVP builder** turning ideas into live, revenue-ready software in **under a week**.
+
+- **0-1 Full Product Development in Under a Week**: End-to-end execution from system architecture, responsive UI/UX, and database modeling to auth, multi-tenant APIs, and Stripe or Paddle billing, built to acquire paying users from day one.
+- **Frontend, Backend & Production AI Systems**: Hands-on engineering across **Next.js**, **React**, **TypeScript**, **Node.js**, **Python**, **PostgreSQL**, **MongoDB**, and **Convex**, plus reliable **AI agents**, **RAG**, and **n8n** workflows built around real business logic.
+- **Cloud Scale, Security & Compliance (AWS to Azure)**: Production deployments across **AWS**, **Microsoft Azure**, **Vercel**, and **Cloudflare**, covering DNS, CI/CD, OAuth security, role-based access control, rate limiting, data privacy hygiene, and technical **SEO / AEO** so products scale reliably and rank organically.
+- **Founder-Operator Track Record in Pakistan & Globally**: Co-Founder & CTO at [Grothiv](/projects/grothiv) (startup collaboration and co-founder matching platform), builder of [Cadenzo](/projects/cadenzo) (trusted by <strong style="color:#a8e524">250+</strong> teams and creators), creator of [AI Credits](/projects/aicredits) (<strong style="color:#a8e524">3,000+</strong> monthly users earning sponsorship and partner revenue), and open-source contributor with <strong style="color:#a8e524">40+</strong> GitHub stars.
+
+Whether you want to **build a SaaS product from scratch**, hire a **product MVP developer and scaling engineer**, or work with a founder-minded **software engineer from Pakistan** who owns frontend, backend, cloud, security, and launch, let's build something real. [Book a 30-min architecture call](https://calendly.com/mkashan2912/20x-your-output-with-1x-team) or explore my shipped products below.
 `,
   avatar: "/pic.png",
   ogImage: "/og-image.jpg",
   namePronunciationUrl: "/voice.mp3",
   timeZone: "Asia/Karachi",
   keywords: [
-  // Brand keywords (low competition, you should own these)
-  "kashan ashraf",
-  "kashan ashraf developer",
-  "kashan ashraf portfolio",
-
-  // Niche tech combos (low competition, high relevance)
-  "nextjs freelance developer pakistan",
-  "mern stack developer for hire",
-  "ai web app developer nextjs",
-  "clerk auth stripe integration developer",
-  "convex database nextjs developer",
-
-  // Geo-specific (low competition, high local demand)
-  "freelance web developer islamabad",
-  "react developer pakistan for hire",
-  "comsats computer science developer",
-
-  // Service/intent-based (people searching to hire)
-  "hire nextjs developer pakistan",
-  "fullstack developer portfolio mern",
-  "upwork nextjs freelancer",
-
-  // Niche project types (specific use cases)
-  "ai powered web applications developer",
-  "saas landing page developer nextjs",
-  "typescript react portfolio developer",
-],
+    "kashan ashraf",
+    "muhammad kashan ashraf",
+    "itzkashan",
+    "best saas developer",
+    "best product developer",
+    "best full stack developer",
+    "best software engineer",
+    "build saas product",
+    "build mvp in under a week",
+    "0 to 1 mvp developer",
+    "startup mvp scaling engineer",
+    "hire full stack saas developer",
+    "nextjs ai product engineer",
+    "aws azure full stack developer",
+    "pakistan best software engineer",
+    "pakistan best founder",
+    "pakistan saas developer",
+    "pakistan product mvp scaler",
+    "best full stack developer pakistan",
+    "hire nextjs developer islamabad pakistan",
+  ],
 
   dateCreated: "2026-03-13", // YYYY-MM-DD
 }
