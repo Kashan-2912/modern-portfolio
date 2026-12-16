@@ -7,6 +7,14 @@ export type DocMetadata = {
    */
   image?: string
   /**
+   * Accessible alt text for the post cover image.
+   */
+  imageAlt?: string
+  /**
+   * Optional editorial caption rendered beneath the post cover image.
+   */
+  imageCaption?: string
+  /**
    * Category identifier/slug used for filtering (see getDocsByCategory).
    */
   category?: string

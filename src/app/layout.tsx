@@ -22,7 +22,17 @@ function getWebSiteJsonLd(): WithContext<WebSite> {
     "@type": "WebSite",
     name: SITE_INFO.name,
     url: SITE_INFO.url,
+    description: SITE_INFO.description,
+    inLanguage: "en-US",
     alternateName: [USER.username],
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SITE_INFO.url}/blog?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    } as WebSite["potentialAction"],
   }
 }
 
@@ -56,6 +66,17 @@ export const metadata: Metadata = {
     },
   ],
   creator: USER.displayName,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     siteName: SITE_INFO.name,
     url: "/",
@@ -70,7 +91,7 @@ export const metadata: Metadata = {
         url: SITE_INFO.ogImage,
         width: 1200,
         height: 630,
-        alt: SITE_INFO.name,
+        alt: "Ship 0-1 Real SaaS Products and AI Agents with Kashan",
       },
     ],
   },

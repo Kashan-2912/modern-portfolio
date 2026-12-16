@@ -25,7 +25,7 @@ export function PostItem({
         <div className="relative select-none [&_img]:aspect-1200/630 [&_img]:rounded-xl [&_img]:object-cover">
           <Image
             src={post.metadata.image}
-            alt={post.metadata.title}
+            alt={post.metadata.imageAlt || post.metadata.title}
             width={1200}
             height={630}
             quality={85}

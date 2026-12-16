@@ -1,7 +1,9 @@
 import { SITE_INFO } from "@/config/site"
 import { getAllDocs } from "@/features/doc/data/documents"
+import { getAllProjectDocs } from "@/features/project/data/project-documents"
 
 const allPosts = getAllDocs()
+const allProjects = getAllProjectDocs()
 
 const content = `# ${SITE_INFO.name}
 
@@ -11,11 +13,16 @@ const content = `# ${SITE_INFO.name}
 - [Experience](${SITE_INFO.url}/experience.md): Highlights from my career and key roles I've taken on.
 - [Projects](${SITE_INFO.url}/projects.md): Selected projects that show my skills and creativity.
 - [Certifications](${SITE_INFO.url}/certifications.md): Certifications and credentials I've earned.
+- [Full Context (llms-full.txt)](${SITE_INFO.url}/llms-full.txt): Complete single-file portfolio, case studies, and full blog text for LLM retrieval.
 - [Newsletter — The Art of Visibility](https://itzkashan.substack.com/): Technical writing on AI, SEO, and Answer Engine Optimization (AEO).
 
 ## Blog
 
 ${allPosts.map((item) => `- [${item.metadata.title}](${SITE_INFO.url}/blog/${item.slug}.mdx): ${item.metadata.description}`).join("\n")}
+
+## Selected Project Case Studies
+
+${allProjects.map((item) => `- [${item.metadata.title}](${SITE_INFO.url}/projects/${item.slug}): ${item.metadata.description}`).join("\n")}
 `
 
 export const revalidate = false
@@ -25,6 +32,7 @@ export async function GET() {
   return new Response(content, {
     headers: {
       "Content-Type": "text/markdown;charset=utf-8",
+      "X-Robots-Tag": "noindex, follow",
     },
   })
 }

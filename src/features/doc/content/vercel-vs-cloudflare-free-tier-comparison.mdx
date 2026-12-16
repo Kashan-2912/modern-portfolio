@@ -1,7 +1,9 @@
 ---
-title: "Vercel vs Cloudflare Free Tier (2026 Data-Driven Comparison)"
-description: "A side-by-side 2026 look at Vercel and Cloudflare free plans, covering bandwidth caps, Worker memory limits, latency benchmarks, and an interactive threshold calculator."
+title: "Vercel vs Cloudflare Free Tier (2027 Data-Driven Comparison)"
+description: "A side-by-side 2027 look at Vercel and Cloudflare free plans, covering bandwidth caps, Worker memory limits, latency benchmarks, and an interactive threshold calculator."
 image: /blogs/vercel-vs-cloudflare-free-tier-comparison.jpg
+imageAlt: "Matte black pyramid and matte orange cloud sculpture each tagged with a $0 paper label on warm cream paper"
+imageCaption: "Both platforms start at $0, but edge bandwidth, build minutes, and Worker memory caps diverge quickly under real traffic."
 createdAt: 2026-09-12
 updatedAt: 2026-12-16
 new: true
@@ -17,7 +19,7 @@ Both Vercel and Cloudflare offer generous free tiers that let developers ship st
 
 Below is a data‑driven breakdown that uses publicly available metrics, a small benchmark suite, and a few real‑world code samples.
 
-## Table of limits (as of September 2026)
+## Table of limits (2027 reference)
 
 | Feature | Vercel Free | Cloudflare Free |
 |---------|------------|-----------------|
@@ -191,6 +193,17 @@ Pick the platform that matches your workload’s bottleneck, and you’ll stay w
 ## When Serverless Free Tiers Stop Fitting
 
 Neither Vercel Free nor Cloudflare Workers Free is designed for persistent WebSockets, long-running background scrapers, Dockerized n8n instances, or jobs exceeding 30–60 seconds. When you hit those boundaries, moving stateful workers to a usage-based container platform such as <AffiliateLink id="railway" placement="vercel_cloudflare_post">Railway</AffiliateLink> alongside Cloudflare in front of your static edge keeps infrastructure predictable without paying for enterprise serverless plans.
+
+## Frequently Asked Questions
+
+### How does Cloudflare Pages vs. Vercel free tier compare?
+Cloudflare Pages (now unified with Workers Static Assets) gives you unlimited bandwidth for purely static sites and 500 GB/month on dynamic edge routes, compared to Vercel's 125 GB/month edge bandwidth and 450 build minutes. Vercel remains simpler out of the box for full Next.js SSR, Image Optimization, and ISR without adapter setup.
+
+### Which free tier is better for a Next.js App Router project?
+If your project uses React Server Components, dynamic API routes, and Next.js Image Optimization under 125 GB monthly bandwidth, Vercel Free is the fastest path to production. If your Next.js app is mostly static or hits high traffic spikes, Cloudflare's free tier stretches bandwidth much further.
+
+### When do developers outgrow both Vercel Free and Cloudflare Free?
+You typically outgrow both free tiers when running persistent WebSockets, long-lived AI scraping/agent tasks beyond 30 to 60 seconds, or self-hosted workflow engines like n8n, at which point an always-on container host fits better.
 
 <NewsletterCallout
   context="I write practical engineering benchmarks on hosting, Next.js performance, and search visibility in The Art of Visibility."

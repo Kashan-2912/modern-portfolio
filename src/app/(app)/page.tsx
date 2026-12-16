@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import type { ProfilePage as PageSchema, WithContext } from "schema-dts"
 
+import { NewsletterCallout } from "@/components/monetization/newsletter-callout"
 import { SITE_INFO } from "@/config/site"
 import { About } from "@/features/portfolio/components/about"
 import { Blog } from "@/features/portfolio/components/blog"
@@ -10,6 +11,7 @@ import { Education } from "@/features/portfolio/components/education"
 import { Experiences } from "@/features/portfolio/components/experiences"
 import { GitHubContributions } from "@/features/portfolio/components/github-contributions"
 import { Overview } from "@/features/portfolio/components/overview"
+import { Panel, PanelContent } from "@/features/portfolio/components/panel"
 import { ProfileCover } from "@/features/portfolio/components/profile-cover"
 import { ProfileHeader } from "@/features/portfolio/components/profile-header"
 import { Projects } from "@/features/portfolio/components/projects"
@@ -74,6 +76,18 @@ export default function Page() {
 
         <Bookmarks />
         <Separator />
+
+        <Panel id="newsletter">
+          <PanelContent className="py-6">
+            <NewsletterCallout
+              showTopDivider={false}
+              context="I write practical breakdowns on AI systems, technical SEO, and Answer Engine Optimization (AEO) in The Art of Visibility."
+              serviceNote="Need a full-stack Next.js engineer, AI workflow architect, or technical SEO/AEO audit?"
+              serviceSlug="homepage-consult"
+            />
+          </PanelContent>
+        </Panel>
+        <Separator />
       </div>
     </>
   )
@@ -89,7 +103,28 @@ function getPageJsonLd(): WithContext<PageSchema> {
       "@type": "Person",
       name: USER.displayName,
       identifier: USER.username,
+      url: SITE_INFO.url,
+      jobTitle: USER.jobTitle,
+      description: USER.bio,
       image: toAbsoluteUrl(USER.avatar, SITE_INFO.url),
+      sameAs: [
+        "https://github.com/Kashan-2912",
+        "https://www.linkedin.com/in/itzkashan/",
+        "https://x.com/itzka_shan",
+        "https://www.instagram.com/itzka_shan/",
+        "https://itzkashan.substack.com/",
+        "https://www.upwork.com/freelancers/~01ec288c31651818ea",
+      ],
+      knowsAbout: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "MERN Stack",
+        "AI Agents",
+        "SaaS Engineering",
+        "Technical SEO",
+        "Answer Engine Optimization",
+      ],
     },
   }
 }

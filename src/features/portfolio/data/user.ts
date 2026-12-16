@@ -35,7 +35,7 @@ export const USER: User = {
 - Open source contributor with <strong style="color:#a8e524">40+</strong> **stars** on [GitQuest](https://gitquest.is-a.software/) and [API Doc Generator](https://clario-roan.vercel.app/); pursuing **BS Computer Science** at **COMSATS University Islamabad** (CGPA: 3.48/4.00).
 `,
   avatar: "/pic.png",
-  ogImage: "/pic.png",
+  ogImage: "/og-image.jpg",
   namePronunciationUrl: "/voice.mp3",
   timeZone: "Asia/Karachi",
   keywords: [

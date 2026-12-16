@@ -296,6 +296,14 @@ Developers can learn to stream data, prioritize work based on relevance, separat
 
 Do not treat unofficial specifications as confirmed. PC requirements should be considered authoritative only when Rockstar publishes them through an official channel.
 
+### What is GTA 6 built on?
+
+GTA 6 is built on Rockstar's proprietary RAGE (Rockstar Advanced Game Engine) family rather than a third-party engine like Unreal Engine. RAGE integrates custom world streaming, Euphoria-style character physics, weather and lighting simulation, and platform-specific rendering pipelines tuned for massive open worlds.
+
+### How does GTA 6 handle shader compiling pipelines and optimization?
+
+To eliminate frame-time drops and traversal stutter as players move rapidly across Vice City and Leonida, open-world engines pre-compile shader variants per target GPU architecture, stream LOD assets asynchronously ahead of camera travel, and throttle distant NPC and physics updates within strict frame budgets.
+
 ## Final takeaway
 
 The most impressive technology behind GTA 6 is not one secret feature. It is the coordination of many systems under strict budgets: world streaming, level of detail, crowd behavior, animation, physics, rendering, storage, and platform optimization.
@@ -319,7 +327,7 @@ Until Rockstar publishes more technical details, the best analysis is evidence-l
   <EditorialResourceItem
     id="udemy"
     placement="gta6_architecture_education"
-    title="Udemy — C++, Graphics & Game Engine Courses"
+    title="Udemy: C++, Graphics & Game Engine Courses"
     tag="Video Courses"
     note="Practical walkthroughs on C++ memory management, rendering pipelines, and real-time game loops."
     ctaLabel="Browse courses"

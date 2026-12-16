@@ -80,7 +80,7 @@ export const AFFILIATES = {
     category: "education",
     isAffiliate: true,
   },
-  // TBD partner slots — populate url once approved
+  // TBD partner slots: populate url once approved
   apify: {
     name: "Apify",
     url: null,
@@ -115,5 +115,5 @@ export const NEWSLETTER = {
 
 export const CALENDLY = {
   url: "https://calendly.com/mkashan2912/20x-your-output-with-1x-team",
-  label: "Book a 15-min architecture call",
+  label: "Book a 30-min architecture call",
 } as const

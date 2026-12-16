@@ -3,7 +3,7 @@ import { ArrowLeftIcon } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import type { SoftwareApplication, WithContext } from "schema-dts"
+import type { BreadcrumbList, SoftwareApplication, WithContext } from "schema-dts"
 
 import { FramedImage } from "@/components/embed"
 import { InlineTOC } from "@/components/inline-toc"
@@ -57,6 +57,8 @@ export async function generateMetadata({
       canonical: projectUrl,
     },
     openGraph: {
+      title,
+      description,
       url: projectUrl,
       type: "article",
       publishedTime: new Date(createdAt).toISOString(),
@@ -72,6 +74,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      title,
+      description,
       site: X_USERNAME,
       creator: X_USERNAME,
       images: [ogImage],
@@ -103,6 +107,12 @@ export default async function Page({
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(getProjectJsonLd(doc, projectInfo)).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(getProjectBreadcrumbJsonLd(doc)).replace(/</g, "\\u003c"),
         }}
       />
 
@@ -183,9 +193,40 @@ function getProjectJsonLd(
       "@type": "Person",
       name: USER.displayName,
       identifier: USER.username,
+      url: SITE_INFO.url,
       image: toAbsoluteUrl(USER.avatar, SITE_INFO.url),
     },
     applicationCategory: "WebApplication",
     operatingSystem: "Web",
+  }
+}
+
+function getProjectBreadcrumbJsonLd(doc: {
+  metadata: { title: string }
+  slug: string
+}): WithContext<BreadcrumbList> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_INFO.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Projects",
+        item: `${SITE_INFO.url}/#projects`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: doc.metadata.title,
+        item: `${SITE_INFO.url}/projects/${doc.slug}`,
+      },
+    ],
   }
 }

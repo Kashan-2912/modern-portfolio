@@ -511,3 +511,60 @@
     display: none;
   }
 }
+
+@property --newsletter-glow-angle {
+  syntax: "<angle>";
+  initial-value: 360deg;
+  inherits: false;
+}
+
+@keyframes newsletter-border-orbit-ccw {
+  from {
+    --newsletter-glow-angle: 360deg;
+  }
+  to {
+    --newsletter-glow-angle: 0deg;
+  }
+}
+
+.newsletter-glow-shell {
+  position: relative;
+  border-radius: 0.75rem;
+  padding: 1.5px;
+  background-color: var(--color-edge);
+  isolation: isolate;
+}
+
+.newsletter-glow-arc,
+.newsletter-glow-halo {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--newsletter-glow-angle),
+    transparent 0deg,
+    transparent 276deg,
+    rgba(249, 115, 22, 0.18) 298deg,
+    rgba(251, 146, 60, 0.92) 334deg,
+    rgba(255, 237, 213, 1) 346deg,
+    rgba(234, 88, 12, 0.55) 356deg,
+    transparent 360deg
+  );
+  animation: newsletter-border-orbit-ccw 4.5s linear infinite;
+}
+
+.newsletter-glow-halo {
+  inset: -2px;
+  z-index: -1;
+  filter: blur(8px);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-glow-arc,
+  .newsletter-glow-halo {
+    animation: none;
+    --newsletter-glow-angle: 315deg;
+  }
+}

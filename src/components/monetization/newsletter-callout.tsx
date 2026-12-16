@@ -5,83 +5,105 @@ import { usePathname } from "next/navigation"
 
 import { CALENDLY, NEWSLETTER } from "@/config/affiliates"
 import { trackEvent } from "@/lib/events"
+import { cn } from "@/lib/utils"
 
 export interface NewsletterCalloutProps {
   context?: string
   serviceNote?: string
   serviceSlug?: string
+  showTopDivider?: boolean
+  className?: string
 }
 
 /**
- * Restrained end-of-article footer linking to "The Art of Visibility" newsletter
- * and, when relevant to the topic, a quiet engineering architecture call link.
+ * Restrained end-of-article / landing card linking to "The Art of Visibility" newsletter
+ * and, when relevant, a 30-min Calendly architecture call with an anticlockwise orange edge glow.
  */
 export function NewsletterCallout({
   context,
   serviceNote,
   serviceSlug,
+  showTopDivider = true,
+  className,
 }: NewsletterCalloutProps) {
   const pathname = usePathname()
 
-  return (
-    <aside className="not-prose mt-8 rounded-xl border border-edge bg-background p-4 sm:p-5">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div className="space-y-1">
-          <div className="flex items-center gap-1.5 font-mono text-xs font-medium text-muted-foreground">
-            <MailIcon className="size-3.5" />
-            <span>Newsletter · {NEWSLETTER.name}</span>
+  const card = (
+    <div className="newsletter-glow-shell">
+      <div aria-hidden className="newsletter-glow-halo" />
+      <div aria-hidden className="newsletter-glow-arc" />
+
+      <div className="relative z-1 rounded-[10.5px] bg-background p-4 sm:p-5">
+        <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+          <div className="min-w-0 space-y-1">
+            <div className="flex items-center gap-1.5 font-mono text-xs font-medium text-muted-foreground">
+              <MailIcon className="size-3.5 shrink-0" />
+              <span className="truncate">Newsletter · {NEWSLETTER.name}</span>
+            </div>
+            <p className="text-sm leading-relaxed text-foreground">
+              {context ?? NEWSLETTER.tagline}
+            </p>
           </div>
-          <p className="text-sm leading-relaxed text-foreground">
-            {context ?? NEWSLETTER.tagline}
-          </p>
-        </div>
 
-        <a
-          href={NEWSLETTER.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => {
-            trackEvent({
-              name: "newsletter_click",
-              properties: {
-                page: pathname || "/",
-                source: "article_callout",
-              },
-            })
-          }}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-edge bg-muted/40 px-3 py-2 font-mono text-xs font-medium text-foreground transition-colors hover:bg-accent"
-        >
-          Read on Substack
-          <ArrowUpRightIcon className="size-3.5 text-muted-foreground" />
-        </a>
-      </div>
-
-      {serviceNote && (
-        <div className="mt-4 flex flex-col justify-between gap-2 border-t border-edge pt-3 sm:flex-row sm:items-center">
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {serviceNote}
-          </p>
           <a
-            href={CALENDLY.url}
+            href={NEWSLETTER.url}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => {
               trackEvent({
-                name: "service_cta_click",
+                name: "newsletter_click",
                 properties: {
-                  service: serviceSlug ?? "architecture_call",
                   page: pathname || "/",
+                  source: "article_callout",
                 },
               })
             }}
-            className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium text-foreground underline decoration-edge underline-offset-4 transition-colors hover:decoration-foreground"
+            className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg border border-edge bg-muted/40 px-3.5 py-2 font-mono text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:bg-accent sm:w-auto"
           >
-            <CalendarIcon className="size-3 text-muted-foreground" />
-            <span>{CALENDLY.label}</span>
-            <ArrowUpRightIcon className="size-3 text-muted-foreground" />
+            Read on Substack
+            <ArrowUpRightIcon className="size-3.5 text-muted-foreground" />
           </a>
         </div>
+
+        {serviceNote && (
+          <div className="mt-4 flex flex-col items-start gap-2 border-t border-edge pt-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <p className="min-w-0 text-xs leading-relaxed text-muted-foreground">
+              {serviceNote}
+            </p>
+            <a
+              href={CALENDLY.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                trackEvent({
+                  name: "service_cta_click",
+                  properties: {
+                    service: serviceSlug ?? "architecture_call",
+                    page: pathname || "/",
+                  },
+                })
+              }}
+              className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-medium whitespace-nowrap text-foreground underline decoration-edge underline-offset-4 transition-colors hover:decoration-foreground"
+            >
+              <CalendarIcon className="size-3.5 shrink-0 text-muted-foreground" />
+              <span>{CALENDLY.label}</span>
+              <ArrowUpRightIcon className="size-3.5 shrink-0 text-muted-foreground" />
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+
+  return (
+    <aside
+      className={cn(
+        "not-prose",
+        showTopDivider ? "mt-8 border-t border-edge pt-8" : "mt-0",
+        className
       )}
+    >
+      {card}
     </aside>
   )
 }

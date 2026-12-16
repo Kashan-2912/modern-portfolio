@@ -391,6 +391,19 @@ The pattern scales: you can add more intents, replace the regex parser with a so
 
 If you are also building paid scraping or MCP tools to feed your agents, see [How Much Can Developers Earn from Apify Actors?](/blog/how-much-can-developers-earn-from-apify-actors).
 
+---
+
+## Frequently Asked Questions
+
+### How do I run an AI workflow for a Next.js service without expensive API bills?
+Route simple intent classification and extraction to smaller, cheaper models (or deterministic regex/code nodes like the `Classify Intent` step above), enable prompt caching for repeated system instructions, and self-host n8n on a usage-based container rather than paying per-execution SaaS markups.
+
+### How can I automate repetitive tasks in a Next.js service with an AI agent?
+Expose a signed Next.js API route (`/api/agent`) that forwards structured user requests over HTTPS with an HMAC signature (`x-n8n-signature`) to an n8n Webhook node, branch by intent with an `IF` or AI Agent node, and return the JSON result via `Respond to Webhook`.
+
+### Should I use the n8n AI Agent node or separate webhook branches?
+Use explicit `IF` or Switch branches when you have predictable business workflows (order status, email, calendar) because they are faster, cheaper, and deterministic. Reserve the n8n AI Agent node with tool calling for open-ended queries where the model must choose dynamically across multiple APIs.
+
 <NewsletterCallout
   context="Subscribe to The Art of Visibility for practical AI agent architectures, automation workflows, and AEO growth notes."
   serviceNote="Need help wiring Next.js applications to production n8n or LLM agent pipelines?"
