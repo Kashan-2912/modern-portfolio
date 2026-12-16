@@ -12,11 +12,8 @@ export type AffiliateCategory =
   | "hosting"
   | "book"
   | "automation"
-  | "analytics"
   | "seo"
   | "education"
-  | "study"
-  | "support"
 
 export interface AffiliateEntry {
   name: string
@@ -76,19 +73,19 @@ export const AFFILIATES = {
     category: "book",
     isAffiliate: true,
   },
+  udemy: {
+    name: "Udemy",
+    url: "https://trk.udemy.com/aN0YNq",
+    network: "impact",
+    category: "education",
+    isAffiliate: true,
+  },
   // TBD partner slots — populate url once approved
   apify: {
     name: "Apify",
     url: null,
     network: "direct",
     category: "automation",
-    isAffiliate: true,
-  },
-  aiStudyApp: {
-    name: "AI Study & Math Companion",
-    url: null,
-    network: "impact",
-    category: "study",
     isAffiliate: true,
   },
   semrush: {
@@ -98,33 +95,12 @@ export const AFFILIATES = {
     category: "seo",
     isAffiliate: true,
   },
-  n8nCloud: {
-    name: "n8n Cloud",
-    url: null,
-    network: "partnerstack",
-    category: "automation",
-    isAffiliate: true,
-  },
-  dataFast: {
-    name: "DataFast",
-    url: null,
-    network: "direct",
-    category: "analytics",
-    isAffiliate: true,
-  },
   educative: {
     name: "Educative",
     url: null,
     network: "impact",
     category: "education",
     isAffiliate: true,
-  },
-  buyMeACoffee: {
-    name: "Buy Me a Coffee",
-    url: null,
-    network: "other",
-    category: "support",
-    isAffiliate: false,
   },
 } as const satisfies Record<string, AffiliateEntry>
 
