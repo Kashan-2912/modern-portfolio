@@ -23,8 +23,20 @@ import { cn } from "@/lib/utils"
 import { toAbsoluteUrl } from "@/utils/url"
 
 export const metadata: Metadata = {
+  title: {
+    absolute: "Hire Best Product & AI Agents Developer in Pakistan | Kashan",
+  },
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: "Hire Best Product & AI Agents Developer in Pakistan | Kashan",
+    description: SITE_INFO.description,
+    url: "/",
+  },
+  twitter: {
+    title: "Hire Best Product & AI Agents Developer in Pakistan | Kashan",
+    description: SITE_INFO.description,
   },
 }
 
@@ -150,6 +162,10 @@ function getPageJsonLd(): WithContext<PageSchema> {
         "GCP",
         "Cloud Security & Compliance",
         "AI Agents",
+        "Autonomous AI Agents",
+        "AI Automation",
+        "n8n Automation",
+        "RAG Pipelines",
         "Technical SEO",
         "Answer Engine Optimization",
       ],
