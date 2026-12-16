@@ -11,10 +11,11 @@ export const EDUCATION: Experience[] = [
         title: "Bachelor of Science in Computer Science",
         employmentPeriod: {
           start: "2022",
-          end: "2026",
+          end: "Jun 2026",
         },
         icon: "education",
-        description: `- Relevant courses include Data Structures and Algorithms, OOP, Database Systems, Computer Networks, Software Engineering, AI, Machine Learning, Mobile App Development, and Web Technologies.
+        description: `- CGPA: 3.52 / 4.00.
+- Relevant courses include Data Structures and Algorithms, OOP, Database Systems, Operating Systems, Computer Networks, Software Engineering, AI, Machine Learning, Mobile App Development, and Web Technologies.
 - Participated in COMPETE'24, a university-level competitive Web Development event.
 - Participated in GDSC Bootcamps on Build with AI.`,
         skills: [
@@ -23,9 +24,11 @@ export const EDUCATION: Experience[] = [
           "Information Security",
           "COAL",
           "Compiler Construction",
-          "DevOps",  
+          "DevOps",
           "DSA",
           "OOP",
+          "OS",
+          "CCNA",
           "AI",
           "Machine Learning",
           "Software Engineering",
@@ -40,11 +43,11 @@ export const EDUCATION: Experience[] = [
   },
   {
     id: "hssc",
-    companyName: "Pre-Engineering | Intermediate (HSSC)",
+    companyName: "Islamabad College for Boys, G-6/3",
     positions: [
       {
         id: "1",
-        title: "Pre-Engineering | Intermediate (HSSC)",
+        title: "HSSC Pre-Engineering",
         employmentPeriod: {
           start: "2020",
           end: "2022",
@@ -57,11 +60,11 @@ export const EDUCATION: Experience[] = [
   },
   {
     id: "ssc",
-    companyName: "Secondary School | SSC",
+    companyName: "Islamabad Model School for Boys, G-6/4",
     positions: [
       {
         id: "1",
-        title: "Secondary School | SSC",
+        title: "SSC (Matriculation)",
         employmentPeriod: {
           start: "2018",
           end: "2020",

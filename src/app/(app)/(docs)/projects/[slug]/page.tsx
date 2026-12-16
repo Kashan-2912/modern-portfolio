@@ -1,6 +1,10 @@
-import { format } from "date-fns"
 import { getTableOfContents } from "fumadocs-core/content/toc"
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react"
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  GithubIcon,
+} from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -111,9 +115,6 @@ export default async function Page({
   const coverImage = doc.metadata.image || projectInfo?.cover
   const faqs = extractFaqsFromMdx(doc.content)
   const readingTime = getReadingTimeMinutes(getWordCount(doc.content))
-  const showUpdatedDate =
-    Boolean(doc.metadata.updatedAt) &&
-    String(doc.metadata.updatedAt) !== String(doc.metadata.createdAt)
   const relatedProjects = getRelatedProjectDocs(getAllProjectDocs(), slug)
 
   return (
@@ -172,43 +173,54 @@ export default async function Page({
 
         <p className="text-muted-foreground">{doc.metadata.description}</p>
 
-        <div className="not-prose mb-6 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-xs text-muted-foreground">
-          {projectInfo?.badge && (
-            <span className="inline-flex items-center rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-600 dark:text-amber-400">
-              {projectInfo.badge}
-            </span>
-          )}
-          <span>{USER.displayName}</span>
-          <span aria-hidden>·</span>
-          <time dateTime={new Date(doc.metadata.createdAt).toISOString()}>
-            {format(new Date(doc.metadata.createdAt), "MMM d, yyyy")}
-          </time>
-          {showUpdatedDate && doc.metadata.updatedAt && (
-            <>
-              <span aria-hidden>·</span>
-              <span>
-                Updated{" "}
-                <time dateTime={new Date(doc.metadata.updatedAt).toISOString()}>
-                  {format(new Date(doc.metadata.updatedAt), "MMM d, yyyy")}
-                </time>
+        <div className="not-prose mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-edge bg-muted/20 px-3.5 py-2.5">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+            {projectInfo?.badge && (
+              <span className="inline-flex items-center rounded-full border border-orange-500/30 bg-orange-500/10 px-2.5 py-0.5 text-[11px] font-medium text-orange-600 dark:text-orange-400">
+                {projectInfo.badge}
               </span>
-            </>
-          )}
-          <span aria-hidden>·</span>
-          <span>{readingTime} min read</span>
-          {projectInfo?.link && (
-            <>
-              <span aria-hidden>·</span>
-              <a
-                href={projectInfo.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
-              >
-                Visit {projectInfo.title}
-                <ArrowUpRightIcon className="size-3.5" />
-              </a>
-            </>
+            )}
+            {projectInfo?.period && (
+              <span className="inline-flex items-center rounded-md border border-edge bg-background/60 px-2 py-0.5 text-[11px] text-foreground/80">
+                {projectInfo.period.end &&
+                projectInfo.period.end !== projectInfo.period.start
+                  ? `${projectInfo.period.start} - ${projectInfo.period.end}`
+                  : projectInfo.period.start}
+              </span>
+            )}
+            <span className="text-[11px] text-muted-foreground">
+              {readingTime} min read
+            </span>
+          </div>
+
+          {(projectInfo?.link || projectInfo?.github) && (
+            <div className="flex flex-wrap items-center gap-2">
+              {projectInfo.github && projectInfo.github !== projectInfo.link && (
+                <a
+                  href={projectInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-edge bg-background px-3 font-mono text-xs font-medium text-foreground transition-colors hover:bg-accent-muted"
+                >
+                  <GithubIcon className="size-3.5" />
+                  GitHub
+                  <ArrowUpRightIcon className="size-3.5 text-muted-foreground" />
+                </a>
+              )}
+              {projectInfo.link && (
+                <a
+                  href={projectInfo.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-foreground px-3.5 font-mono text-xs font-semibold text-background transition-opacity hover:opacity-90"
+                >
+                  {projectInfo.link.includes("github.com")
+                    ? "View Workflow"
+                    : "Live Site"}
+                  <ArrowUpRightIcon className="size-3.5" />
+                </a>
+              )}
+            </div>
           )}
         </div>
 

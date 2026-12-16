@@ -1,0 +1,115 @@
+---
+title: "SkillNest: AI Learning Assistant With Roadmaps, RAG & Pods"
+description: "BSCS Final Year Project on Next.js 15 and NestJS 11 with Groq LLM quizzes, 384-dim Xenova Transformer RAG mentor, forgetting-curve retention, and Socket.IO."
+image: /project-showcase/skillnest-cover.png
+imageAlt: "SkillNest dark crimson landing page showing Master New Skills with AI-Powered Learning Assistant, AI Mentor online status, and progress dashboard"
+imageCaption: "SkillNest (skillnest-xi.vercel.app) pairs personalized AI roadmaps, Groq LLM quizzes, 384-dim RAG mentorship, and peer learning pods."
+applicationCategory: "EducationalApplication"
+price: "0"
+keywords:
+  - "AI learning assistant"
+  - "adaptive learning platform"
+  - "RAG AI mentor"
+  - "spaced repetition quiz engine"
+  - "NestJS Next.js FYP architecture"
+  - "SkillNest"
+createdAt: "2026-06-01"
+updatedAt: "2026-12-17"
+---
+
+<Callout title="At a Glance">
+
+**SkillNest** (`skillnest-xi.vercel.app`) is an AI-powered learning platform built as a BS Computer Science Final Year Project at COMSATS University Islamabad. It combines adaptive study roadmaps, fast AI quizzes, smart memory reminders, a 24/7 AI mentor, and live peer study groups in one workspace.
+
+- **Verified Traction**: Serving **10+ active learners** across **10+ curated tracks** with a **95% goal completion rate**.
+- **Built For**: Self-taught developers, CS students, and mentors wanting active practice instead of passive videos.
+- **Core Stack**: Next.js 15 frontend, NestJS 11 backend, NeonDB Postgres, Groq LLM, and Socket.IO.
+
+</Callout>
+
+## What Problem SkillNest Solves
+
+Most learners do not quit because good courses are hard to find. They stall because watching long playlists gives a false sense of progress, and two weeks later the material is forgotten.
+
+SkillNest turns passive watching into an active loop. It checks what you know, schedules quick reviews right before your memory fades, and matches your exact weak spots with trusted tutorials and real tutors.
+
+---
+
+## How SkillNest Helps You Actually Remember
+
+Every feature on the platform moves a learner from confusion to real mastery in small, repeatable steps:
+
+- **Personalized Study Roadmaps**: Breaks big engineering topics into clear weekly milestones tailored to your current level and study pace.
+- **Instant AI Quizzes & Feedback**: Generates fresh quizzes and grades written answers with specific explanations, not just pass-or-fail scores.
+- **Smart Memory Reminders**: Tracks how quickly each concept fades so short review checks show up before you forget them.
+- **24/7 Context-Aware AI Mentor**: Pulls relevant tutorials and references from your current track instead of giving generic chat replies.
+- **Peer Learning Pods & Real Tutors**: Groups learners by topic and weekly pace alongside 1-on-1 code reviews and live calls.
+- **Daily Streaks, XP & Badges**: Keeps momentum visible with weekly challenges, achievement badges, and community leaderboards.
+
+---
+
+## System Architecture
+
+SkillNest runs as a split client-server application built across two dedicated repositories. A three-portal **Next.js 15** web app talks over REST APIs, AI streams, and **Socket.IO** gateways to a modular **NestJS 11** backend.
+
+<FramedImage
+  src="/project-showcase/skillnest-architecture.png"
+  alt="SkillNest system architecture diagram showing Next.js 15 Learner Tutor and Admin portals connected to 12 NestJS 11 backend modules, Groq LLM, Xenova 384-dim RAG embeddings, Socket.IO, NeonDB Prisma 7, and Strapi CMS"
+  caption="End-to-end SkillNest architecture connecting the Next.js 15 frontend portals, 12 NestJS 11 feature modules, 384-dim Transformer RAG engine, and NeonDB/Strapi storage."
+  className="w-full"
+/>
+
+---
+
+## Under the Hood (Tech Stack & Repositories)
+
+Keeping heavy technical choices cleanly separated kept both teams productive and avoided slow external vector database costs:
+
+| Layer | Technologies & Modules | Engineering Role |
+| :--- | :--- | :--- |
+| **Frontend Portals** | `SkillNest-frontend`, Next.js 15, React 19, Tailwind CSS v4, Radix UI, Monaco Editor | Role-gated Learner (`/learner/*`), Tutor (`/tutor/*`), and Admin (`/admin/*`) views with Recharts analytics |
+| **Backend API & Auth** | `SkillNest-Backend`, NestJS 11 (12 modules), JWT, Google OAuth, `zod`, Jest | Modular domain APIs (`AuthModule`, `UserModule`, `ProfileModule`, `TutorProjectSuggestionModule`) |
+| **AI & Vector Search** | `AiModule` (`groq-sdk`), `RecommendationModule` (`@xenova/transformers`, `cheerio`), `MentorModule`, `RetentionModule` | Sub-second quiz grading, 384-dim local embeddings for RAG search, and half-life retention scheduling |
+| **Realtime & Social** | `ChatModule`, `CommunityModule`, `GamificationModule`, Socket.IO, `ws` | Live Pod chatrooms, 1-on-1 mentor calls, XP tracking, and leaderboard events |
+| **Database & CMS** | PostgreSQL (NeonDB), Prisma 7 (`@prisma/adapter-neon`), Strapi CMS | Transactional learner progress alongside decoupled curriculum management |
+| **Media & Email** | Cloudinary, Multer, Nodemailer | Code review file uploads, auth OTPs, and spaced-repetition email reminders |
+
+For similar full-stack builds combining real-time coordination and databases, explore [Cadenzo](/projects/cadenzo) or [Grothiv](/projects/grothiv).
+
+---
+
+## Frequently Asked Questions
+
+### How does SkillNest predict when a student is about to forget a topic?
+
+SkillNest logs your past quiz scores and review intervals in PostgreSQL. Using forgetting-curve math inspired by Duolingo's half-life regression, it triggers a short review check right before your recall drops.
+
+### Why use 384-dimensional embeddings for the AI Mentor?
+
+Running compact 384-dimensional embeddings inside the backend avoids paid vector database subscriptions while still matching weak topics to verified curriculum tutorials in milliseconds.
+
+### Does SkillNest include real human tutors alongside AI?
+
+Yes. Beyond the 24/7 AI Mentor, approved tutors log into a dedicated portal to grade submissions, host live Socket.IO chat or calls, and suggest hands-on capstone projects.
+
+### How are SkillNest's frontend and backend organized?
+
+`SkillNest-frontend` houses the Next.js 15 Learner, Tutor, and Admin portals with an embedded Monaco code editor, while `SkillNest-Backend` runs a 12-module NestJS 11 server over REST and Socket.IO.
+
+### Where can I test SkillNest or view the code?
+
+You can visit the live site at `skillnest-xi.vercel.app` or inspect the `SkillNest-Backend` and `SkillNest-frontend` links below.
+
+---
+
+## Links
+
+- [Visit SkillNest Live](https://skillnest-xi.vercel.app/)
+- [SkillNest Backend Repository (GitHub)](https://github.com/Kashan-2912/SkillNest-Backend)
+- [SkillNest Frontend Repository (GitHub)](https://github.com/Kashan-2912/SkillNest-frontend)
+
+<NewsletterCallout
+  context="Follow The Art of Visibility for RAG engineering notes, adaptive learning architecture, and zero-to-one AI SaaS builds."
+  serviceNote="Building a RAG learning assistant, Groq LLM product, or real-time Next.js + NestJS platform?"
+  serviceSlug="project-skillnest"
+/>

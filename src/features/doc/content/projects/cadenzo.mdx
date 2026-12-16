@@ -84,9 +84,9 @@ If you are comparing schedulers for multi-platform publishing or looking for a *
 
 Building Cadenzo part-time taught several practical engineering lessons about third-party social APIs and developer velocity:
 
-1. **Idempotent Asynchronous Queues**: Social network endpoints fail intermittently, expire tokens unexpectedly, or enforce per-minute rate limits. Every scheduled slot runs through idempotent background workers with automatic OAuth token refresh and structured retry handling so a transient API hiccup never double-posts a thread.
-2. **Large Media Chunking**: Uploading 4K YouTube videos and high-bitrate Instagram Reels cannot live inside standard serverless HTTP timeouts. Heavy media streams through resumable upload pipelines detached from the browser session.
-3. **Intentional Neo-Brutalist UI**: Most SaaS dashboards drown creators in washed-out gray cards and tiny menus. Built on **Next.js**, **React**, **TypeScript**, **Tailwind CSS**, **Node.js**, and **Vercel**, Cadenzo uses bold borders, high-contrast typography, and clear state feedback so creators know immediately whether a post is Draft, Queued, or Published.
+1. **Durable Temporal Scheduled Publishing**: Social network endpoints fail intermittently, expire tokens unexpectedly, or enforce per-minute rate limits. Every scheduled slot runs through durable **Temporal** workflows with **NestJS** workers, **PostgreSQL (NeonDB)** + **Prisma** state tracking, automatic OAuth token refresh, and structured retries so a transient API hiccup never double-posts a thread.
+2. **Large Media Chunking & Cloud Infrastructure**: Uploading 4K YouTube videos and high-bitrate Instagram Reels cannot live inside standard serverless HTTP timeouts. Media uploads stream into **Cloudflare R2** object storage and process cleanly inside **Docker** containers hosted on **DigitalOcean**, decoupled from the Next.js frontend.
+3. **Intentional Neo-Brutalist UI & Planned AI Copilot**: Built on **Next.js**, **React**, **TypeScript**, and **Tailwind CSS**, Cadenzo uses bold borders and clear publishing states (`Draft`, `Queued`, `Published`), with **AI post script generation from top performers and AI graphics** rolling out next.
 
 If you are architecting a SaaS with heavy background jobs or comparing edge hosting costs while building side startups, read my [Vercel vs Cloudflare free tier comparison](/blog/vercel-vs-cloudflare-free-tier-comparison), or look at how [Grothiv](/projects/grothiv) pairs founders who need distribution partners alongside engineering.
 

@@ -399,15 +399,17 @@
 }
 
 @utility prose-mkash {
-  @apply prose-headings:tracking-tight prose-headings:text-balance prose-h2:font-semibold;
+  @apply prose-headings:tracking-tight prose-headings:text-balance prose-h2:mt-10 prose-h2:mb-4 prose-h2:font-semibold prose-h3:mt-7 prose-h3:mb-2.5;
+  @apply prose-p:my-4 prose-p:leading-[1.75] prose-p:text-foreground/85;
+  @apply prose-li:my-2 prose-li:leading-[1.7] prose-li:text-foreground/85;
   @apply prose-a:font-medium prose-a:wrap-break-word prose-a:text-foreground prose-a:underline prose-a:underline-offset-4;
   @apply prose-code:rounded-md prose-code:border prose-code:bg-muted/50 prose-code:px-[0.3rem] prose-code:py-[0.2rem] prose-code:text-sm prose-code:font-normal prose-code:before:content-none prose-code:after:content-none;
-  @apply prose-strong:font-medium;
-  @apply prose-hr:border-edge;
+  @apply prose-strong:font-semibold prose-strong:text-foreground;
+  @apply prose-hr:my-8 prose-hr:border-edge;
 }
 
 @utility code-inline {
-  @apply rounded-md border bg-muted/50 px-1.5 py-0.5 font-mono text-[0.8125rem] whitespace-pre-wrap in-data-table-nowrap:whitespace-nowrap;
+  @apply rounded border border-edge/80 bg-muted/40 px-1.5 py-0.5 font-mono text-[0.8em] text-foreground/90 whitespace-pre-wrap in-data-table-nowrap:whitespace-nowrap;
 }
 
 @utility prose-no-margin {

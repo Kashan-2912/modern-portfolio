@@ -162,7 +162,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 }
 ```
 
-Next.js serves this file at `/sitemap.xml`. Include canonical, publicly accessible pages—not every URL your application can technically render. Update `lastModified` when the content meaningfully changes, not on every request, otherwise crawlers receive noisy signals.
+Next.js serves this file at `/sitemap.xml`. Include canonical, publicly accessible pages, not every URL your application can technically render. Update `lastModified` when the content meaningfully changes, not on every request, otherwise crawlers receive noisy signals.
 
 A sitemap does not guarantee ranking or indexing. It helps discovery; useful content and a technically accessible page still determine whether a URL earns visibility.
 
@@ -187,7 +187,7 @@ export default function robots(): MetadataRoute.Robots {
 
 Be careful with `disallow`. It prevents crawling, not necessarily indexing. A blocked URL can still appear in search results if another page links to it. Do not disallow CSS, JavaScript, or public article paths that search engines need to render and understand your site.
 
-Your public blog should normally be crawlable. Private dashboards, internal tools, and API routes are better candidates for restrictions—but authentication and authorization must protect those routes independently.
+Your public blog should normally be crawlable. Private dashboards, internal tools, and API routes are better candidates for restrictions, though authentication and authorization must protect those routes independently.
 
 ## Add Structured Data for Article Context
 

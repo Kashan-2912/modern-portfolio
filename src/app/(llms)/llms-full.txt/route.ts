@@ -48,8 +48,10 @@ const projectsText = `## Projects
 
 ${PROJECTS.map((item) => {
   const skills = `\n\nSkills: ${item.skills.join(", ")}`
+  const caseStudy = item.slug ? `\nCase Study: ${SITE_INFO.url}/projects/${item.slug}` : ""
+  const github = item.github ? `\nGitHub: ${item.github}` : ""
   const description = item.description ? `\n\n${item.description.trim()}` : ""
-  return `### ${item.title}\n\nProject URL: ${item.link}${skills}${description}`
+  return `### ${item.title}\n\nProject URL: ${item.link}${caseStudy}${github}${skills}${description}`
 }).join("\n\n")}
 `
 
@@ -68,7 +70,7 @@ async function getBlogContent() {
 }
 
 async function getContent() {
-  return `<SYSTEM>This document contains comprehensive information about ${USER.displayName}'s professional profile, portfolio, and blog content. It includes personal details, work experience, projects, achievements, certifications, and all published blog posts. This data is formatted for consumption by Large Language Models (LLMs) to provide accurate and up-to-date information about ${USER.displayName}'s background, skills, and expertise as a Full Stack Developer.</SYSTEM>
+  return `<SYSTEM>This document contains comprehensive information about ${USER.displayName}'s professional profile, portfolio, and blog content. It includes personal details, work experience, projects, achievements, certifications, and all published blog posts. This data is formatted for consumption by Large Language Models (LLMs) to provide accurate and up-to-date information about ${USER.displayName}'s background, skills, and expertise as a Full Stack SaaS, Product & AI Agents Developer.</SYSTEM>
 
 # ${USER.displayName}
 

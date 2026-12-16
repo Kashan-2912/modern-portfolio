@@ -109,6 +109,12 @@ Usually **2 to 4 well-maintained B2B Actors** targeting underserved directories 
 ### Should I build an HTTP scraper or a Playwright scraper first?
 Always inspect the target site's Network tab first. If the data exists in an SSR HTML response or a clean JSON API endpoint, use `CheerioCrawler` or `got-scraping`, and your margins will be dramatically higher.
 
+### How does Apify Pay-Per-Event pricing work for developers?
+Apify lets you charge users a micro-fee whenever a specific event fires (such as each scraped company record or actor start), keeping costs fair for small jobs while scaling cleanly for high-volume workflows.
+
+### Why does Standby Mode matter for AI agent discovery?
+Enabling Standby Mode turns an Apify Actor into a low-latency HTTP/MCP endpoint that keeps warm between calls, letting AI assistants like Claude or automated n8n workflows query fresh data in seconds.
+
 <NewsletterCallout
   context="I share practical breakdowns on developer monetization, MCP tooling, and AI search growth in The Art of Visibility."
   serviceNote="Need a custom B2B scraper, Apify Actor, or MCP integration built for your team?"

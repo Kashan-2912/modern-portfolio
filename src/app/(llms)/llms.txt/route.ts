@@ -14,7 +14,7 @@ const content = `# ${SITE_INFO.name}
 - [Projects](${SITE_INFO.url}/projects.md): Selected projects that show my skills and creativity.
 - [Certifications](${SITE_INFO.url}/certifications.md): Certifications and credentials I've earned.
 - [Full Context (llms-full.txt)](${SITE_INFO.url}/llms-full.txt): Complete single-file portfolio, case studies, and full blog text for LLM retrieval.
-- [Newsletter — The Art of Visibility](https://itzkashan.substack.com/): Technical writing on AI, SEO, and Answer Engine Optimization (AEO).
+- [Newsletter: The Art of Visibility](https://itzkashan.substack.com/): Technical writing on AI, SEO, and Answer Engine Optimization (AEO).
 
 ## Blog
 

@@ -1,0 +1,118 @@
+---
+title: "FIFA 2026 Content Automation Pipeline (Python)"
+description: "Headless Python and GitHub Actions Shorts pipeline (Groq, Edge TTS, DeAPI, FFmpeg) generating 34.4K views, 97.9 watch hours, and 5,045 peak daily views."
+image: /project-showcase/fifa-automation-cover.png
+imageAlt: "YouTube Studio analytics for FIFA 2026 Content Automation showing 34.4K views, 97.9 watch hours, +25 subscribers, and 5,045 daily views peak on June 16, 2026"
+imageCaption: "YouTube Studio performance from Kashan-2912/yt-automation: 34.4K views, 97.9 watch hours, +25 subscribers, and a 5,045 single-day view peak."
+applicationCategory: "MultimediaApplication"
+price: "0"
+keywords:
+  - "YouTube Shorts automation Python"
+  - "GitHub Actions video pipeline"
+  - "headless ffmpeg automation"
+  - "Groq Edge TTS video generator"
+  - "FIFA 2026 content automation"
+createdAt: "2026-07-01"
+updatedAt: "2026-12-17"
+---
+
+<Callout title="At a Glance">
+
+**FIFA 2026 Content Automation** (`Kashan-2912/yt-automation`) is a completely automated Python video bot that writes, voices, illustrates, edits, and posts World Cup Shorts up to 3 times a day using zero paid servers.
+
+- **Verified Channel Results**: **34.4K views**, **97.9 watch hours**, **+25 subscribers**, and **5,045 views in one day** (June 16, 2026).
+- **Zero Server Cost**: Runs inside free GitHub Actions cloud runners with free-tier AI and TTS APIs.
+- **Core Stack**: Python 3.12, Groq Llama 3.3, Microsoft Edge TTS, DeAPI visuals, and FFmpeg.
+
+</Callout>
+
+## Real Channel Results (June to July 2026)
+
+Instead of editing vertical videos by hand every afternoon, I scheduled a cloud pipeline to follow US peak hours during the World Cup window. Here is what the live YouTube channel recorded:
+
+| Metric | Measured Result | What It Shows |
+| :--- | :--- | :--- |
+| **Total Views** | **34.4K views** | Consistent organic reach across the automated tournament run |
+| **Single-Day Peak** | **5,045 views** | Hit on Tuesday, June 16, 2026 on a 3-Short daily schedule |
+| **Total Watch Time** | **97.9 hours** | Viewers watched through thanks to paced voiceovers and bold captions |
+| **Subscriber Growth** | **+25 subscribers** | Organic channel growth with zero paid ads |
+| **Hosting Cost** | **\$0 / month** | Built entirely on GitHub Actions Ubuntu runners and free API tiers |
+
+---
+
+## How One Automated Short Gets Made
+
+Every scheduled run takes a blank prompt to a finished vertical 9:16 video in six automated steps:
+
+1. **Wake Up on Schedule**: GitHub Actions triggers the bot three times a day (`14:00`, `19:00`, and `00:00 UTC`) to match morning, afternoon, and evening US viewer traffic.
+2. **Pull Fresh Tournament Facts**: The script updates 2026 World Cup groups, squads, and stadiums, then checks its saved history so it never repeats an old story.
+3. **Write a Paced 45-Second Script**: Groq AI receives today's exact UTC date and writes a 120-to-155-word narration alongside scene prompts for visuals.
+4. **Generate Free Voiceover & Subtitles**: Microsoft Edge TTS turns the script into crisp voice audio and aligns exact timestamps for subtitles.
+5. **Create Visuals & Edit the Video**: The pipeline generates custom scene art, applies smooth Ken Burns zoom motion with FFmpeg, adds crossfades, and burns bold `Bebas Neue` captions onto the screen.
+6. **Publish Everywhere**: Finished vertical MP4 clips upload straight to YouTube Shorts, Instagram Reels, and Facebook automatically.
+
+---
+
+## System Architecture
+
+Inside `Kashan-2912/yt-automation`, one orchestrator coordinates modular scripts for tournament facts, LLM prompts, audio, imagery, FFmpeg video assembly, and social uploaders.
+
+<FramedImage
+  src="/project-showcase/fifa-architecture.png"
+  alt="FIFA 2026 Content Automation architecture diagram showing GitHub Actions 3x daily cron trigger, World Cup JSON sync, Groq Llama 3.3 scripting, Edge TTS, DeAPI async visuals, FFmpeg 9:16 Ken Burns rendering, and YouTube Shorts auto-upload"
+  caption="End-to-end yt-automation pipeline running headless on GitHub Actions Ubuntu runners from 2026 World Cup JSON sync through FFmpeg rendering to multi-platform Shorts publishing."
+  className="w-full"
+/>
+
+---
+
+## Under the Hood (`yt-automation` Modules)
+
+Using native **Python + FFmpeg** inside ephemeral GitHub runners keeps rendering fast and avoids per-minute fees charged by commercial AI video tools:
+
+| Stage | Module Path | Technology & Details |
+| :--- | :--- | :--- |
+| **Trigger & Orchestrator** | `.github/workflows/daily_short.yml`, `scripts/run_short.py` | 3x daily `cron` + `workflow_dispatch` on `ubuntu-latest` with Python 3.12 |
+| **Match Context & Dedup** | `scripts/update_wc_data.py`, `pipeline/story_history.py` | Refreshes `2026/worldcup.*.json` files and caches covered topics via `actions/cache` |
+| **AI Scripting** | `pipeline/groq_script.py` | Calls Groq `llama-3.3-70b-versatile` for strict JSON packs (supports English & Hindi) |
+| **Voice & Subtitles** | `pipeline/edge_tts_synth.py`, `pipeline/captions.py` | Free `edge-tts` (`en-US-GuyNeural`) segment MP3s plus timed `.srt` generation |
+| **Scene Artwork** | `pipeline/images.py` | Async DeAPI `txt2img` polling with `DEAPI_TOKENS` multi-key rotation & HF fallback |
+| **Headless Video Render** | `pipeline/render_short.py` | FFmpeg `9:16` 30fps compositor with 10 Ken Burns pans, `0.45s` fades, `Bebas Neue` text |
+| **Social Upload** | `pipeline/youtube_upload.py`, `pipeline/instagram_upload.py` | YouTube Data API v3, Instagram Graph API, and Facebook Page delivery |
+
+---
+
+## Frequently Asked Questions
+
+### How does `yt-automation` make and upload Shorts with no manual editing?
+
+A scheduled GitHub Actions workflow runs `scripts/run_short.py` three times a day. It refreshes 2026 tournament facts, writes a script with Groq, builds free audio via Edge TTS, generates art via DeAPI, edits a 9:16 video with FFmpeg, and uploads it via API.
+
+### What real traffic did the FIFA 2026 channel get?
+
+During its June to July 2026 run, the automated YouTube channel recorded **34.4K total views**, **97.9 watch hours**, **+25 subscribers**, and a single-day spike of **5,045 views** on June 16, 2026.
+
+### How does the bot avoid repeating the same World Cup story?
+
+The pipeline stores covered titles inside a cached history folder via GitHub `actions/cache` and passes recent stories into the AI prompt so every run picks a fresh angle.
+
+### Why use FFmpeg in GitHub Actions instead of paid video APIs?
+
+Paid video SaaS tools bill by the rendered minute. Running Python and native FFmpeg on ephemeral GitHub Actions runners gives full control over camera pans, transitions, and captions at zero server cost.
+
+### Where can I inspect the source code and workflow runs?
+
+Both the public `yt-automation` GitHub repository and its live GitHub Actions execution logs are linked below.
+
+---
+
+## Links
+
+- [GitHub Repository (yt-automation)](https://github.com/Kashan-2912/yt-automation)
+- [Live GitHub Actions Runs](https://github.com/Kashan-2912/yt-automation/actions)
+
+<NewsletterCallout
+  context="Follow The Art of Visibility for Python automation pipelines, ffmpeg tooling, and scalable content distribution systems."
+  serviceNote="Need a headless Python + ffmpeg video pipeline or CI/CD automation system?"
+  serviceSlug="project-fifa-automation"
+/>

@@ -1,0 +1,113 @@
+---
+title: "Luminary Care: Canadian Medical Wig Store & AI Try-On"
+description: "Canadian medical wig e-commerce platform with Replicate AI virtual hairstyle try-on, Stripe checkout, private Zoom consultations, and Sanity CMS."
+image: /project-showcase/luminary-cover.png
+imageAlt: "Luminary Care Medical Wigs catalog page showing filters for price, length, and cap construction alongside Bono Hair medical wigs"
+imageCaption: "Luminary Care (luminary-med.vercel.app) combines compassionate medical-grade wig filtering, Replicate AI virtual try-on, and Canada-wide Stripe checkout."
+applicationCategory: "ShoppingApplication"
+price: "0"
+keywords:
+  - "medical wig e-commerce Canada"
+  - "AI virtual wig try-on"
+  - "Replicate AI hairstyle preview"
+  - "custom Stripe storefront"
+  - "Sanity CMS e-commerce"
+  - "Luminary Care"
+createdAt: "2026-09-01"
+updatedAt: "2026-12-17"
+---
+
+<Callout title="At a Glance">
+
+**Luminary Care** (`luminary-med.vercel.app`) is a Canadian medical wig e-commerce platform built for patients experiencing hair loss during treatment and recovery. It pairs medical-grade human hair wigs with private AI virtual try-on and free Zoom fittings before checkout.
+
+- **Built Around Trust**: Designed to calm uncertainty when choosing a **$1,245 to $1,695** cranial prosthesis online.
+- **Signature Feature**: Account-locked AI virtual hairstyle previews so patients test looks privately.
+- **Core Stack**: React storefront, Node.js + Zod APIs, Supabase, Prisma, Sanity CMS, Replicate, and Stripe.
+
+</Callout>
+
+## Why Buying a Medical Wig Online Needed a Better Experience
+
+Ordering a medical wig is very different from buying regular clothes online. For cancer patients and people recovering from treatment across Canada, hairline realism, scalp comfort, and fit matter deeply.
+
+Luminary Care follows a simple promise: *"Confidence, comfort, and care, reimagined for you."* Every page slows the process down into clear, reassuring steps so shoppers never have to guess before spending over a thousand dollars.
+
+---
+
+## The Three-Step Patient Experience
+
+Shoppers move naturally from discovery to virtual preview to personal specialist advice before paying:
+
+### 01. Filter Medical-Grade Wigs Without Clutter
+
+The `/shop/medical-wigs` catalog features medical-grade human hair units from verified supplier **Bono Hair**, including three flagship listings:
+
+- **Cami French Lace Medical Wig (\$1,245)**: Medium length, 100% human hair, breathable French lace cap for everyday comfort.
+- **Diane Hand-Tied Lace Wig (\$1,489)**: Long length, hand-tied lace construction made specifically for sensitive scalps.
+- **Medluxe-3 Silk Top Lace Wig (\$1,695)**: Medium length, silk-top base crafted for natural scalp parting realism.
+
+Patients filter live by search keyword, price range, hair length, cap construction, and hair type. Upcoming categories on `/shop` (**Breast Care**, **Bras**, and **Swimwear**) are already wired into the catalog structure for future rollout.
+
+### 02. Preview Styles Privately With AI Try-On
+
+Model photos rarely show how a cut will frame your own face. Inside `/try-on`, signed-in shoppers upload a portrait photo, select any catalog wig, and preview the style realistically on themselves.
+
+Every uploaded photo and generated preview stays locked to the customer's private `/account` rather than living on public URLs.
+
+### 03. Book a Free Private Zoom Fitting & Track Orders
+
+When patients want second opinions on cap sizing or shade undertones, `/book-consultation` schedules a complimentary 1-on-1 Zoom session with a specialist. Email confirmations go out automatically, followed by encrypted **Stripe** checkout and live Canada-wide order tracking.
+
+---
+
+## Under the Hood (E-Commerce & AI Stack)
+
+Behind the calm storefront, strict server-side checks protect patient privacy and payment totals:
+
+| Layer | Technology Stack | Purpose |
+| :--- | :--- | :--- |
+| **Storefront UI** | React & Tailwind CSS | Low-glare dark interface, faceted wig filters, and try-on uploader |
+| **API & Safety Checks** | Node.js & Zod | Strict input validation across carts, consultations, and AI requests |
+| **Database & Accounts** | Supabase & Prisma | Customer logins, saved private try-on previews, and order history |
+| **Catalog Management** | Sanity CMS | Lets store staff edit Bono Hair SKUs, cap guides, and care categories without code |
+| **AI Image Preview** | Replicate API | Async virtual hairstyle generation behind `/try-on` |
+| **Payments & Emails** | Stripe & Nodemailer | PCI-compliant Canadian checkout and automated Zoom booking confirmations |
+
+For another production project blending AI image workflows, user storage, and payments, look at [VizioRoom](/projects/vizioroom) or [Cadenzo](/projects/cadenzo).
+
+---
+
+## Frequently Asked Questions
+
+### How does Luminary Care's AI virtual wig try-on work?
+
+Signed-in shoppers open `/try-on`, upload a clear portrait photo, and choose a wig from the catalog. Replicate AI renders the hairstyle onto their photo so they can review it privately before buying.
+
+### Are uploaded customer try-on photos kept private?
+
+Yes. The try-on feature requires an authenticated `/account` session so personal portrait uploads and saved style comparisons remain accessible only to that shopper.
+
+### What filters are available on the medical wigs store?
+
+Patients can search by name or filter instantly by price bracket, hair length (Short, Medium, Long), cap construction (Lace Front, Monofilament, Hand-Tied, Basic Cap), and hair type.
+
+### Can patients talk to a specialist before placing an order?
+
+Yes. Anyone can book a complimentary private Zoom fitting consultation on `/book-consultation` to confirm sizing and shade fit, with instant email confirmations sent via Nodemailer.
+
+### What platform powers Luminary Care's checkout and catalog?
+
+Luminary Care runs on React, Node.js, Zod, Supabase, Prisma, and Sanity CMS for merchandising, paired with Stripe for Canadian payments and Replicate for AI previews.
+
+---
+
+## Links
+
+- [Visit Luminary Care Store](https://luminary-med.vercel.app/)
+
+<NewsletterCallout
+  context="Follow The Art of Visibility for full-stack e-commerce builds, Replicate AI integrations, and conversion-focused product architecture."
+  serviceNote="Building a custom medical e-commerce store, AI try-on experience, or Stripe + Sanity platform?"
+  serviceSlug="project-luminary"
+/>

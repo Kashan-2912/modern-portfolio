@@ -200,12 +200,13 @@ export const TECH_STACK: TechStack[] = [
     href: "https://firebase.google.com/",
     categories: ["Database", "Hosting"],
   },
-  // {
-  //   key: "kafka",
-  //   title: "Kafka",
-  //   href: "https://kafka.apache.org/",
-  //   categories: ["Database", "Tools"],
-  // },
+  {
+    key: "kafka",
+    title: "Kafka",
+    href: "https://kafka.apache.org/",
+    categories: ["Tools", "Messaging"],
+    theme: true,
+  },
   {
     key: "figma",
     title: "Figma",
