@@ -88,9 +88,6 @@ export const metadata: Metadata = {
       "application/rss+xml": "/rss",
     },
   },
-  other: {
-    "impact-site-verification": "1e3cfd60-024d-464f-b028-0111f6d3d9f9",
-  },
 }
 
 export const viewport: Viewport = {
