@@ -1,5 +1,6 @@
+import { format } from "date-fns"
 import { getTableOfContents } from "fumadocs-core/content/toc"
-import { ArrowLeftIcon } from "lucide-react"
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -12,8 +13,15 @@ import { ShareMenu } from "@/components/share-menu"
 import { Button } from "@/components/ui/button"
 import { Prose } from "@/components/ui/typography"
 import { SITE_INFO, X_USERNAME } from "@/config/site"
+import {
+  extractFaqsFromMdx,
+  getFaqJsonLd,
+  getReadingTimeMinutes,
+  getWordCount,
+} from "@/features/doc/lib/seo-utils"
 import { PROJECTS } from "@/features/portfolio/data/projects"
 import { USER } from "@/features/portfolio/data/user"
+import type { ProjectDoc } from "@/features/project/data/project-documents"
 import {
   getAllProjectDocs,
   getProjectDocBySlug,
@@ -43,7 +51,7 @@ export async function generateMetadata({
     return notFound()
   }
 
-  const { title, description, createdAt } = doc.metadata
+  const { title, description, imageAlt, keywords, createdAt } = doc.metadata
   const projectUrl = `/projects/${doc.slug}`
   const image = doc.metadata.image || projectInfo?.cover
   const ogImage =
@@ -53,6 +61,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    ...(keywords?.length ? { keywords } : {}),
     alternates: {
       canonical: projectUrl,
     },
@@ -69,7 +78,7 @@ export async function generateMetadata({
         url: ogImage,
         width: 1200,
         height: 630,
-        alt: title,
+        alt: imageAlt || title,
       },
     },
     twitter: {
@@ -100,6 +109,12 @@ export default async function Page({
 
   const toc = getTableOfContents(doc.content)
   const coverImage = doc.metadata.image || projectInfo?.cover
+  const faqs = extractFaqsFromMdx(doc.content)
+  const readingTime = getReadingTimeMinutes(getWordCount(doc.content))
+  const showUpdatedDate =
+    Boolean(doc.metadata.updatedAt) &&
+    String(doc.metadata.updatedAt) !== String(doc.metadata.createdAt)
+  const relatedProjects = getRelatedProjectDocs(getAllProjectDocs(), slug)
 
   return (
     <>
@@ -115,6 +130,14 @@ export default async function Page({
           __html: JSON.stringify(getProjectBreadcrumbJsonLd(doc)).replace(/</g, "\\u003c"),
         }}
       />
+      {faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(getFaqJsonLd(faqs)).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
 
       <div className="flex items-center justify-between p-2 pl-4">
         <Button
@@ -149,10 +172,55 @@ export default async function Page({
 
         <p className="text-muted-foreground">{doc.metadata.description}</p>
 
+        <div className="not-prose mb-6 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-xs text-muted-foreground">
+          {projectInfo?.badge && (
+            <span className="inline-flex items-center rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-600 dark:text-amber-400">
+              {projectInfo.badge}
+            </span>
+          )}
+          <span>{USER.displayName}</span>
+          <span aria-hidden>·</span>
+          <time dateTime={new Date(doc.metadata.createdAt).toISOString()}>
+            {format(new Date(doc.metadata.createdAt), "MMM d, yyyy")}
+          </time>
+          {showUpdatedDate && doc.metadata.updatedAt && (
+            <>
+              <span aria-hidden>·</span>
+              <span>
+                Updated{" "}
+                <time dateTime={new Date(doc.metadata.updatedAt).toISOString()}>
+                  {format(new Date(doc.metadata.updatedAt), "MMM d, yyyy")}
+                </time>
+              </span>
+            </>
+          )}
+          <span aria-hidden>·</span>
+          <span>{readingTime} min read</span>
+          {projectInfo?.link && (
+            <>
+              <span aria-hidden>·</span>
+              <a
+                href={projectInfo.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
+              >
+                Visit {projectInfo.title}
+                <ArrowUpRightIcon className="size-3.5" />
+              </a>
+            </>
+          )}
+        </div>
+
         {coverImage && (
           <FramedImage
             src={coverImage}
-            alt={doc.metadata.title}
+            alt={doc.metadata.imageAlt || doc.metadata.title}
+            caption={doc.metadata.imageCaption}
+            width={1200}
+            height={630}
+            loading="eager"
+            decoding="async"
             className="w-full"
           />
         )}
@@ -164,15 +232,83 @@ export default async function Page({
         </div>
       </Prose>
 
+      {relatedProjects.length > 0 && (
+        <section
+          aria-labelledby="more-projects-heading"
+          className="screen-line-before px-4 py-6"
+        >
+          <h2
+            id="more-projects-heading"
+            className="mb-3 font-mono text-xs font-medium tracking-wider uppercase text-muted-foreground"
+          >
+            More Startups & Projects
+          </h2>
+          <ul className="divide-y divide-edge rounded-xl border border-edge">
+            {relatedProjects.map((item) => (
+              <li key={item.slug}>
+                <Link
+                  href={`/projects/${item.slug}`}
+                  className="group flex items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-accent-muted"
+                >
+                  <div className="min-w-0 space-y-0.5">
+                    <p className="truncate text-sm font-medium text-foreground">
+                      {item.metadata.title}
+                    </p>
+                    <p className="line-clamp-1 text-xs text-muted-foreground">
+                      {item.metadata.description}
+                    </p>
+                  </div>
+                  <ArrowRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <div className="screen-line-before h-4 w-full" />
     </>
   )
 }
 
+function getRelatedProjectDocs(
+  allDocs: ProjectDoc[],
+  currentSlug: string
+): ProjectDoc[] {
+  const docMap = new Map(allDocs.map((doc) => [doc.slug, doc]))
+  const othersWithInfo = PROJECTS.filter(
+    (p) => p.slug && p.slug !== currentSlug && docMap.has(p.slug)
+  )
+  const prioritized = [
+    ...othersWithInfo.filter((p) => Boolean(p.badge)),
+    ...othersWithInfo.filter((p) => !p.badge),
+  ]
+
+  const picked: ProjectDoc[] = []
+  for (const project of prioritized) {
+    if (!project.slug) continue
+    const doc = docMap.get(project.slug)
+    if (doc && !picked.includes(doc)) {
+      picked.push(doc)
+    }
+    if (picked.length >= 3) return picked
+  }
+
+  for (const doc of allDocs) {
+    if (doc.slug !== currentSlug && !picked.includes(doc)) {
+      picked.push(doc)
+    }
+    if (picked.length >= 3) break
+  }
+
+  return picked
+}
+
 function getProjectJsonLd(
-  doc: { metadata: { title: string; description: string; image?: string; createdAt: string; updatedAt?: string }; slug: string },
-  projectInfo?: { cover?: string; url?: string }
+  doc: ProjectDoc,
+  projectInfo?: { cover?: string; link?: string }
 ): WithContext<SoftwareApplication> {
+  const projectPageUrl = `${SITE_INFO.url}/projects/${doc.slug}`
   const imageUrl =
     doc.metadata.image ||
     projectInfo?.cover ||
@@ -184,11 +320,24 @@ function getProjectJsonLd(
     name: doc.metadata.title,
     description: doc.metadata.description,
     image: toAbsoluteUrl(imageUrl, SITE_INFO.url),
-    url: `${SITE_INFO.url}/projects/${doc.slug}`,
+    url: projectPageUrl,
+    ...(projectInfo?.link && { sameAs: projectInfo.link }),
+    ...(doc.metadata.keywords?.length && {
+      keywords: doc.metadata.keywords.join(", "),
+    }),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": projectPageUrl,
+    },
     datePublished: new Date(doc.metadata.createdAt).toISOString(),
     ...(doc.metadata.updatedAt && {
       dateModified: new Date(doc.metadata.updatedAt).toISOString(),
     }),
+    offers: {
+      "@type": "Offer",
+      price: doc.metadata.price ?? "0",
+      priceCurrency: "USD",
+    },
     author: {
       "@type": "Person",
       name: USER.displayName,
@@ -196,7 +345,12 @@ function getProjectJsonLd(
       url: SITE_INFO.url,
       image: toAbsoluteUrl(USER.avatar, SITE_INFO.url),
     },
-    applicationCategory: "WebApplication",
+    publisher: {
+      "@type": "Person",
+      name: SITE_INFO.name,
+      url: SITE_INFO.url,
+    },
+    applicationCategory: doc.metadata.applicationCategory || "WebApplication",
     operatingSystem: "Web",
   }
 }

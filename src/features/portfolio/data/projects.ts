@@ -2,6 +2,82 @@ import type { Project } from "../types/projects"
 
 export const PROJECTS: Project[] = [
   {
+    id: "grothiv",
+    title: "Grothiv",
+    badge: "Startup",
+    logo: "/project-logo/grothiv.png",
+    period: {
+      start: "2026",
+      end: "Present",
+    },
+    link: "https://grothiv.com/",
+    slug: "grothiv",
+    cover: "/project-showcase/grothiv-showcase.png",
+    skills: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Vercel",
+    ],
+    description: `- Co-Founder & CTO at Grothiv, a startup collaboration platform and co-founder matching network
+- Lets founders pitch startup ideas, match globally on complementary skills, goals, and timezone, and form teams without paywalling the core loop
+- Dedicated shared team workspaces with real-time chat, Kanban boards, deliverable milestones, and file asset management
+- Built on Next.js with a free-forever core collaboration workflow`,
+    isExpanded: true,
+  },
+  {
+    id: "cadenzo",
+    title: "Cadenzo",
+    badge: "Startup · Part-time",
+    logo: "/project-logo/cadenzo.png",
+    period: {
+      start: "2026",
+      end: "Present",
+    },
+    link: "https://cadenzo.me/",
+    slug: "cadenzo",
+    cover: "/project-showcase/cadenzo-showcase.png",
+    skills: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Vercel",
+    ],
+    description: `- Part-time startup building a unified social scheduling platform ("Post to All Socials With One Workspace") used by 250+ teams and creators worldwide
+- Visual drag-and-drop content calendar and adaptive composer that tailors posts, hashtags, and threads per network with zero retyping
+- Direct YouTube 4K video and Shorts scheduling via Google OAuth alongside LinkedIn, X/Twitter, Instagram, and Facebook
+- Automated 24/7 background publishing queues and growth momentum analytics`,
+  },
+  {
+    id: "aicredits",
+    title: "AI Credits",
+    badge: "Product · 3k+ MAU",
+    logo: "/project-logo/aicredits.png",
+    period: {
+      start: "2026",
+      end: "Present",
+    },
+    link: "https://aicredits.tech/",
+    slug: "aicredits",
+    cover: "/project-showcase/aicredits-showcase.png",
+    skills: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Programmatic SEO",
+      "Chrome Extension",
+      "Vercel",
+    ],
+    description: `- Hand-verified directory of 46+ active free AI credits, student discounts, startup programs, and 33+ checkout-tested promo codes
+- Scaled to 100+ daily active users (3,000+ monthly users, 9,600+ total visitors) and ranked #1 of Week 45 on LauncHype
+- Monetized via self-serve $30/month sponsored slots and negotiated partner promo codes without intrusive ad pop-ups
+- Companion AI Credits Finder Chrome extension, weekly verification checks, and automated expired-deal archiving`,
+  },
+  {
     id: "vizioroom",
     title: "VizioRoom",
     logo: "/project-logo/vizio.svg",
@@ -27,7 +103,6 @@ export const PROJECTS: Project[] = [
 - Integrated Replicate API for AI image generation
 - Clerk authentication, Appwrite storage, NeonDB for data persistence
 - Paddle for subscription-based payments`,
-    isExpanded: true,
   },
   {
     id: "smartflex",

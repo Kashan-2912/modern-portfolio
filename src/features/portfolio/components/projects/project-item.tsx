@@ -76,8 +76,13 @@ export function ProjectItem({
         <div className="flex-1 border-l border-dashed border-edge">
           <CollapsibleTrigger className="flex w-full items-center gap-2 p-4 pr-2 text-left">
             <div className="flex-1">
-              <h3 className="mb-1 leading-snug font-medium text-balance flex items-center gap-2">
+              <h3 className="mb-1 flex flex-wrap items-center gap-2 leading-snug font-medium text-balance">
                 {project.title}
+                {project.badge && (
+                  <span className="inline-flex items-center rounded-full border border-orange-500/30 bg-orange-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-orange-600 dark:text-orange-400">
+                    {project.badge}
+                  </span>
+                )}
                 {isOngoing && (
                   <span className="relative flex items-center justify-center">
                     <span className="absolute inline-flex size-3 animate-ping rounded-full bg-info opacity-50" />

@@ -7,6 +7,11 @@ export type ProjectDocMetadata = {
   title: string
   description: string
   image?: string
+  imageAlt?: string
+  imageCaption?: string
+  keywords?: string[]
+  applicationCategory?: string
+  price?: string
   createdAt: string
   updatedAt?: string
 }

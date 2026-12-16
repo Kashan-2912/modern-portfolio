@@ -115,20 +115,27 @@ export function ProjectCardItem({ project }: { project: Project }) {
         )}
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-edge pt-3">
-          {isOngoing ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-info/15 px-2.5 py-0.5 text-xs font-semibold text-info">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-info opacity-50" />
-                <span className="relative inline-flex size-full rounded-full bg-info" />
+        <div className="flex items-center justify-between gap-2 border-t border-edge pt-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {isOngoing ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-info/15 px-2.5 py-0.5 text-xs font-semibold text-info">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-info opacity-50" />
+                  <span className="relative inline-flex size-full rounded-full bg-info" />
+                </span>
+                Building
               </span>
-              Building
-            </span>
-          ) : (
-            <span className="inline-flex items-center rounded-full bg-[#80ae1e] px-2.5 py-0.5 text-xs font-medium text-black">
-              Completed
-            </span>
-          )}
+            ) : (
+              <span className="inline-flex items-center rounded-full bg-[#80ae1e] px-2.5 py-0.5 text-xs font-medium text-black">
+                Completed
+              </span>
+            )}
+            {project.badge && (
+              <span className="inline-flex items-center rounded-full border border-orange-500/30 bg-orange-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-orange-600 dark:text-orange-400">
+                {project.badge}
+              </span>
+            )}
+          </div>
 
           {project.slug ? (
             <Link

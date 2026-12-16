@@ -1,0 +1,131 @@
+---
+title: "Cadenzo: Unified Social Scheduling Platform for Creators & Teams"
+description: "Inside Cadenzo (cadenzo.me), a unified social media scheduling platform used by 250+ teams and creators. Flat pricing, visual calendar, and YouTube 4K & Shorts."
+image: /project-showcase/cadenzo-showcase.png
+imageAlt: "Cadenzo unified social scheduling platform hero section with multi-network calendar and creator workflow"
+imageCaption: "Cadenzo (cadenzo.me) unifies LinkedIn, YouTube 4K and Shorts, X threads, Instagram, and Facebook inside one Neo-Brutalist workspace."
+applicationCategory: "SocialNetworkingApplication"
+price: "0"
+keywords:
+  - "unified social scheduling platform"
+  - "best social media scheduler for creators"
+  - "buffer alternative flat pricing"
+  - "schedule youtube shorts and linkedin"
+  - "multi-platform content calendar"
+  - "cadenzo"
+createdAt: "2026-12-16"
+updatedAt: "2026-12-16"
+---
+
+## What Cadenzo Is (and the Per-Channel Pricing Trap)
+
+**Cadenzo** (`cadenzo.me`) is a **unified social scheduling platform** we built part-time for solo creators, indie founders, marketing teams, and small agencies. Already trusted by **250+ teams and creators worldwide**, its core promise is straightforward: *Post to All Socials With One Workspace*.
+
+Anyone shipping content regularly across YouTube, LinkedIn, X (Twitter), Instagram, and Facebook hits two predictable headaches. First, opening five separate creator studios every week burns creative energy on repetitive formatting, hashtag retyping, and browser tab-switching. Second, most legacy scheduling tools punish multi-platform creators with **per-channel pricing**, charging extra every time you add one more profile or test a new vertical video channel.
+
+Cadenzo replaces scattered tabs and per-channel billing traps with one high-contrast Neo-Brutalist workspace that packs a visual content calendar, an adaptive cross-network composer, direct YouTube 4K and Shorts publishing via Google OAuth, and automated 24/7 background queues.
+
+---
+
+## The Core Workflow: Score It, Generate It, Schedule It
+
+As the Cadenzo footer tagline sums up: *Score it. Generate it. Schedule it.* The daily workflow runs through three tight steps built to turn a blank week into a full publishing queue in roughly 15 minutes.
+
+### 01. Connect Accounts (1-Click OAuth)
+
+Connect LinkedIn (Personal Profiles and Company Pages), YouTube (4K standard videos and Shorts), X / Twitter, Instagram (single posts, carousels, and Reels), and Facebook Pages using official platform OAuth flows.
+
+### 02. Compose and Preview Across Networks
+
+Legacy cross-posting tools dump identical text everywhere, resulting in truncated LinkedIn updates, broken X threads, or awkward hashtag blocks on YouTube. Cadenzo's **Adaptive Multi-Network Composer** lets you draft a core idea once and adapt formatting rules, character limits, X thread splits, Instagram hashtags, and YouTube metadata per network while inspecting real feed previews side by side.
+
+### 03. Schedule and Grow on Automated Queues
+
+Drag posts onto a **Visual Content Calendar** to spot empty days at a glance and batch an entire week in one sitting. Once queued, Cadenzo's background workers handle publishing **24/7**, backed by growth momentum tracking (`98.4%` on-time delivery and `3.4x` typical creator output velocity when moving from ad-hoc manual uploads to batched queues).
+
+---
+
+## Direct YouTube 4K Video and Shorts Scheduling via Google OAuth
+
+Short-form vertical video and desktop YouTube uploads are often treated as an afterthought in older text-first schedulers. Creators end up paying separately for a text scheduler on LinkedIn/X and manually babysitting YouTube Studio uploads on desktop.
+
+Cadenzo treats video as a first-class workflow:
+
+- **YouTube 4K and Shorts Support**: Schedule standard 4K horizontal uploads and vertical YouTube Shorts directly from the same calendar alongside your LinkedIn posts and X announcement threads.
+- **Complete Video Metadata**: Configure titles, descriptions, tags, and exact publish timing in advance so a product demo video goes live simultaneously with its X thread.
+- **Explicit Google OAuth Transparency**: Cadenzo follows strict Google API verification boundaries, requesting strictly scoped upload and channel permissions needed to deliver your scheduled videos without reading unrelated account data.
+
+---
+
+## Cadenzo vs Buffer vs Hootsuite vs Metricool (2027 Creator Comparison)
+
+If you are comparing schedulers for multi-platform publishing or looking for a **Buffer alternative with predictable pricing**, here is how Cadenzo stacks up in 2027:
+
+| Feature / Criteria | Cadenzo | Buffer | Hootsuite | Metricool |
+| :--- | :--- | :--- | :--- | :--- |
+| **Pricing Structure** | Flat plan pricing (unlimited channels on Pro) | Per-channel pricing (scales quickly across 5+ accounts) | Seat + enterprise tiers (high entry cost) | Tiered by brand count |
+| **Free Plan** | **$0 / forever** (3 channels, 30 posts/mo) | Free up to 3 channels (10 posts/channel) | No permanent free plan | 1 brand free (50 posts/mo) |
+| **YouTube 4K & Shorts** | Yes (Google OAuth direct upload) | Shorts supported; limited high-res parity | Limited video workflows on base plans | Supported |
+| **X Thread Composer** | Native multi-tweet composer included | Included | Included | Included on paid plans |
+| **Multi-Brand Workspaces** | 5 workspaces in Growth Studio ($49/mo) | Costs multiply per connected channel | Expensive per additional seat/account | Scales per brand tier |
+| **Best Fit For** | Creators, indie founders, and multi-brand teams wanting flat pricing | Teams needing basic per-channel queues | Large corporate compliance teams | Analytics-heavy social managers |
+
+### Cadenzo Pricing Breakdown
+
+| Plan | Yearly Billing Rate | Monthly Billing Rate | Included Limits & Capabilities |
+| :--- | :--- | :--- | :--- |
+| **Starter** | **$0 / forever** | **$0 / forever** | 3 connected channels, 30 scheduled posts per month, Visual Calendar, multi-network preview |
+| **Pro Creator** | **$19 / month** | **$24 / month** | Unlimited channels, unlimited scheduled posts, YouTube 4K & Shorts auto-upload, X Thread Composer, priority queue |
+| **Growth Studio** | **$49 / month** | **$59 / month** | Everything in Pro Creator, up to 5 separate brand workspaces, team collaboration, dedicated onboarding |
+
+---
+
+## Engineering Notes: Multi-Platform OAuth, Queues, and Neo-Brutalist UX
+
+Building Cadenzo part-time taught several practical engineering lessons about third-party social APIs and developer velocity:
+
+1. **Idempotent Asynchronous Queues**: Social network endpoints fail intermittently, expire tokens unexpectedly, or enforce per-minute rate limits. Every scheduled slot runs through idempotent background workers with automatic OAuth token refresh and structured retry handling so a transient API hiccup never double-posts a thread.
+2. **Large Media Chunking**: Uploading 4K YouTube videos and high-bitrate Instagram Reels cannot live inside standard serverless HTTP timeouts. Heavy media streams through resumable upload pipelines detached from the browser session.
+3. **Intentional Neo-Brutalist UI**: Most SaaS dashboards drown creators in washed-out gray cards and tiny menus. Built on **Next.js**, **React**, **TypeScript**, **Tailwind CSS**, **Node.js**, and **Vercel**, Cadenzo uses bold borders, high-contrast typography, and clear state feedback so creators know immediately whether a post is Draft, Queued, or Published.
+
+If you are architecting a SaaS with heavy background jobs or comparing edge hosting costs while building side startups, read my [Vercel vs Cloudflare free tier comparison](/blog/vercel-vs-cloudflare-free-tier-comparison), or look at how [Grothiv](/projects/grothiv) pairs founders who need distribution partners alongside engineering.
+
+---
+
+## Frequently Asked Questions
+
+### Can you schedule YouTube Shorts and 4K videos alongside LinkedIn and X in Cadenzo?
+
+Yes. Cadenzo supports direct YouTube 4K video and YouTube Shorts scheduling via official Google OAuth from the exact same visual calendar used to queue LinkedIn posts, X threads, Instagram Reels, and Facebook Pages.
+
+### How is Cadenzo different from Buffer for solo creators and small teams?
+
+The biggest difference is predictable flat pricing versus per-channel pricing. On Pro Creator ($19/month billed yearly), Cadenzo unlocks unlimited connected channels and unlimited posts rather than billing extra fees every time you connect another YouTube channel, X account, or LinkedIn profile.
+
+### Does Cadenzo have a free social media scheduling plan?
+
+Yes. The Cadenzo Starter plan is free forever ($0/month) and includes 3 connected social channels, 30 scheduled posts per month, visual calendar planning, and multi-network post previews with no credit card required to start.
+
+### Which social platforms does Cadenzo support?
+
+Cadenzo supports LinkedIn (Personal Profiles and Company Pages), YouTube (4K Videos and Shorts), X / Twitter (single posts and multi-part Thread Composer), Instagram (Posts, Carousels, and Reels), and Facebook Pages.
+
+### How does Cadenzo handle Google OAuth and YouTube API security?
+
+Cadenzo connects through official Google OAuth scopes strictly required for uploading and scheduling YouTube videos and Shorts, maintaining clear data transparency and never modifying unrelated personal Google account data.
+
+### Can agencies manage multiple client brands inside Cadenzo?
+
+Yes. The Growth Studio plan ($49/month billed yearly) includes 5 isolated workspaces, unlimited channels, team collaboration, and dedicated onboarding designed for agencies and multi-product founders.
+
+---
+
+## Links
+
+- [Cadenzo Live Platform](https://cadenzo.me/)
+
+<NewsletterCallout
+  context="Follow The Art of Visibility for engineering notes on creator SaaS products, multi-platform OAuth, and search growth."
+  serviceNote="Shipping a creator SaaS, OAuth integration, or scheduled automation product?"
+  serviceSlug="project-cadenzo"
+/>

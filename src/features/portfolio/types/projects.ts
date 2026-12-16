@@ -28,6 +28,8 @@ export type Project = {
   cover?: string
   /** URL slug for the project detail page (e.g. "vizioroom"). */
   slug?: string
+  /** Optional classification pill (e.g. "Startup", "Startup · Part-time"). */
+  badge?: string
   /** Whether the project card is expanded by default in the UI. */
   isExpanded?: boolean
 }
