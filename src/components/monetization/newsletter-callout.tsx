@@ -16,21 +16,18 @@ export interface NewsletterCalloutProps {
 }
 
 const DEFAULT_SERVICE_NOTE =
-  "Need a 0-1 SaaS MVP, autonomous AI agent, or technical SEO/AEO audit?"
+  "Go from idea to live 0-1 SaaS MVP or autonomous AI agent in under a week. Leave with a concrete build plan, zero sales pitch."
 
 /**
  * Restrained end-of-article / landing card linking to "The Art of Visibility" newsletter
  * and a 30-min Calendly architecture call with an anticlockwise orange edge glow.
  */
 export function NewsletterCallout({
-  context,
-  serviceNote,
   serviceSlug,
   showTopDivider = true,
   className,
 }: NewsletterCalloutProps) {
   const pathname = usePathname()
-  const resolvedServiceNote = serviceNote ?? DEFAULT_SERVICE_NOTE
 
   const card = (
     <div className="newsletter-glow-shell">
@@ -45,7 +42,7 @@ export function NewsletterCallout({
               <span className="truncate">Newsletter · {NEWSLETTER.name}</span>
             </div>
             <p className="text-sm leading-relaxed text-foreground">
-              {context ?? NEWSLETTER.tagline}
+              {NEWSLETTER.tagline}
             </p>
           </div>
 
@@ -71,7 +68,7 @@ export function NewsletterCallout({
 
         <div className="mt-4 flex flex-col items-start gap-2 border-t border-edge pt-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
           <p className="min-w-0 text-xs leading-relaxed text-muted-foreground">
-            {resolvedServiceNote}
+            {DEFAULT_SERVICE_NOTE}
           </p>
           <a
             href={CALENDLY.url}

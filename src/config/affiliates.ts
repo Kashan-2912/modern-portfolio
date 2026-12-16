@@ -110,7 +110,7 @@ export const NEWSLETTER = {
   name: "The Art of Visibility",
   url: "https://itzkashan.substack.com/",
   tagline:
-    "Practical notes on AI systems, technical SEO, and Answer Engine Optimization (AEO).",
+    "Great products die in silence. Get weekly SEO, AEO, and distribution playbooks that get your work found, noticed, and chosen without chasing hype.",
 } as const
 
 export const CALENDLY = {

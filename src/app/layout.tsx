@@ -101,9 +101,6 @@ export const metadata: Metadata = {
     creator: X_USERNAME,
     images: [SITE_INFO.ogImage],
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
   alternates: {
     types: {
       "application/rss+xml": "/rss",
