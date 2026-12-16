@@ -7,7 +7,7 @@ export const CERTIFICATIONS: Certification[] = [
     issuerIconName: "micro1",
     issueDate: "2026-03-30",
     credentialID: "",
-    credentialURL: "certifications/micro1-cert.jpg",
+    credentialURL: "/certifications/micro1-cert.jpg",
   },
   {
     title: "Microsoft Azure Fundamentals (AZ-900)",

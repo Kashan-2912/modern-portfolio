@@ -8,7 +8,7 @@ export const BOOKMARKS: Bookmark[] = [
     bookmarkedAt: "2025-07-09",
   },
   {
-    title: "The Compleete Guide to RAG (Retrieval-Augmented Generation)",
+    title: "The Complete Guide to RAG (Retrieval-Augmented Generation)",
     url: "https://www.pinecone.io/learn/retrieval-augmented-generation/",
     author: "Pinecone",
     bookmarkedAt: "2026-03-08",

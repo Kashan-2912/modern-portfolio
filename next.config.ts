@@ -3,6 +3,7 @@ import path from "path"
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  trailingSlash: false,
   transpilePackages: ["next-mdx-remote"],
   allowedDevOrigins: [],
   turbopack: {
@@ -27,13 +28,22 @@ const nextConfig: NextConfig = {
         port: "",
       },
     ],
-    qualities: [75, 100],
+    qualities: [75, 85, 100],
   },
   async redirects() {
     return [
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.itzkashan.dev" }],
+        destination: "https://itzkashan.dev/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [
+          { type: "host", value: "itzkashan.dev" },
+          { type: "header", key: "x-forwarded-proto", value: "http" },
+        ],
         destination: "https://itzkashan.dev/:path*",
         permanent: true,
       },

@@ -3,6 +3,49 @@ import { visit } from "unist-util-visit"
 import type { UnistNode, UnistTree } from "@/types/unist"
 import { addQueryParams } from "@/utils/url"
 
+const EXCLUDED_HOSTS = [
+  "link.amazon",
+  "amzn.to",
+  "amazon.com",
+  "iproyal.com",
+  "smartproxy.ai",
+  "railway.com",
+  "calendly.com",
+  "substack.com",
+  "apify.com",
+  "impact.com",
+  "partnerstack.com",
+]
+
+const AFFILIATE_QUERY_KEYS = [
+  "r",
+  "ref",
+  "referralCode",
+  "invitation_code",
+  "tag",
+  "aff",
+  "via",
+]
+
+function shouldSkipUtm(href: string): boolean {
+  try {
+    const parsed = new URL(href)
+    const hostname = parsed.hostname.toLowerCase()
+
+    if (
+      EXCLUDED_HOSTS.some(
+        (host) => hostname === host || hostname.endsWith(`.${host}`)
+      )
+    ) {
+      return true
+    }
+
+    return AFFILIATE_QUERY_KEYS.some((key) => parsed.searchParams.has(key))
+  } catch {
+    return false
+  }
+}
+
 export function rehypeAddQueryParams(params: Record<string, string>) {
   return (tree: UnistTree) => {
     visit(tree, (node: UnistNode) => {
@@ -21,7 +64,8 @@ export function rehypeAddQueryParams(params: Record<string, string>) {
         href.startsWith("/") ||
         href.startsWith("mailto:") ||
         href.startsWith("tel:") ||
-        href.startsWith("#")
+        href.startsWith("#") ||
+        shouldSkipUtm(href)
       ) {
         return
       }

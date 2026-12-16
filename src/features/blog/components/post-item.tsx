@@ -21,26 +21,31 @@ export function PostItem({
         "sm:nth-[2n+1]:screen-line-before sm:nth-[2n+1]:screen-line-after"
       )}
     >
-      {post.metadata.image && (
-        <div className="relative select-none [&_img]:aspect-1200/630 [&_img]:rounded-xl">
+      {post.metadata.image ? (
+        <div className="relative select-none [&_img]:aspect-1200/630 [&_img]:rounded-xl [&_img]:object-cover">
           <Image
             src={post.metadata.image}
             alt={post.metadata.title}
             width={1200}
             height={630}
-            quality={100}
+            quality={85}
             priority={shouldPreloadImage}
-            unoptimized
           />
 
           <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-black/10 ring-inset dark:ring-white/10" />
-
-          {/* {post.metadata.pinned && (
-            <span className="absolute top-1.5 right-1.5 flex size-6 items-center justify-center rounded-md bg-secondary">
-              <PinIcon className="size-4 rotate-45 text-secondary-foreground" />
-              <span className="sr-only">Pinned</span>
-            </span>
-          )} */}
+        </div>
+      ) : (
+        <div className="relative flex aspect-1200/630 w-full flex-col justify-between overflow-hidden rounded-xl border border-edge bg-muted/30 p-5 select-none">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] bg-size-[12px_12px] opacity-35 [--pattern-foreground:var(--color-edge)]"
+          />
+          <span className="relative z-1 w-fit rounded-md border border-edge bg-background/90 px-2 py-0.5 font-mono text-[11px] font-medium tracking-wide uppercase text-muted-foreground">
+            {post.metadata.category || "Article"}
+          </span>
+          <p className="relative z-1 line-clamp-2 font-sans text-lg leading-snug font-semibold tracking-tight text-foreground">
+            {post.metadata.title}
+          </p>
         </div>
       )}
 

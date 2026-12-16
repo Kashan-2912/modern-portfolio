@@ -37,7 +37,7 @@ export function EmailItem({ email }: EmailItemProps) {
     toast.success("Email copied")
   })
 
-  const { trigger } = useWebHaptics({ debug: true })
+  const { trigger } = useWebHaptics()
 
   return (
     <IntroItem className="group">

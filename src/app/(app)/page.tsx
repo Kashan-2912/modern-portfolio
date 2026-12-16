@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import type { ProfilePage as PageSchema, WithContext } from "schema-dts"
 
+import { SITE_INFO } from "@/config/site"
 import { About } from "@/features/portfolio/components/about"
 import { Blog } from "@/features/portfolio/components/blog"
 import { Bookmarks } from "@/features/portfolio/components/bookmarks"
@@ -17,6 +18,7 @@ import { TechStack } from "@/features/portfolio/components/tech-stack"
 import { TestimonialsMarquee } from "@/features/portfolio/components/testimonials-marquee"
 import { USER } from "@/features/portfolio/data/user"
 import { cn } from "@/lib/utils"
+import { toAbsoluteUrl } from "@/utils/url"
 
 export const metadata: Metadata = {
   alternates: {
@@ -87,7 +89,7 @@ function getPageJsonLd(): WithContext<PageSchema> {
       "@type": "Person",
       name: USER.displayName,
       identifier: USER.username,
-      image: USER.avatar,
+      image: toAbsoluteUrl(USER.avatar, SITE_INFO.url),
     },
   }
 }

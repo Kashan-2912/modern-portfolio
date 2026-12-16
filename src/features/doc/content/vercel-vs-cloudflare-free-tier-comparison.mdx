@@ -1,9 +1,9 @@
 ---
-title: "Vercel vs Cloudflare free tier: data‑driven comparison"
-description: "A side‑by‑side look at Vercel and Cloudflare free plans, covering limits, performance, and real‑world deployment trade‑offs."
+title: "Vercel vs Cloudflare Free Tier (2026 Data-Driven Comparison)"
+description: "A side-by-side 2026 look at Vercel and Cloudflare free plans, covering bandwidth caps, Worker memory limits, latency benchmarks, and an interactive threshold calculator."
 image: /blogs/vercel-vs-cloudflare-free-tier-comparison.jpg
 createdAt: 2026-09-12
-updatedAt: 2026-09-12
+updatedAt: 2026-12-16
 new: true
 ---
 
@@ -33,6 +33,8 @@ Below is a data‑driven breakdown that uses publicly available metrics, a small
 | Rate limiting (API) | 100 req/s per project | 1000 req/s per zone |
 
 The numbers are taken from each provider’s public documentation and verified against a fresh account created on 2026‑09‑01.
+
+<FreeTierCalculator />
 
 ## Benchmark methodology
 
@@ -68,39 +70,34 @@ The edge network behind Cloudflare shows a modest speed advantage for static ass
 ```json
 {
   "scripts": {
-    "build": "next build && next export",
-    "deploy": "vercel --prod"
+    "build": "next build",
+    "start": "next start"
   }
 }
 ```
 
-#### Code example – Cloudflare Worker with static assets from R2
+*(If you want purely static HTML for Cloudflare Pages or R2 without a Node server, set `output: "export"` in `next.config.ts` rather than using the deprecated `next export` CLI.)*
+
+#### Code example – Cloudflare Worker with Static Assets binding
 
 ```ts
 // src/index.ts
-import { getAssetFromKV } from '@cloudflare/kv-asset-handler';
+interface Env {
+  ASSETS: { fetch: (req: Request) => Promise<Response> }
+}
 
 export default {
-  async fetch(request: Request, env: any, ctx: ExecutionContext) {
-    const url = new URL(request.url);
-    if (url.pathname.startsWith('/api/')) {
-      return new Response(JSON.stringify({ hello: 'world' }), {
-        headers: { 'Content-Type': 'application/json' },
-      });
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url)
+
+    if (url.pathname.startsWith("/api/")) {
+      return Response.json({ hello: "world" })
     }
 
-    // Serve static files from R2 bucket bound as `ASSETS`
-    try {
-      return await getAssetFromKV(event, {
-        mapRequestToAsset: (req) => new Request(`${new URL(req.url).origin}/static${new URL(req.url).pathname}`, req),
-        // R2 bucket is automatically exposed as a KV namespace
-        ASSET_NAMESPACE: env.ASSETS,
-      });
-    } catch (e) {
-      return new Response('Not found', { status: 404 });
-    }
+    // Serve static assets bound via [assets] in wrangler.toml
+    return env.ASSETS.fetch(request)
   },
-};
+}
 ```
 
 ### 2. Serverless function limits
@@ -190,3 +187,13 @@ Both platforms give developers a free way to ship production‑grade sites. The 
 * **Feature fit** – Choose Vercel for Next.js‑centric projects; choose Cloudflare for edge‑first APIs and static sites with heavy traffic.
 
 Pick the platform that matches your workload’s bottleneck, and you’ll stay within the free tier while still delivering a responsive user experience.
+
+## When Serverless Free Tiers Stop Fitting
+
+Neither Vercel Free nor Cloudflare Workers Free is designed for persistent WebSockets, long-running background scrapers, Dockerized n8n instances, or jobs exceeding 30–60 seconds. When you hit those boundaries, moving stateful workers to a usage-based container platform such as <AffiliateLink id="railway" placement="vercel_cloudflare_post">Railway</AffiliateLink> alongside Cloudflare in front of your static edge keeps infrastructure predictable without paying for enterprise serverless plans.
+
+<NewsletterCallout
+  context="I write practical engineering benchmarks on hosting, Next.js performance, and search visibility in The Art of Visibility."
+  serviceNote="Hitting Vercel bandwidth limits, build failures, or planning a Cloudflare migration?"
+  serviceSlug="vercel-cloudflare-audit"
+/>

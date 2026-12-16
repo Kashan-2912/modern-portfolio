@@ -11,9 +11,21 @@ type GtagConsentState = "granted" | "denied"
 
 function updateGtagConsent(state: GtagConsentState) {
   if (typeof window === "undefined") return
-  const win = window as typeof window & { dataLayer?: unknown[] }
+  const win = window as typeof window & {
+    dataLayer?: unknown[]
+    gtag?: (...args: unknown[]) => void
+  }
   win.dataLayer = win.dataLayer || []
-  win.dataLayer.push(["consent", "update", { analytics_storage: state }])
+  if (typeof win.gtag === "function") {
+    win.gtag("consent", "update", { analytics_storage: state })
+  } else {
+    function gtag(...args: unknown[]) {
+      // eslint-disable-next-line prefer-rest-params
+      win.dataLayer!.push(arguments)
+      void args
+    }
+    gtag("consent", "update", { analytics_storage: state })
+  }
 }
 
 export function ConsentManagerClient({

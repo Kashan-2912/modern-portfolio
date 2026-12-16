@@ -38,7 +38,7 @@ export function PhoneItem({ phoneNumber }: PhoneItemProps) {
     toast.success("WhatsApp number copied")
   })
 
-  const { trigger } = useWebHaptics({ debug: true })
+  const { trigger } = useWebHaptics()
 
   return (
     <IntroItem className="group">

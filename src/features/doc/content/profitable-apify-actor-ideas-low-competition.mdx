@@ -1,0 +1,112 @@
+---
+title: "7 Profitable, Low-Competition Apify Actor Ideas (With Margin Breakdown)"
+description: "Skip saturated social scrapers. Explore 7 boring, high-intent B2B Apify Actor niches, Cheerio vs Playwright unit economics, and MCP tool ideas."
+category: growth
+createdAt: 2026-12-16
+updatedAt: 2026-12-16
+new: true
+---
+
+In [How Much Can Developers Earn from Apify Actors?](/blog/how-much-can-developers-earn-from-apify-actors), we broke down the **80% Pay-Per-Event (PPE)** formula and why generic Instagram or Google Maps scrapers earn close to `$0`: dozens of mature teams already dominate those categories.
+
+The fastest path from `$0` to `$500–$3,000/month` on Apify Store is targeting **fragmented B2B registries** where every extracted row saves an operations team hours of manual copy-pasting—and structuring the output so **AI agents over MCP** can call your Actor autonomously.
+
+---
+
+## What Makes an Apify Actor Profitable?
+
+Before picking a niche, filter every idea through three engineering rules:
+
+1. **Low Compute Cost per 1,000 Rows**: Prefer SSR HTML (`CheerioCrawler`) or direct JSON/GraphQL endpoints (`got-scraping`) over headless Playwright whenever possible. Remember: `Net Profit = (0.80 × Gross Revenue) − Platform Compute Costs`.
+2. **High Buyer Value per Record**: A commercial contractor pays `$3.00` for 500 verified municipal permit leads without blinking; hobbyists churn over `$0.25` for generic blog text.
+3. **Agent-Ready Schema**: Clean `.actor/input_schema.json` descriptions turn your scraper into a paid tool for Claude, Cursor, and [Next.js + n8n AI agent workflows](/blog/building-autonomous-ai-agents-nextjs-n8n).
+
+---
+
+## 7 Low-Competition B2B Actor Niches
+
+| # | Actor Niche | Target Buyer | Recommended Stack | Suggested PPE Price |
+|---|---|---|---|---|
+| **1** | **Municipal Building & Solar Permits** | Roofing, solar, HVAC contractors | `CheerioCrawler` / REST | `$3.00 – $5.00 / 1k rows` |
+| **2** | **Regional Government Procurement Tenders** | GovCon agencies, IT vendors | HTTP + PDF text parse | `$2.00 – $4.00 / 1k rows` |
+| **3** | **Niche B2B SaaS App Marketplaces** *(e.g., Jira, HubSpot, Shopify vertical plugins)* | SaaS product & BD teams | JSON API / SSR HTML | `$1.50 – $3.00 / 1k rows` |
+| **4** | **Regional Commercial Real Estate & Warehouse Listings** | Logistics brokers, CRE analysts | `got-scraping` + JSON | `$2.50 – $4.50 / 1k rows` |
+| **5** | **Trade Show Exhibitor & Sponsor Directories** | B2B outbound SDR agencies | `CheerioCrawler` | `$2.00 – $4.00 / 1k rows` |
+| **6** | **Healthcare & Specialist Clinic Registries** | Medical device & staffing firms | SSR HTML + normalization | `$1.50 – $3.00 / 1k rows` |
+| **7** | **Public Changelog & Pricing-Page Diff Monitor (MCP)** | Competitive intel tools, founders | Lightweight HTTP + hash | `$0.01 – $0.05 / check` |
+
+---
+
+## Margin Comparison: Why Architecture Beats Volume
+
+Suppose Idea #5 (Trade Show Exhibitor Directory) extracts **250,000 verified company records per month** at **$2.50 per 1,000 records** (`$625/month` gross revenue):
+
+| Line Item | Unoptimized Playwright Actor | Reverse-Engineered HTTP/Cheerio Actor |
+|---|---|---|
+| **Gross Revenue (250k items @ $2.50/1k)** | `$625.00` | `$625.00` |
+| **Apify 20% Commission** | `-$125.00` | `-$125.00` |
+| **Developer 80% Gross Share** | `$500.00` | `$500.00` |
+| **Compute & Proxy Overhead** | `-$165.00` | `-$18.00` |
+| **Net Developer Payout** | **`$335.00 / mo`** | **`$482.00 / mo`** |
+
+Cutting Chromium out of the loop saves **`$147/month`** on a single modest Actor—an extra **29%** in pure take-home margin with zero extra marketing.
+
+---
+
+## Testing Proxy Economics Before You Ship
+
+When you prototype scrapers locally or run hybrid extraction outside Apify's built-in proxy configuration, measuring how many megabytes a single run consumes prevents nasty margin surprises once paid traffic arrives.
+
+<EditorialResourceBox
+  title="Proxy & Hosting Benchmarks for Actor Builders"
+  subtitle="Cost-per-GB and always-on worker options when testing or extending B2B extraction pipelines."
+>
+  <EditorialResourceItem
+    id="iproyal"
+    placement="apify_ideas_resource_box"
+    title="IPRoyal Residential & ISP Proxies"
+    tag="Non-expiring GBs"
+    note="Useful for local selector testing and low-waste bursty crawls where unused bandwidth carries over."
+    ctaLabel="Check proxy tiers"
+  />
+  <EditorialResourceItem
+    id="smartproxy"
+    placement="apify_ideas_resource_box"
+    title="Smartproxy (Decodo)"
+    tag="High-concurrency"
+    note="Predictable residential and datacenter proxy pools when benchmarking anti-bot pass rates."
+    ctaLabel="Check proxy tiers"
+  />
+  <EditorialResourceItem
+    id="railway"
+    placement="apify_ideas_resource_box"
+    title="Railway"
+    tag="Webhook & n8n host"
+    note="Clean usage-based container host if you pair Apify webhook outputs with a custom n8n enrichment pipeline."
+    ctaLabel="View platform"
+  />
+</EditorialResourceBox>
+
+---
+
+## 3 Quick Checks Before Publishing to Apify Store
+
+1. **Validate Legal & Public Access Boundaries**: Stick strictly to publicly accessible business directories and registries; avoid gated personal data or authenticated private accounts.
+2. **Enforce Schema Validation**: Use `zod` or JSON Schema checks before calling `Actor.charge()` so customers never get billed for malformed or empty rows.
+3. **Enable Standby Mode for MCP**: If your Actor returns results in under 5 seconds via HTTP, turning on Standby Mode lets AI coding agents and research assistants pay per call automatically.
+
+---
+
+## Frequently Asked Questions
+
+### How many Actors do I need to reach $1,000/month?
+Usually **2 to 4 well-maintained B2B Actors** targeting underserved directories outperform a portfolio of 20 generic social media clones.
+
+### Should I build an HTTP scraper or a Playwright scraper first?
+Always inspect the target site's Network tab first. If the data exists in an SSR HTML response or a clean JSON API endpoint, use `CheerioCrawler` or `got-scraping`—your margins will be dramatically higher.
+
+<NewsletterCallout
+  context="I share practical breakdowns on developer monetization, MCP tooling, and AI search growth in The Art of Visibility."
+  serviceNote="Need a custom B2B scraper, Apify Actor, or MCP integration built for your team?"
+  serviceSlug="apify-ideas-custom-build"
+/>

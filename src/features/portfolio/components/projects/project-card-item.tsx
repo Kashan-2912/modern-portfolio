@@ -29,8 +29,7 @@ export function ProjectCardItem({ project }: { project: Project }) {
             alt={project.title}
             width={1200}
             height={630}
-            quality={100}
-            unoptimized
+            quality={85}
           />
 
           <div className="pointer-events-none absolute inset-0 rounded-xl" />

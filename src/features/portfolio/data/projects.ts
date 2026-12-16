@@ -37,7 +37,7 @@ export const PROJECTS: Project[] = [
       start: "June 2025",
       end: "September 2025",
     },
-    link: "http://smartflex-xi.vercel.app/",
+    link: "https://smartflex-xi.vercel.app/",
     slug: "smartflex",
     cover: "/project-showcase/smartflex-showcase.png",
     github: "https://github.com/Kashan-2912/smartflex",
@@ -200,7 +200,7 @@ export const PROJECTS: Project[] = [
       "Framer Motion",
       "Vercel",
     ],
-    description: `- Production website for a landmark 19-storey mixed-use commercial development on Gulberg Main Boulevard, Lahore
+    description: `- Production website for a landmark 21-storey mixed-use commercial development on Gulberg Main Boulevard, Lahore
 - Developed from Figma designs to a fully deployed production site
 - Smooth animations with Framer Motion
 - Deployed on Vercel with GoDaddy domain configuration

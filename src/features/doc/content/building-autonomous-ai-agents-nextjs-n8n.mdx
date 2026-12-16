@@ -1,9 +1,9 @@
 ---
-title: "Building autonomous AI agents with Next.js and n8n"
-description: "Step‑by‑step guide to connect a Next.js UI to n8n workflows, creating self‑operating AI agents with low‑code automation."
+title: "Building Autonomous AI Agents with Next.js and n8n (Workflow JSON Included)"
+description: "Step-by-step guide to connect a Next.js UI to n8n workflows, including an e-commerce AI agent JSON template, HMAC webhook signing, and low-cost hosting."
 image: /blogs/building-autonomous-ai-agents-nextjs-n8n.jpg
 createdAt: 2026-09-12
-updatedAt: 2026-09-12
+updatedAt: 2026-12-16
 new: true
 ---
 
@@ -284,6 +284,80 @@ N8N_WEBHOOK_SECRET=super-secret-123
 
 **Tip:** Enable Vercel’s **Preview Deployments** for each PR. The preview URL can be used as a temporary webhook target while you iterate on the workflow.
 
+### Self-hosting n8n to avoid high per-execution API bills
+
+If your Next.js service triggers thousands of multi-step agent runs per month, per-task SaaS automation pricing scales quickly. Self-hosting n8n with PostgreSQL on a container platform like <AffiliateLink id="railway" placement="n8n_self_hosting">Railway</AffiliateLink> lets you pay strictly for container CPU/RAM while keeping webhook latency low and pairing small, fast models (or prompt caching) for classification steps.
+
+---
+
+## 5.5 E-commerce AI Agent Workflow JSON Example
+
+You can import this minimal n8n workflow JSON to handle e-commerce support intents (`order_status` vs. `refund_triage`) sent from the `/api/agent` Next.js route above:
+
+```json
+{
+  "name": "Next.js E-commerce AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ecommerce-agent",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body ?? $input.first().json;\nconst text = String(body.text || '').toLowerCase();\nlet intent = 'general';\nif (/order|track|shipping|where is/.test(text)) intent = 'order_status';\nif (/refund|return|damaged|cancel/.test(text)) intent = 'refund_triage';\nreturn [{ json: { intent, orderId: body.orderId ?? null, text } }];"
+      },
+      "name": "Classify Intent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            { "value1": "={{ $json.intent }}", "value2": "order_status" }
+          ]
+        }
+      },
+      "name": "Route Order Lookup",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'ok', intent: $json.intent, orderId: $json.orderId } }}"
+      },
+      "name": "Respond to Next.js",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": { "main": [[{ "node": "Classify Intent", "type": "main", "index": 0 }]] },
+    "Classify Intent": { "main": [[{ "node": "Route Order Lookup", "type": "main", "index": 0 }]] },
+    "Route Order Lookup": {
+      "main": [
+        [{ "node": "Respond to Next.js", "type": "main", "index": 0 }],
+        [{ "node": "Respond to Next.js", "type": "main", "index": 0 }]
+      ]
+    }
+  }
+}
+```
+
+Swap the `Classify Intent` Code node for an LLM node (and connect your store API or Postgres order table between the `IF` branch and `Respond to Next.js`) once you verify the signed webhook round-trip.
+
 ---
 
 ## 6. Extending the agent
@@ -314,3 +388,11 @@ N8N_WEBHOOK_SECRET=super-secret-123
 * Deploy both sides, test the end‑to‑end flow, and iterate with additional LLM calls or persistence as needed.
 
 The pattern scales: you can add more intents, replace the regex parser with a sophisticated model, or move the workflow to a self‑hosted n8n instance for tighter control. The core idea—using Next.js as a thin front‑end and n8n as the orchestrator—keeps the codebase small while giving you the flexibility of a full workflow engine.
+
+If you are also building paid scraping or MCP tools to feed your agents, see [How Much Can Developers Earn from Apify Actors?](/blog/how-much-can-developers-earn-from-apify-actors).
+
+<NewsletterCallout
+  context="Subscribe to The Art of Visibility for practical AI agent architectures, automation workflows, and AEO growth notes."
+  serviceNote="Need help wiring Next.js applications to production n8n or LLM agent pipelines?"
+  serviceSlug="nextjs-n8n-agents"
+/>

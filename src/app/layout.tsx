@@ -88,6 +88,9 @@ export const metadata: Metadata = {
       "application/rss+xml": "/rss",
     },
   },
+  other: {
+    "impact-site-verification": "1e3cfd60-024d-464f-b028-0111f6d3d9f9",
+  },
 }
 
 export const viewport: Viewport = {
@@ -117,7 +120,6 @@ export default function RootLayout({
           type="text/javascript"
           dangerouslySetInnerHTML={{ __html: darkModeScript }}
         />
-        <Script src={`data:text/javascript;base64,${btoa(darkModeScript)}`} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -149,8 +151,11 @@ export default function RootLayout({
           </NuqsAdapter>
         </Providers>
         <Analytics />
+        <Script
+          src="https://scripts.simpleanalyticscdn.com/latest.js"
+          strategy="afterInteractive"
+        />
       </body>
-      <Script src="https://scripts.simpleanalyticscdn.com/latest.js" />
     </html>
   )
 }

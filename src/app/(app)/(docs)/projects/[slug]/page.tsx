@@ -19,6 +19,7 @@ import {
   getProjectDocBySlug,
 } from "@/features/project/data/project-documents"
 import { cn } from "@/lib/utils"
+import { toAbsoluteUrl } from "@/utils/url"
 
 export const revalidate = false
 export const dynamic = "force-static"
@@ -162,15 +163,17 @@ function getProjectJsonLd(
   doc: { metadata: { title: string; description: string; image?: string; createdAt: string; updatedAt?: string }; slug: string },
   projectInfo?: { cover?: string; url?: string }
 ): WithContext<SoftwareApplication> {
+  const imageUrl =
+    doc.metadata.image ||
+    projectInfo?.cover ||
+    `/og/simple?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`
+
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: doc.metadata.title,
     description: doc.metadata.description,
-    image:
-      doc.metadata.image ||
-      projectInfo?.cover ||
-      `/og/simple?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`,
+    image: toAbsoluteUrl(imageUrl, SITE_INFO.url),
     url: `${SITE_INFO.url}/projects/${doc.slug}`,
     datePublished: new Date(doc.metadata.createdAt).toISOString(),
     ...(doc.metadata.updatedAt && {
@@ -180,7 +183,7 @@ function getProjectJsonLd(
       "@type": "Person",
       name: USER.displayName,
       identifier: USER.username,
-      image: USER.avatar,
+      image: toAbsoluteUrl(USER.avatar, SITE_INFO.url),
     },
     applicationCategory: "WebApplication",
     operatingSystem: "Web",

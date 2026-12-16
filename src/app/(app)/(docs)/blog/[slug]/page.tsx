@@ -22,6 +22,7 @@ import {
 import type { Doc } from "@/features/doc/types/document"
 import { USER } from "@/features/portfolio/data/user"
 import { cn } from "@/lib/utils"
+import { toAbsoluteUrl } from "@/utils/url"
 
 export const revalidate = false
 export const dynamic = "force-static"
@@ -79,14 +80,16 @@ export async function generateMetadata({
 }
 
 function getPageJsonLd(doc: Doc): WithContext<PageSchema> {
+  const imageUrl =
+    doc.metadata.image ||
+    `/og/simple?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`
+
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: doc.metadata.title,
     description: doc.metadata.description,
-    image:
-      doc.metadata.image ||
-      `/og/simple?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`,
+    image: toAbsoluteUrl(imageUrl, SITE_INFO.url),
     url: `${SITE_INFO.url}${getDocUrl(doc)}`,
     datePublished: new Date(doc.metadata.createdAt).toISOString(),
     dateModified: new Date(doc.metadata.updatedAt).toISOString(),
@@ -94,7 +97,7 @@ function getPageJsonLd(doc: Doc): WithContext<PageSchema> {
       "@type": "Person",
       name: USER.displayName,
       identifier: USER.username,
-      image: USER.avatar,
+      image: toAbsoluteUrl(USER.avatar, SITE_INFO.url),
     },
   }
 }

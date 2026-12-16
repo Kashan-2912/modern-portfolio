@@ -14,6 +14,11 @@ import { Panel } from "../panel"
 import { TestimonialItem } from "./testimonial-item"
 
 export function TestimonialsMarquee() {
+  const showSecondRow = TESTIMONIALS_2.length >= 2
+  const primaryRow = showSecondRow
+    ? TESTIMONIALS_1
+    : [...TESTIMONIALS_1, ...TESTIMONIALS_2]
+
   return (
     <Panel
       id="testimonials"
@@ -26,7 +31,8 @@ export function TestimonialsMarquee() {
         <MarqueeFade side="right" />
 
         <MarqueeContent>
-          {TESTIMONIALS_1.slice()
+          {primaryRow
+            .slice()
             .sort((a, b) =>
               a.date.localeCompare(b.date, undefined, { numeric: true })
             )
@@ -42,28 +48,32 @@ export function TestimonialsMarquee() {
         </MarqueeContent>
       </Marquee>
 
-      <div className="flex h-2 w-full" />
+      {showSecondRow && (
+        <>
+          <div className="flex h-2 w-full" />
 
-      <Marquee>
-        <MarqueeFade side="left" />
-        <MarqueeFade side="right" />
+          <Marquee>
+            <MarqueeFade side="left" />
+            <MarqueeFade side="right" />
 
-        <MarqueeContent direction="right">
-          {TESTIMONIALS_2.slice()
-            .sort((a, b) =>
-              a.date.localeCompare(b.date, undefined, { numeric: true })
-            )
-            .map((item) => (
-              <MarqueeItem
-                key={item.url}
-                className="mx-1 h-full max-w-xs min-w-2xs"
-                style={item.style}
-              >
-                <TestimonialItem {...item} />
-              </MarqueeItem>
-            ))}
-        </MarqueeContent>
-      </Marquee>
+            <MarqueeContent direction="right">
+              {TESTIMONIALS_2.slice()
+                .sort((a, b) =>
+                  a.date.localeCompare(b.date, undefined, { numeric: true })
+                )
+                .map((item) => (
+                  <MarqueeItem
+                    key={item.url}
+                    className="mx-1 h-full max-w-xs min-w-2xs"
+                    style={item.style}
+                  >
+                    <TestimonialItem {...item} />
+                  </MarqueeItem>
+                ))}
+            </MarqueeContent>
+          </Marquee>
+        </>
+      )}
 
       <div className="absolute right-0 bottom-0 z-10 -translate-x-2 rounded-lg bg-background ring-1 ring-background">
         <Button className="size-7" variant="outline" size="icon-sm" asChild>

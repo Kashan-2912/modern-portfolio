@@ -16,7 +16,7 @@ export const EXPERIENCES: Experience[] = [
         employmentType: "Full-time",
         icon: "code",
         description: `- Redesigned and revamped [Serene Heights Nathia Gali](https://sereneheightsnathiagali.com/), a luxury winter resort website.
-- Developed [Serene Heights Lahore](https://sereneheightslahore.com/) from Figma designs — a 19-storey mixed-use commercial development site.
+- Developed [Serene Heights Lahore](https://sereneheightslahore.com/) from Figma designs — a 21-storey mixed-use commercial development site.
 - Working with Next.js, React, Node.js, Python, AI Agents, AI Automation (n8n), RAG, LLMs, and AI Development.`,
         skills: [
           "Next.js",

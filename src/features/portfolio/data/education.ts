@@ -22,7 +22,7 @@ export const EDUCATION: Experience[] = [
           "DAA",
           "Information Security",
           "COAL",
-          "Compiler Consturction",
+          "Compiler Construction",
           "DevOps",  
           "DSA",
           "OOP",

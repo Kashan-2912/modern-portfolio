@@ -35,6 +35,13 @@ import { Callout } from "./callout"
 import { CodeTabs } from "./code-tabs"
 import { FramedImage, IframeEmbed, YouTubeEmbed } from "./embed"
 import { mdxCodeBlockComponents } from "./mdx-code-block"
+import { AffiliateLink } from "./monetization/affiliate-link"
+import {
+  EditorialResourceBox,
+  EditorialResourceItem,
+} from "./monetization/editorial-resource-box"
+import { FreeTierCalculator } from "./monetization/free-tier-calculator"
+import { NewsletterCallout } from "./monetization/newsletter-callout"
 import { Testimonial } from "./testimonial"
 
 const components: MDXRemoteProps["components"] = {
@@ -147,6 +154,11 @@ const components: MDXRemoteProps["components"] = {
   IframeEmbed,
   FramedImage,
   Testimonial,
+  AffiliateLink,
+  EditorialResourceBox,
+  EditorialResourceItem,
+  NewsletterCallout,
+  FreeTierCalculator,
 }
 
 const options: MDXRemoteProps["options"] = {

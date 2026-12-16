@@ -1,8 +1,6 @@
 import posthog from "posthog-js"
 import { z } from "zod"
 
-import { op } from "./openpanel"
-
 const eventSchema = z.object({
   name: z.enum([
     "copy_npm_command",
@@ -15,6 +13,11 @@ const eventSchema = z.object({
     "command_menu_search",
     "command_menu_action",
     "blog_search",
+    "affiliate_click",
+    "service_cta_click",
+    "newsletter_click",
+    "calculator_interact",
+    "sponsor_click",
   ]),
   // declare type AllowedPropertyValues = string | number | boolean | null
   properties: z
@@ -29,8 +32,7 @@ export type Event = z.infer<typeof eventSchema>
 
 export function trackEvent(input: Event) {
   const event = eventSchema.parse(input)
-  if (event) {
+  if (event && typeof window !== "undefined") {
     posthog.capture(event.name, event.properties)
-    op.track(event.name, event.properties)
   }
 }
