@@ -27,20 +27,20 @@ export function Overview() {
     <Panel className="after:content-none">
       <h2 className="sr-only">Overview</h2>
 
-      <PanelContent className="space-y-2.5">
-        {USER.jobs.map((job, index) => {
-          return (
-            <JobItem
-              key={index}
-              title={job.title}
-              company={job.company}
-              website={job.website}
-              experienceId={job.experienceId}
-            />
-          )
-        })}
-
+      <PanelContent>
         <div className="grid gap-x-4 gap-y-2.5 sm:grid-cols-2">
+          {USER.jobs.map((job, index) => {
+            return (
+              <JobItem
+                key={index}
+                title={job.title}
+                company={job.company}
+                website={job.website}
+                experienceId={job.experienceId}
+              />
+            )
+          })}
+
           <IntroItem>
             <IntroItemIcon>
               <MapPinIcon />
