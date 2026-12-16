@@ -47,7 +47,7 @@ export const PROJECTS: Project[] = [
       "Node.js",
       "Vercel",
     ],
-    description: `- Part-time startup building a unified social scheduling platform ("Post to All Socials With One Workspace") used by 250+ teams and creators worldwide
+    description: `- Part-time startup building a unified social scheduling platform ("Post to All Socials With One Workspace") trusted by 10+ teams and 50+ creators
 - Visual drag-and-drop content calendar and adaptive composer that tailors posts, hashtags, and threads per network with zero retyping
 - Direct YouTube 4K video and Shorts scheduling via Google OAuth alongside LinkedIn, X/Twitter, Instagram, and Facebook
 - Automated 24/7 background publishing queues and growth momentum analytics`,
