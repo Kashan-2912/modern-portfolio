@@ -87,6 +87,41 @@ export const AFFILIATES = {
     category: "education",
     isAffiliate: true,
   },
+  educativeSystemDesign: {
+    name: "Educative: Grokking System Design",
+    url: "https://www.educative.io/courses/grokking-the-system-design-interview?aff=KNOm",
+    network: "direct",
+    category: "education",
+    isAffiliate: true,
+  },
+  educativeLowLevelDesign: {
+    name: "Educative: Grokking Low Level Design",
+    url: "https://www.educative.io/courses/grokking-the-low-level-design-interview-using-ood-principles?aff=KNOm",
+    network: "direct",
+    category: "education",
+    isAffiliate: true,
+  },
+  educativeMlSystemDesign: {
+    name: "Educative: ML System Design",
+    url: "https://www.educative.io/courses/machine-learning-system-design?aff=KNOm",
+    network: "direct",
+    category: "education",
+    isAffiliate: true,
+  },
+  educativeStudent: {
+    name: "Educative for Students",
+    url: "https://www.educative.io/student?aff=KNOm",
+    network: "direct",
+    category: "education",
+    isAffiliate: true,
+  },
+  educativeGithubStudents: {
+    name: "Educative via GitHub Students (Free 6 Mo)",
+    url: "https://www.educative.io/github-students?aff=KNOm",
+    network: "direct",
+    category: "education",
+    isAffiliate: true,
+  },
   // TBD partner slots: populate url once approved
   apify: {
     name: "Apify",
