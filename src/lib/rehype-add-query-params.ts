@@ -17,6 +17,7 @@ const EXCLUDED_HOSTS = [
   "partnerstack.com",
   "trk.udemy.com",
   "udemy.com",
+  "educative.io",
 ]
 
 const AFFILIATE_QUERY_KEYS = [

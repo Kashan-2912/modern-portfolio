@@ -80,6 +80,13 @@ export const AFFILIATES = {
     category: "education",
     isAffiliate: true,
   },
+  educative: {
+    name: "Educative",
+    url: "https://www.educative.io/unlimited?aff=KNOm",
+    network: "direct",
+    category: "education",
+    isAffiliate: true,
+  },
   // TBD partner slots: populate url once approved
   apify: {
     name: "Apify",
@@ -93,13 +100,6 @@ export const AFFILIATES = {
     url: null,
     network: "impact",
     category: "seo",
-    isAffiliate: true,
-  },
-  educative: {
-    name: "Educative",
-    url: null,
-    network: "impact",
-    category: "education",
     isAffiliate: true,
   },
 } as const satisfies Record<string, AffiliateEntry>
