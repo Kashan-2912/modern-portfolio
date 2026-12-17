@@ -18,6 +18,8 @@ const EXCLUDED_HOSTS = [
   "trk.udemy.com",
   "udemy.com",
   "educative.io",
+  "semrush.sjv.io",
+  "sjv.io",
 ]
 
 const AFFILIATE_QUERY_KEYS = [

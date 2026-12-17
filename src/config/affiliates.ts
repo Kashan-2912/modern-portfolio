@@ -122,19 +122,19 @@ export const AFFILIATES = {
     category: "education",
     isAffiliate: true,
   },
+  semrush: {
+    name: "Semrush",
+    url: "https://semrush.sjv.io/c/8463971/1015267/13053",
+    network: "impact",
+    category: "seo",
+    isAffiliate: true,
+  },
   // TBD partner slots: populate url once approved
   apify: {
     name: "Apify",
     url: null,
     network: "direct",
     category: "automation",
-    isAffiliate: true,
-  },
-  semrush: {
-    name: "Semrush",
-    url: null,
-    network: "impact",
-    category: "seo",
     isAffiliate: true,
   },
 } as const satisfies Record<string, AffiliateEntry>
