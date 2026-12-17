@@ -80,18 +80,23 @@ export function EditorialResourceItem({
                 : "noopener noreferrer"
             }
             onClick={handleTrack}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-foreground/15 bg-foreground px-3.5 py-1.5 font-mono text-xs font-medium text-background transition-opacity hover:opacity-90"
+            className="cta-glow-pill"
           >
-            {ctaLabel ?? "Reference"}
-            <ArrowUpRightIcon className="size-3.5" />
+            <span aria-hidden className="cta-glow-pill-halo" />
+            <span aria-hidden className="cta-glow-pill-arc" />
+            <span className="cta-glow-pill-inner px-4 py-1.5 font-mono text-xs font-medium whitespace-nowrap">
+              {ctaLabel ?? "Reference"}
+              <ArrowUpRightIcon className="size-3.5" />
+            </span>
           </a>
         ) : (
-          <Link
-            href={resolvedHref}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-foreground/15 bg-foreground px-3.5 py-1.5 font-mono text-xs font-medium text-background transition-opacity hover:opacity-90"
-          >
-            {ctaLabel ?? "Read breakdown"}
-            <ArrowUpRightIcon className="size-3.5" />
+          <Link href={resolvedHref} className="cta-glow-pill">
+            <span aria-hidden className="cta-glow-pill-halo" />
+            <span aria-hidden className="cta-glow-pill-arc" />
+            <span className="cta-glow-pill-inner px-4 py-1.5 font-mono text-xs font-medium whitespace-nowrap">
+              {ctaLabel ?? "Read breakdown"}
+              <ArrowUpRightIcon className="size-3.5" />
+            </span>
           </Link>
         ))}
     </li>
@@ -122,6 +127,9 @@ export function EditorialResourceBox({
   placement = "resource_box",
   variant = "default",
 }: EditorialResourceBoxProps) {
+  const displayTitle =
+    variant === "tldr" ? title.replace(/^tl;dr[:\s-]+/i, "").trim() : title
+
   return (
     <aside
       className={
@@ -138,7 +146,7 @@ export function EditorialResourceBox({
             </span>
           )}
           <p className="font-mono text-xs font-medium tracking-wider uppercase text-muted-foreground">
-            {title}
+            {displayTitle}
           </p>
         </div>
         {subtitle && (

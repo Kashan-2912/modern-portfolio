@@ -200,7 +200,7 @@ export default async function Page({
                   href={projectInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-edge bg-background px-3 font-mono text-xs font-medium text-foreground transition-colors hover:bg-accent-muted"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-edge bg-background px-3.5 font-mono text-xs font-medium text-foreground transition-colors hover:bg-accent-muted"
                 >
                   <GithubIcon className="size-3.5" />
                   GitHub
@@ -212,12 +212,16 @@ export default async function Page({
                   href={projectInfo.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-foreground px-3.5 font-mono text-xs font-semibold text-background transition-opacity hover:opacity-90"
+                  className="cta-glow-pill"
                 >
-                  {projectInfo.link.includes("github.com")
-                    ? "View Workflow"
-                    : "Live Site"}
-                  <ArrowUpRightIcon className="size-3.5" />
+                  <span aria-hidden className="cta-glow-pill-halo" />
+                  <span aria-hidden className="cta-glow-pill-arc" />
+                  <span className="cta-glow-pill-inner px-4 py-1.5 font-mono text-xs font-semibold whitespace-nowrap">
+                    {projectInfo.link.includes("github.com")
+                      ? "View Workflow"
+                      : "Live Site"}
+                    <ArrowUpRightIcon className="size-3.5" />
+                  </span>
                 </a>
               )}
             </div>

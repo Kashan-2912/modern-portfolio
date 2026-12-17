@@ -59,10 +59,14 @@ export function NewsletterCallout({
                 },
               })
             }}
-            className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg border border-edge bg-muted/40 px-3.5 py-2 font-mono text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:bg-accent sm:w-auto"
+            className="cta-glow-pill w-full sm:w-auto"
           >
-            Read on Substack
-            <ArrowUpRightIcon className="size-3.5 text-muted-foreground" />
+            <span aria-hidden className="cta-glow-pill-halo" />
+            <span aria-hidden className="cta-glow-pill-arc" />
+            <span className="cta-glow-pill-inner px-4 py-2 font-mono text-xs font-medium whitespace-nowrap">
+              Read on Substack
+              <ArrowUpRightIcon className="size-3.5 text-muted-foreground" />
+            </span>
           </a>
         </div>
 

@@ -565,8 +565,111 @@
 
 @media (prefers-reduced-motion: reduce) {
   .newsletter-glow-arc,
-  .newsletter-glow-halo {
+  .newsletter-glow-halo,
+  .cta-glow-pill-arc,
+  .cta-glow-pill-halo {
     animation: none;
     --newsletter-glow-angle: 315deg;
+    --cta-glow-angle: 315deg;
   }
+}
+
+@property --cta-glow-angle {
+  syntax: "<angle>";
+  initial-value: 360deg;
+  inherits: false;
+}
+
+@keyframes cta-pill-orbit-ccw {
+  from {
+    --cta-glow-angle: 360deg;
+  }
+  to {
+    --cta-glow-angle: 0deg;
+  }
+}
+
+@keyframes cta-pill-hue-shift {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes cta-pill-halo-shift {
+  from {
+    filter: blur(7px) hue-rotate(0deg);
+  }
+  to {
+    filter: blur(7px) hue-rotate(360deg);
+  }
+}
+
+.cta-glow-pill {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background-color: var(--color-edge);
+  isolation: isolate;
+  text-decoration: none;
+}
+
+.cta-glow-pill-arc,
+.cta-glow-pill-halo {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from var(--cta-glow-angle),
+    transparent 0deg,
+    transparent 210deg,
+    rgba(249, 115, 22, 0.25) 250deg,
+    rgba(251, 146, 60, 0.95) 315deg,
+    rgba(255, 237, 213, 1) 342deg,
+    rgba(234, 88, 12, 0.7) 356deg,
+    transparent 360deg
+  );
+}
+
+.cta-glow-pill-arc {
+  animation:
+    cta-pill-orbit-ccw 3.4s linear infinite,
+    cta-pill-hue-shift 7s linear infinite;
+}
+
+.cta-glow-pill-halo {
+  inset: -2px;
+  z-index: -1;
+  opacity: 0.5;
+  transition: opacity 200ms ease;
+  animation:
+    cta-pill-orbit-ccw 3.4s linear infinite,
+    cta-pill-halo-shift 7s linear infinite;
+}
+
+.cta-glow-pill:hover .cta-glow-pill-halo {
+  opacity: 0.85;
+}
+
+.cta-glow-pill-inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  transition: background-color 150ms ease;
+}
+
+.cta-glow-pill:hover .cta-glow-pill-inner {
+  background-color: var(--color-accent-muted);
 }
