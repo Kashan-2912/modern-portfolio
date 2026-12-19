@@ -51,10 +51,8 @@ export default function Page() {
           Newsletter platform cost calculator
         </h1>
         <p className="text-muted-foreground">
-          Four issues to 10,000 readers cost{" "}
-          <strong className="text-foreground">$39 on MailCheap Growth</strong>,
-          $110 on Mailchimp Essentials or $139 on beehiiv Lite with monthly
-          billing. Try your busiest month below.
+          Enter your list size and choose how often you send. Your price updates
+          as you go.
         </p>
       </header>
       <Calculator />

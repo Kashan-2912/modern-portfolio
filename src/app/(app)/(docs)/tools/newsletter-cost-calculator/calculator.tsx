@@ -1,277 +1,346 @@
 "use client"
+
 import { useState } from "react"
 
 import { AffiliateLink } from "@/components/monetization/affiliate-link"
 import { trackEvent } from "@/lib/events"
 
-import { quote, sizes } from "./pricing"
+import { quote } from "./pricing"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
-const usd = (n?: number) =>
-  n === undefined ? "n/a" : "$" + n.toFixed(Number.isInteger(n) ? 0 : 2)
+const usd = (n: number) => "$" + fmt(n)
+const schedules = [
+  ["Monthly", 1],
+  ["Twice a month", 2],
+  ["Weekly", 4],
+  ["Daily", 30],
+  ["Custom", 0],
+] as const
+const field =
+  "mt-1 block w-full rounded-lg border border-edge bg-background px-3 py-2 text-lg tabular-nums focus-visible:outline-2 focus-visible:outline-orange-500"
+const choice =
+  "rounded-lg border border-edge px-1 py-2 text-sm hover:border-orange-400 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background focus-visible:outline-2 focus-visible:outline-orange-500"
+function valid(value: string, min: number, max: number) {
+  return /^\d+$/.test(value) && Number(value) >= min && Number(value) <= max
+}
+
 export function Calculator() {
+  const [list, setList] = useState("10000")
+  const [frequency, setFrequency] = useState<number>(4)
+  const [custom, setCustom] = useState("5")
+  const [extra, setExtra] = useState("")
   const [annual, setAnnual] = useState(false)
-  const [values, set] = useState(["10000", "4", "0"])
-  const [readers, issues, extras] = values.map(Number)
-  const valid = values.every(
-    (v, i) =>
-      /^\d+$/.test(v) &&
-      Number(v) <= [2500000, 365, 99999999][i] &&
-      Number(v) >= (i === 2 ? 0 : 1)
-  )
+  const readers = Number(list)
+  const issues = frequency || Number(custom)
+  const extras = Number(extra)
+  const listOk = valid(list, 1, 2500000)
+  const issuesOk = frequency !== 0 || valid(custom, 1, 365)
+  const extraOk = !extra || valid(extra, 0, 99999999)
+  const ready = listOk && issuesOk && extraOk
   const { sends, tier, rows } = quote(readers, issues, extras)
   const next = quote(readers, issues + 1, extras).tier
-  const cost = (row: (typeof rows)[number]) =>
-    annual
-      ? row[2] === undefined
-        ? undefined
-        : Math.round(row[2] * 12)
-      : row[1]
   const period = annual ? "year" : "month"
-  const update = (i: number, v: string) =>
-    set((old) => old.map((x, k) => (k === i ? v : x)))
-  const index = sizes.reduce(
-    (best, n, i) =>
-      Math.abs(n - readers) < Math.abs(sizes[best] - readers) ? i : best,
-    0
-  )
+  const bill = (price: number) => price * (annual ? 10 : 1)
+  const comparisons = rows
+    .slice(1)
+    .flatMap(([name, m, y]) => {
+      const rate = annual ? y : m
+      return rate === undefined
+        ? []
+        : [{ name, price: annual ? Math.round(rate * 12) : rate }]
+    })
+    .sort((a, b) => a.price - b.price)
+  function reset() {
+    setList("10000")
+    setFrequency(4)
+    setCustom("5")
+    setExtra("")
+    setAnnual(false)
+  }
+  function track() {
+    trackEvent({
+      name: "calculator_interact",
+      properties: { calculator: "newsletter" },
+    })
+  }
   return (
     <div className="space-y-6">
-      <section className="space-y-5 rounded-xl border border-edge p-4 sm:p-6">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {["Active readers", "Issues / month", "Extra emails"].map(
-            (label, i) => (
-              <label
-                className={
-                  "space-y-1 text-sm " +
-                  (i === 0 ? "col-span-2 sm:col-span-1" : "")
-                }
-                key={label}
-              >
-                {label}
-                <input
-                  type="number"
-                  min={i === 2 ? 0 : 1}
-                  max={[2500000, 365, 99999999][i]}
-                  inputMode="numeric"
-                  className="block w-full rounded-lg border border-edge bg-background px-2 py-2 font-mono text-lg"
-                  value={values[i]}
-                  onChange={(e) => update(i, e.target.value)}
-                />
-              </label>
-            )
-          )}
-        </div>
-        <div>
-          <input
-            type="range"
-            aria-label="Reader presets"
-            aria-valuetext={fmt(sizes[index]) + " readers"}
-            className="block h-7 w-full cursor-pointer accent-orange-500"
-            min="0"
-            max={sizes.length - 1}
-            value={index}
-            onChange={(e) => update(0, String(sizes[Number(e.target.value)]))}
-            onPointerUp={() =>
-              trackEvent({
-                name: "calculator_interact",
-                properties: { calculator: "newsletter" },
-              })
-            }
-          />
-          <div className="flex justify-between text-xs text-muted-foreground">
-            <span>250</span>
-            <span>Reader presets</span>
-            <span>2.5 million</span>
+      <div className="grid overflow-hidden rounded-2xl border border-edge md:grid-cols-[1.1fr_1fr]">
+        <div
+          className="space-y-5 p-4 sm:p-5"
+          onBlur={(e) => {
+            if (e.target.tagName === "INPUT") track()
+          }}
+        >
+          <div>
+            <label className="font-medium">
+              How many subscribers?
+              <input
+                type="text"
+                inputMode="numeric"
+                className={field}
+                value={list}
+                onChange={(e) => setList(e.target.value.replaceAll(",", ""))}
+                aria-invalid={!listOk}
+              />
+            </label>
+            {!listOk && (
+              <p role="alert" className="mt-1 text-sm">
+                Enter a whole number from 1 to 2,500,000.
+              </p>
+            )}
+            <div className="mt-2 grid grid-cols-4 gap-1.5">
+              {[500, 1000, 10000, 50000].map((n) => (
+                <button
+                  type="button"
+                  key={n}
+                  className={choice}
+                  aria-pressed={readers === n}
+                  onClick={() => {
+                    setList(String(n))
+                    track()
+                  }}
+                >
+                  {fmt(n)}
+                </button>
+              ))}
+            </div>
           </div>
+          <fieldset>
+            <legend className="mb-2 font-medium">How often do you send?</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {schedules.map(([name, n]) => (
+                <button
+                  key={name}
+                  type="button"
+                  className={choice + (n === 0 ? " col-span-2" : "")}
+                  aria-pressed={frequency === n}
+                  onClick={() => {
+                    setFrequency(n)
+                    track()
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+            {frequency === 0 ? (
+              <label className="mt-2 block text-sm">
+                Newsletters per month
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  value={custom}
+                  className={field}
+                  aria-invalid={!issuesOk}
+                  onChange={(e) => setCustom(e.target.value)}
+                />
+                {!issuesOk && (
+                  <span role="alert">Enter a whole number from 1 to 365.</span>
+                )}
+              </label>
+            ) : (
+              <p className="mt-2 text-sm text-muted-foreground">
+                {frequency === 4
+                  ? "We use 4 sends a month. For a month with 5 Fridays, choose Custom and enter 5."
+                  : frequency === 30
+                    ? "We use 30 sends. Choose Custom for a shorter or longer month."
+                    : "Each newsletter goes to your whole list."}
+              </p>
+            )}
+          </fieldset>
+          <details className="text-sm">
+            <summary className="cursor-pointer font-medium">
+              Extra emails{" "}
+              {extraOk && extras > 0 ? "(" + fmt(extras) + ")" : "(optional)"}
+            </summary>
+            <label className="mt-2 block">
+              Tests, welcome emails and confirmations this month
+              <input
+                className={field}
+                type="text"
+                inputMode="numeric"
+                placeholder="0"
+                value={extra}
+                aria-invalid={!extraOk}
+                onChange={(e) => setExtra(e.target.value.replaceAll(",", ""))}
+              />
+            </label>
+            {!extraOk && (
+              <p role="alert">Enter a whole number from 0 to 99,999,999.</p>
+            )}
+          </details>
+          <button
+            type="button"
+            className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            onClick={reset}
+          >
+            Reset example
+          </button>
         </div>
-        <label className="block text-sm">
-          Quick adjust (1 to 31 issues)
-          <input
-            aria-label="Adjust issues per month"
-            type="range"
-            min="1"
-            max="31"
-            value={Math.min(31, Math.max(1, issues))}
-            onChange={(e) => update(1, e.target.value)}
-            className="block h-7 w-full cursor-pointer accent-orange-500"
-          />
-        </label>
-        <div className="flex flex-wrap gap-2">
-          {[1, 2, 4, 5, 30].map((n) => (
-            <button
-              type="button"
-              key={n}
-              aria-pressed={issues === n}
-              className="rounded-full border border-edge px-3 py-1 text-sm hover:border-orange-500 aria-pressed:bg-foreground aria-pressed:text-background"
-              onClick={() => update(1, String(n))}
-            >
-              {n} {n === 1 ? "issue" : "issues"}
-            </button>
-          ))}
-        </div>
-        <p className="text-sm text-muted-foreground">
-          Each issue goes to everyone. Include tests, welcomes, confirmations
-          and automation sends in extra emails.
-        </p>
-      </section>
-      {!valid ? (
-        <p role="alert">
-          Enter whole numbers. Use 1 to 2,500,000 readers, 1 to 365 issues and 0
-          to 99,999,999 extra emails.
-        </p>
-      ) : (
-        <>
+        <section className="flex flex-col gap-5 bg-zinc-950 p-5 text-white sm:p-6">
           <div
             role="group"
             aria-label="Billing period"
-            className="flex w-fit rounded-full bg-muted p-1"
+            className="grid grid-cols-2 rounded-full bg-zinc-800 p-1"
           >
-            {["Monthly billing", "Annual billing"].map((label, i) => (
+            {["Pay monthly", "Pay yearly"].map((label, i) => (
               <button
                 key={label}
                 type="button"
                 aria-pressed={annual === Boolean(i)}
-                onClick={() => setAnnual(Boolean(i))}
-                className="rounded-full px-4 py-2 text-sm font-medium aria-pressed:bg-foreground aria-pressed:text-background"
+                className="rounded-full py-2 text-sm font-medium aria-pressed:bg-white aria-pressed:text-black"
+                onClick={() => {
+                  setAnnual(Boolean(i))
+                  track()
+                }}
               >
                 {label}
               </button>
             ))}
           </div>
-          <section
-            aria-live="polite"
-            className="rounded-xl bg-zinc-950 p-5 text-white ring-1 ring-edge sm:p-6"
-          >
-            <p className="text-sm text-zinc-300">
-              {fmt(readers)} × {issues} + {fmt(extras)} = {fmt(sends)} emails
-              this month
-            </p>
-            {tier ? (
+          <div aria-live="polite" aria-atomic="true" className="space-y-4">
+            {!ready ? (
+              <p>Check your numbers to see your price.</p>
+            ) : !tier ? (
+              <p>
+                Your list or email volume exceeds MailCheap’s published plans.
+                Ask for a custom quote.
+              </p>
+            ) : (
               <>
-                <div className="my-4 flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="text-xl font-semibold">MailCheap {tier[0]}</h2>
-                  <strong className="text-4xl tracking-tight">
-                    {usd(cost(rows[0]))}
-                    <span className="text-base font-normal"> / {period}</span>
-                  </strong>
+                <div>
+                  <h2 className="font-medium text-orange-300">
+                    MailCheap {tier[0]}
+                  </h2>
+                  <p className="mt-2">
+                    <strong className="text-4xl tracking-tight">
+                      {usd(bill(tier[3]))}
+                    </strong>{" "}
+                    per {period}
+                  </p>
+                  <p className="mt-1 text-sm text-zinc-300">
+                    {annual
+                      ? "Save " +
+                        usd(tier[3] * 2) +
+                        " compared with 12 monthly payments."
+                      : "Pay yearly for " +
+                        usd(tier[3] * 10) +
+                        " and save " +
+                        usd(tier[3] * 2) +
+                        " a year."}
+                  </p>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-zinc-700">
-                  <div
-                    className="h-full bg-orange-400"
-                    style={{ width: (sends / tier[2]) * 100 + "%" }}
-                  />
+                <div className="border-t border-zinc-700 pt-4 text-sm">
+                  <p>
+                    {fmt(readers)} {readers === 1 ? "reader" : "readers"} ×{" "}
+                    {issues} {issues === 1 ? "newsletter" : "newsletters"}
+                    {extras > 0 ? " + " + fmt(extras) + " extra" : ""}
+                  </p>
+                  <p className="mt-1 text-lg font-medium">
+                    {fmt(sends)} {sends === 1 ? "email" : "emails"} this month
+                  </p>
+                  <div className="my-2 h-1.5 overflow-hidden rounded-full bg-zinc-700">
+                    <div
+                      className="h-full rounded-full bg-orange-400"
+                      style={{ width: (sends / tier[2]) * 100 + "%" }}
+                    />
+                  </div>
+                  <p className="text-zinc-300">
+                    {fmt(tier[2] - sends)} of {fmt(tier[2])} emails left
+                  </p>
+                  <p className="text-zinc-300">
+                    Up to {fmt(tier[1])} subscribers
+                  </p>
                 </div>
-                <p className="mt-2 text-sm text-zinc-300">
-                  {fmt(tier[2] - sends)} sends left · {fmt(tier[1])} active
-                  reader limit
-                </p>
-                <p className="mt-3 text-sm">
-                  {annual
-                    ? usd((tier[3] * 10) / 12) + " per month on average."
-                    : usd(tier[3] * 12) + " for 12 months at this rate."}{" "}
-                  Paying yearly saves {usd(tier[3] * 2)} over 12 monthly
-                  payments on this plan.
-                </p>
-                <p className="mt-2 text-sm text-orange-200">
+                <p className="text-sm">
                   {!next
-                    ? "One more issue exceeds the listed plans."
+                    ? "Another newsletter would exceed the largest plan."
                     : next === tier
-                      ? "One more full issue fits at the same price."
-                      : "One more issue needs " +
+                      ? "You can send another newsletter this month at no extra cost."
+                      : "One more newsletter would put you on " +
                         next[0] +
                         " at " +
-                        usd(next[3] * (annual ? 10 : 1)) +
+                        usd(bill(next[3])) +
                         " per " +
                         period +
                         "."}
                 </p>
               </>
-            ) : (
-              <p>Above the published MailCheap limits. Ask for a quote.</p>
             )}
-          </section>
-          <section>
-            <h2 className="mb-3 text-xl font-semibold">
-              {annual ? "Annual" : "Monthly"} cost in USD
+          </div>
+        </section>
+      </div>
+      {ready && (
+        <>
+          <section className="space-y-3">
+            <h2 className="text-xl font-semibold">
+              Compare {annual ? "yearly" : "monthly"} prices
             </h2>
-            <table className="w-full table-fixed text-right text-sm tabular-nums">
+            <p className="text-sm">
+              Sending a free newsletter? Substack costs $0.
+              {readers <= 10000
+                ? " Kit also has a free plan with one automation for up to 10,000 subscribers."
+                : ""}
+              {readers <= 2500
+                ? " beehiiv is free up to 2,500 subscribers."
+                : ""}
+              {readers <= 250 ? " Mailchimp is free up to 250 contacts." : ""}
+            </p>
+            <table className="w-full text-right text-sm tabular-nums">
               <thead className="text-muted-foreground">
                 <tr>
-                  <th className="w-[44%] text-left">Paid plan</th>
-                  <th>Per {period}</th>
-                  <th>vs MailCheap</th>
+                  <th className="text-left">Paid plan</th>
+                  <th>USD / {period}</th>
+                  {tier && <th>vs MailCheap</th>}
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row, i) => {
-                  const [name] = row
-                  const price = cost(row)
-                  const base = cost(rows[0])
-                  const diff =
-                    price === undefined || base === undefined
-                      ? undefined
-                      : price - base
+                {tier && (
+                  <tr className="border-t border-edge font-semibold">
+                    <th scope="row" className="py-3 text-left">
+                      MailCheap {tier[0]}
+                    </th>
+                    <td>{usd(bill(tier[3]))}</td>
+                    <td>Your quote</td>
+                  </tr>
+                )}
+                {comparisons.map(({ name, price }) => {
+                  const diff = tier ? price - bill(tier[3]) : 0
                   return (
-                    <tr
-                      key={name}
-                      className={
-                        "border-t border-edge " +
-                        (i === 0 ? "font-semibold" : "")
-                      }
-                    >
-                      <th scope="row" className="py-3 text-left font-medium">
+                    <tr className="border-t border-edge" key={name}>
+                      <th scope="row" className="py-3 text-left font-normal">
                         {name}
                       </th>
                       <td>{usd(price)}</td>
-                      <td>
-                        {diff === undefined
-                          ? "n/a"
-                          : i === 0
-                            ? "Base"
-                            : diff === 0
-                              ? "Same"
-                              : usd(Math.abs(diff)) +
-                                (diff > 0 ? " more" : " less")}
-                      </td>
+                      {tier && (
+                        <td>
+                          {diff === 0
+                            ? "Same"
+                            : usd(Math.abs(diff)) +
+                              (diff > 0 ? " more" : " less")}
+                        </td>
+                      )}
                     </tr>
                   )
                 })}
               </tbody>
             </table>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Annual costs use yearly billing rates. Differences compare plan
-              fees only. Prices checked Oct to Dec 2026. n/a means no verified
-              price at this size and billing period. Try 1,000 or 10,000
-              readers. Competitor prices use audience size only. Check send
-              limits and billable contacts separately.
-            </p>
-          </section>
-          <section className="space-y-2 border-y border-edge py-4 text-sm">
-            <h2 className="font-semibold">Free options to check first</h2>
-            <p>
-              Substack costs $0 to send a free newsletter.
-              {readers <= 10000
-                ? " Kit includes one automation up to 10,000 subscribers."
-                : ""}
-              {readers <= 2500
-                ? " beehiiv covers up to 2,500 subscribers."
-                : ""}
-              {readers <= 250 ? " Mailchimp covers up to 250 contacts." : ""}
+              Only prices available for {fmt(readers)} subscribers with{" "}
+              {annual ? "yearly" : "monthly"} billing are shown. Other platforms
+              may charge for extra sends or contacts. Prices checked October to
+              December 2026.
             </p>
           </section>
           {tier && (
-            <div>
-              <p className="mb-2 text-xs text-muted-foreground">
-                I earn a commission if you sign up through my link.
-              </p>
-              <AffiliateLink
-                id="mailcheap"
-                placement="calculator"
-                className="inline-block rounded-full bg-orange-400 px-5 py-2 font-semibold text-black hover:bg-orange-300"
-              >
+            <div className="text-center">
+              <AffiliateLink glow id="mailcheap" placement="calculator">
                 Sign up for MailCheap
               </AffiliateLink>
+              <p className="mt-1 text-xs text-muted-foreground">
+                I earn a commission if you sign up through my link.
+              </p>
             </div>
           )}
         </>
