@@ -10,6 +10,7 @@ const fmt = (n: number) => n.toLocaleString("en-US")
 const usd = (n?: number) =>
   n === undefined ? "n/a" : "$" + n.toFixed(Number.isInteger(n) ? 0 : 2)
 export function Calculator() {
+  const [annual, setAnnual] = useState(false)
   const [values, set] = useState(["10000", "4", "0"])
   const [readers, issues, extras] = values.map(Number)
   const valid = values.every(
@@ -19,6 +20,14 @@ export function Calculator() {
       Number(v) >= (i === 2 ? 0 : 1)
   )
   const { sends, tier, rows } = quote(readers, issues, extras)
+  const next = quote(readers, issues + 1, extras).tier
+  const cost = (row: (typeof rows)[number]) =>
+    annual
+      ? row[2] === undefined
+        ? undefined
+        : Math.round(row[2] * 12)
+      : row[1]
+  const period = annual ? "year" : "month"
   const update = (i: number, v: string) =>
     set((old) => old.map((x, k) => (k === i ? v : x)))
   const index = sizes.reduce(
@@ -76,6 +85,18 @@ export function Calculator() {
             <span>2.5 million</span>
           </div>
         </div>
+        <label className="block text-sm">
+          Quick adjust (1 to 31 issues)
+          <input
+            aria-label="Adjust issues per month"
+            type="range"
+            min="1"
+            max="31"
+            value={Math.min(31, Math.max(1, issues))}
+            onChange={(e) => update(1, e.target.value)}
+            className="block h-7 w-full cursor-pointer accent-orange-500"
+          />
+        </label>
         <div className="flex flex-wrap gap-2">
           {[1, 2, 4, 5, 30].map((n) => (
             <button
@@ -101,6 +122,23 @@ export function Calculator() {
         </p>
       ) : (
         <>
+          <div
+            role="group"
+            aria-label="Billing period"
+            className="flex w-fit rounded-full bg-muted p-1"
+          >
+            {["Monthly billing", "Annual billing"].map((label, i) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={annual === Boolean(i)}
+                onClick={() => setAnnual(Boolean(i))}
+                className="rounded-full px-4 py-2 text-sm font-medium aria-pressed:bg-foreground aria-pressed:text-background"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           <section
             aria-live="polite"
             className="rounded-xl bg-zinc-950 p-5 text-white ring-1 ring-edge sm:p-6"
@@ -114,8 +152,8 @@ export function Calculator() {
                 <div className="my-4 flex flex-wrap items-baseline justify-between gap-2">
                   <h2 className="text-xl font-semibold">MailCheap {tier[0]}</h2>
                   <strong className="text-4xl tracking-tight">
-                    {usd(tier[3])}
-                    <span className="text-base font-normal"> / mo</span>
+                    {usd(cost(rows[0]))}
+                    <span className="text-base font-normal"> / {period}</span>
                   </strong>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-zinc-700">
@@ -129,7 +167,24 @@ export function Calculator() {
                   reader limit
                 </p>
                 <p className="mt-3 text-sm">
-                  {usd(tier[3] * 10)} billed yearly. Send limits reset monthly.
+                  {annual
+                    ? usd((tier[3] * 10) / 12) + " per month on average."
+                    : usd(tier[3] * 12) + " for 12 months at this rate."}{" "}
+                  Paying yearly saves {usd(tier[3] * 2)} over 12 monthly
+                  payments on this plan.
+                </p>
+                <p className="mt-2 text-sm text-orange-200">
+                  {!next
+                    ? "One more issue exceeds the listed plans."
+                    : next === tier
+                      ? "One more full issue fits at the same price."
+                      : "One more issue needs " +
+                        next[0] +
+                        " at " +
+                        usd(next[3] * (annual ? 10 : 1)) +
+                        " per " +
+                        period +
+                        "."}
                 </p>
               </>
             ) : (
@@ -137,52 +192,65 @@ export function Calculator() {
             )}
           </section>
           <section>
-            <h2 className="mb-3 text-xl font-semibold">Monthly cost in USD</h2>
+            <h2 className="mb-3 text-xl font-semibold">
+              {annual ? "Annual" : "Monthly"} cost in USD
+            </h2>
             <table className="w-full table-fixed text-right text-sm tabular-nums">
               <thead className="text-muted-foreground">
                 <tr>
                   <th className="w-[44%] text-left">Paid plan</th>
-                  <th>Monthly billing</th>
-                  <th>Yearly billing¹</th>
+                  <th>Per {period}</th>
+                  <th>vs MailCheap</th>
                 </tr>
               </thead>
               <tbody>
-                {rows.map(([name, m, y], i) => (
-                  <tr
-                    key={name}
-                    className={
-                      "border-t border-edge " + (i === 0 ? "font-semibold" : "")
-                    }
-                  >
-                    <th scope="row" className="py-3 text-left font-medium">
-                      {name}
-                    </th>
-                    {[m, y].map((v, k) => (
-                      <td
-                        key={k}
-                        className={
-                          v === undefined ? "text-muted-foreground" : ""
-                        }
-                      >
-                        {usd(v)}
+                {rows.map((row, i) => {
+                  const [name] = row
+                  const price = cost(row)
+                  const base = cost(rows[0])
+                  const diff =
+                    price === undefined || base === undefined
+                      ? undefined
+                      : price - base
+                  return (
+                    <tr
+                      key={name}
+                      className={
+                        "border-t border-edge " +
+                        (i === 0 ? "font-semibold" : "")
+                      }
+                    >
+                      <th scope="row" className="py-3 text-left font-medium">
+                        {name}
+                      </th>
+                      <td>{usd(price)}</td>
+                      <td>
+                        {diff === undefined
+                          ? "n/a"
+                          : i === 0
+                            ? "Base"
+                            : diff === 0
+                              ? "Same"
+                              : usd(Math.abs(diff)) +
+                                (diff > 0 ? " more" : " less")}
                       </td>
-                    ))}
-                  </tr>
-                ))}
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              ¹ Monthly equivalent with annual payment. Prices checked Oct to
-              Dec 2026. n/a means no verified price at this size and billing
-              period. Try 1,000 or 10,000 readers. Competitor prices use
-              audience size only. Check send limits and billable contacts
-              separately.
+              Annual costs use yearly billing rates. Differences compare plan
+              fees only. Prices checked Oct to Dec 2026. n/a means no verified
+              price at this size and billing period. Try 1,000 or 10,000
+              readers. Competitor prices use audience size only. Check send
+              limits and billable contacts separately.
             </p>
           </section>
           <section className="space-y-2 border-y border-edge py-4 text-sm">
             <h2 className="font-semibold">Free options to check first</h2>
             <p>
-              Substack is free for free publications.
+              Substack costs $0 to send a free newsletter.
               {readers <= 10000
                 ? " Kit includes one automation up to 10,000 subscribers."
                 : ""}

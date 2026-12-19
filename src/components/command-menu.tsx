@@ -67,7 +67,12 @@ const MENU_LINKS: CommandLinkItem[] = [
     icon: RssIcon,
   },
   {
-    title: "Newsletter cost calculator",
+    title: "Tools",
+    href: "/tools",
+    icon: CalculatorIcon,
+  },
+  {
+    title: "Newsletter platform cost calculator",
     href: "/tools/newsletter-cost-calculator",
     icon: CalculatorIcon,
     keywords: ["tools", "MailCheap", "newsletter pricing"],
@@ -115,7 +120,7 @@ const PORTFOLIO_LINKS: CommandLinkItem[] = [
     href: "/vcard",
     icon: DownloadIcon,
     keywords: ["vcard", "download", "vcf"],
-  }
+  },
 ]
 
 const SOCIAL_LINK_ITEMS: CommandLinkItem[] = SOCIAL_LINKS.map((item) => ({

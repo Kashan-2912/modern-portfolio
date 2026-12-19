@@ -81,6 +81,11 @@ ${experienceText}
 ${projectsText}
 ${certificationsText}
 
+## Tools
+
+- [Tools](${SITE_INFO.url}/tools)
+- [Newsletter platform cost calculator](${SITE_INFO.url}/tools/newsletter-cost-calculator): Compare MailCheap and six alternatives by active readers, issues per month and extra sends.
+
 ## Blog
 
 ${await getBlogContent()}`

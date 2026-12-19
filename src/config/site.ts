@@ -29,7 +29,7 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     title: "Tools",
-    href: "/tools/newsletter-cost-calculator",
+    href: "/tools",
   },
   {
     title: "Testimonials",

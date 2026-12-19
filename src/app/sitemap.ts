@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/blog",
     "/testimonials",
+    "/tools",
     "/tools/newsletter-cost-calculator",
   ].map((route) => ({
     url: `${SITE_INFO.url}${route}`,

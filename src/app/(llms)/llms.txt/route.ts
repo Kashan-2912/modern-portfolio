@@ -16,6 +16,11 @@ const content = `# ${SITE_INFO.name}
 - [Full Context (llms-full.txt)](${SITE_INFO.url}/llms-full.txt): Complete single-file portfolio, case studies, and full blog text for LLM retrieval.
 - [Newsletter: The Art of Visibility](https://itzkashan.substack.com/): Technical writing on AI, SEO, and Answer Engine Optimization (AEO).
 
+## Tools
+
+- [Tools](${SITE_INFO.url}/tools)
+- [Newsletter platform cost calculator](${SITE_INFO.url}/tools/newsletter-cost-calculator): Compare MailCheap and six alternatives by active readers, issues per month and extra sends.
+
 ## Blog
 
 ${allPosts.map((item) => `- [${item.metadata.title}](${SITE_INFO.url}/blog/${item.slug}.mdx): ${item.metadata.description}`).join("\n")}
