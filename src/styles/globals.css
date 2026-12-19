@@ -673,3 +673,62 @@
 .cta-glow-pill:hover .cta-glow-pill-inner {
   background-color: var(--color-accent-muted);
 }
+
+/* Keep each newsletter plan and its prices together on narrow screens. */
+@media (width < 48rem) {
+  .newsletter-prices table,
+  .newsletter-prices tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .newsletter-prices thead {
+    @apply sr-only;
+  }
+
+  .newsletter-prices tbody tr {
+    display: block;
+    padding-block: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .newsletter-prices table tbody td {
+    display: flex;
+    min-width: 0;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.2rem 0;
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .newsletter-prices table tbody td:first-child {
+    justify-content: flex-start;
+    color: var(--foreground);
+    font-weight: 650;
+    text-align: left;
+  }
+
+  .newsletter-prices td::before {
+    text-align: left;
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+
+  .newsletter-plans td:nth-child(2)::before { content: "Subscriber limit"; }
+  .newsletter-plans td:nth-child(3)::before { content: "Emails per month"; }
+  .newsletter-plans td:nth-child(4)::before { content: "Monthly price"; }
+  .newsletter-comparison table tbody td:first-child { gap: 0.25rem; }
+  .newsletter-comparison td:first-child::after { content: "readers"; }
+  .newsletter-comparison td:nth-child(2)::before { content: "Emails per month"; }
+  .newsletter-comparison td:nth-child(3)::before { content: "MailCheap monthly"; }
+  .newsletter-comparison td:nth-child(4)::before { content: "beehiiv Lite monthly"; }
+  .newsletter-comparison td:nth-child(5)::before { content: "beehiiv Lite per month, billed yearly"; }
+
+  .newsletter-alternatives table tbody td:last-child {
+    display: block;
+    text-align: left;
+    font-weight: 400;
+  }
+}

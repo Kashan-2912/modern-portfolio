@@ -19,7 +19,7 @@ const schedules = [
 const field =
   "mt-1 block w-full rounded-lg border border-edge bg-background px-3 py-2 text-lg tabular-nums focus-visible:outline-2 focus-visible:outline-orange-500"
 const choice =
-  "rounded-lg border border-edge px-1 py-2 text-sm hover:border-orange-400 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background focus-visible:outline-2 focus-visible:outline-orange-500"
+  "min-h-11 rounded-lg border border-edge px-1 py-2 text-sm hover:border-orange-400 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background focus-visible:outline-2 focus-visible:outline-orange-500"
 function valid(value: string, min: number, max: number) {
   return /^\d+$/.test(value) && Number(value) >= min && Number(value) <= max
 }
@@ -67,7 +67,7 @@ export function Calculator() {
     <div className="space-y-6">
       <div className="grid overflow-hidden rounded-2xl border border-edge md:grid-cols-[1.1fr_1fr]">
         <div
-          className="space-y-5 p-4 sm:p-5"
+          className="min-w-0 space-y-3 p-3 sm:space-y-5 sm:p-5"
           onBlur={(e) => {
             if (e.target.tagName === "INPUT") track()
           }}
@@ -89,7 +89,7 @@ export function Calculator() {
                 Enter a whole number from 1 to 2,500,000.
               </p>
             )}
-            <div className="mt-2 grid grid-cols-4 gap-1.5">
+            <div className="mt-2 grid grid-cols-2 gap-1.5 min-[370px]:grid-cols-4">
               {[500, 1000, 10000, 50000].map((n) => (
                 <button
                   type="button"
@@ -150,7 +150,7 @@ export function Calculator() {
             )}
           </fieldset>
           <details className="text-sm">
-            <summary className="cursor-pointer font-medium">
+            <summary className="cursor-pointer py-3 font-medium">
               Extra emails{" "}
               {extraOk && extras > 0 ? "(" + fmt(extras) + ")" : "(optional)"}
             </summary>
@@ -172,7 +172,7 @@ export function Calculator() {
           </details>
           <button
             type="button"
-            className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            className="min-h-11 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
             onClick={reset}
           >
             Reset example
@@ -189,7 +189,7 @@ export function Calculator() {
                 key={label}
                 type="button"
                 aria-pressed={annual === Boolean(i)}
-                className="rounded-full py-2 text-sm font-medium aria-pressed:bg-white aria-pressed:text-black"
+                className="min-h-11 rounded-full py-2 text-sm font-medium aria-pressed:bg-white aria-pressed:text-black"
                 onClick={() => {
                   setAnnual(Boolean(i))
                   track()
@@ -287,12 +287,12 @@ export function Calculator() {
                 : ""}
               {readers <= 250 ? " Mailchimp is free up to 250 contacts." : ""}
             </p>
-            <table className="w-full text-right text-sm tabular-nums">
+            <table className="w-full text-right text-sm tabular-nums max-sm:[&_td]:pl-2 max-sm:[&_th]:leading-snug">
               <thead className="text-muted-foreground">
                 <tr>
                   <th className="text-left">Paid plan</th>
-                  <th>USD / {period}</th>
-                  {tier && <th>vs MailCheap</th>}
+                  <th className="pl-2">USD / {period}</th>
+                  {tier && <th className="pl-2">vs MailCheap</th>}
                 </tr>
               </thead>
               <tbody>
