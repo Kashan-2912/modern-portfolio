@@ -65,13 +65,13 @@ export default function Page() {
         <TestimonialsMarquee />
         <div className="flex h-2 w-full border-x border-edge" />
 
+        <Projects />
+        <Separator />
+
         <GitHubContributions />
         <Separator />
 
         <TechStack />
-        <Separator />
-
-        <Projects />
         <Separator />
 
         <Experiences />

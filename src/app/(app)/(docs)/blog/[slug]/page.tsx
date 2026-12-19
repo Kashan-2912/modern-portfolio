@@ -164,8 +164,7 @@ function getRelatedDocs(allDocs: Doc[], current: Doc): Doc[] {
   const sameCategory = current.metadata.category
     ? others.filter((item) => item.metadata.category === current.metadata.category)
     : []
-  const remainder = others.filter((item) => !sameCategory.includes(item))
-  return [...sameCategory, ...remainder].slice(0, 3)
+  return sameCategory.slice(0, 3)
 }
 
 export default async function Page({
