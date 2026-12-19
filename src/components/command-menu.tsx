@@ -6,6 +6,7 @@ import {
   BookmarkIcon,
   BoxIcon,
   BriefcaseBusinessIcon,
+  CalculatorIcon,
   CircleCheckBigIcon,
   CornerDownLeftIcon,
   DownloadIcon,
@@ -64,6 +65,12 @@ const MENU_LINKS: CommandLinkItem[] = [
     title: "Blog",
     href: "/blog",
     icon: RssIcon,
+  },
+  {
+    title: "Newsletter cost calculator",
+    href: "/tools/newsletter-cost-calculator",
+    icon: CalculatorIcon,
+    keywords: ["tools", "MailCheap", "newsletter pricing"],
   },
   {
     title: "Testimonials",
