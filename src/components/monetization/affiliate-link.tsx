@@ -14,6 +14,7 @@ export interface AffiliateLinkProps {
   children?: React.ReactNode
   placement?: string
   fallbackText?: string
+  glow?: boolean
   className?: string
 }
 
@@ -26,6 +27,7 @@ export function AffiliateLink({
   children,
   placement = "inline",
   fallbackText,
+  glow = false,
   className,
 }: AffiliateLinkProps) {
   const pathname = usePathname()
@@ -33,7 +35,9 @@ export function AffiliateLink({
 
   if (!entry.url) {
     return (
-      <span className={className}>{children ?? fallbackText ?? entry.name}</span>
+      <span className={className}>
+        {children ?? fallbackText ?? entry.name}
+      </span>
     )
   }
 
@@ -46,7 +50,11 @@ export function AffiliateLink({
           ? "sponsored noopener noreferrer"
           : "noopener noreferrer"
       }
-      className={className}
+      className={
+        glow
+          ? "cta-glow-pill not-prose my-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
+          : className
+      }
       onClick={() => {
         trackEvent({
           name: "affiliate_click",
@@ -60,7 +68,20 @@ export function AffiliateLink({
         })
       }}
     >
-      {children ?? entry.name}
+      {glow ? (
+        <>
+          <span aria-hidden="true" className="cta-glow-pill-halo" />
+          <span aria-hidden="true" className="cta-glow-pill-arc" />
+          <span className="cta-glow-pill-inner px-5 py-3 font-mono text-sm font-medium">
+            {children ?? entry.name}
+            <span aria-hidden="true" className="ml-2">
+              ↗
+            </span>
+          </span>
+        </>
+      ) : (
+        (children ?? entry.name)
+      )}
     </a>
   )
 }
