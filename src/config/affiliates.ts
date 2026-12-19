@@ -14,6 +14,7 @@ export type AffiliateCategory =
   | "automation"
   | "seo"
   | "education"
+  | "newsletter"
 
 export interface AffiliateEntry {
   name: string
@@ -24,6 +25,13 @@ export interface AffiliateEntry {
 }
 
 export const AFFILIATES = {
+  mailcheap: {
+    name: "MailCheap",
+    url: "https://mailcheap.ai/?via=kashan",
+    network: "direct",
+    category: "newsletter",
+    isAffiliate: true,
+  },
   rayBanMeta: {
     name: "Ray-Ban Meta Smart Glasses",
     url: "https://link.amazon/B0fL2wgoU",

@@ -17,7 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : new Date(project.metadata.createdAt).toISOString(),
   }))
 
-  const routes = ["", "/blog", "/testimonials"].map((route) => ({
+  const routes = [
+    "",
+    "/blog",
+    "/testimonials",
+    "/tools/newsletter-cost-calculator",
+  ].map((route) => ({
     url: `${SITE_INFO.url}${route}`,
     lastModified: new Date().toISOString(),
   }))
