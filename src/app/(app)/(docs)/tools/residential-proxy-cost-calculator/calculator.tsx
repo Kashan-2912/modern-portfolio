@@ -9,6 +9,7 @@ import {
   type BillingMode,
   calculateProxyCosts,
   estimateGbFromRequests,
+  type ProxyQuoteRow,
 } from "./pricing"
 
 const fmt = (n: number) => n.toLocaleString("en-US")
@@ -18,6 +19,54 @@ const usd = (n: number) =>
     minimumFractionDigits: n % 1 === 0 ? 0 : 2,
     maximumFractionDigits: 2,
   })
+
+type WorkloadGoal = "balance" | "hardened" | "rollover" | "cheapest"
+type ProviderId = ProxyQuoteRow["id"]
+
+const WORKLOAD_GOALS: ReadonlyArray<{
+  id: WorkloadGoal
+  label: string
+  sublabel: string
+  badge: string
+}> = [
+  {
+    id: "balance",
+    label: "Mid-market balance",
+    sublabel: "115M+ IPs, no KYC",
+    badge: "Best mid-market pick",
+  },
+  {
+    id: "hardened",
+    label: "Hardened anti-bot",
+    sublabel: "175M+ IPs, tough sites",
+    badge: "Best for hardened targets",
+  },
+  {
+    id: "rollover",
+    label: "Never expires",
+    sublabel: "Bursty / irregular jobs",
+    badge: "Best non-expiring PAYG",
+  },
+  {
+    id: "cheapest",
+    label: "Lowest raw price",
+    sublabel: "Forgiving targets",
+    badge: "Lowest estimated cost",
+  },
+]
+
+const PROVIDER_NOTES: Record<ProviderId, string> = {
+  decodo:
+    "115M+ residential IPs with instant self-serve billing and strong mid-market per-GB value.",
+  oxylabs:
+    "175M+ residential IPs engineered for hardened e-commerce, SERP, and revenue-critical crawls.",
+  iproyal:
+    "64M+ residential IPs where unused traffic never expires across irregular or seasonal months.",
+  webshare:
+    "80M+ budget residential pool delivering the lowest raw per-GB spend on forgiving targets.",
+  brightdata:
+    "Enterprise proxy baseline with strict KYC review and broad compliance tooling.",
+}
 
 const PAYLOAD_PRESETS = [
   { label: "JSON / API", kb: 150, note: "~150 KB/req" },
@@ -37,6 +86,16 @@ function validNumber(value: string, min: number, max: number) {
   return /^\d+$/.test(value) && Number(value) >= min && Number(value) <= max
 }
 
+function getRecommendedId(
+  goal: WorkloadGoal,
+  cheapestId: ProviderId
+): ProviderId {
+  if (goal === "balance") return "decodo"
+  if (goal === "hardened") return "oxylabs"
+  if (goal === "rollover") return "iproyal"
+  return cheapestId
+}
+
 export function ResidentialProxyCalculator() {
   const [inputMode, setInputMode] = useState<"gb" | "requests">("gb")
   const [gbInput, setGbInput] = useState("100")
@@ -44,6 +103,10 @@ export function ResidentialProxyCalculator() {
   const [payloadKb, setPayloadKb] = useState<number>(500)
   const [retryPercent, setRetryPercent] = useState<number>(15)
   const [billingMode, setBillingMode] = useState<BillingMode>("monthly")
+  const [goal, setGoal] = useState<WorkloadGoal>("balance")
+  const [manualProviderId, setManualProviderId] = useState<ProviderId | null>(
+    null
+  )
 
   const gbOk = inputMode !== "gb" || validNumber(gbInput, 1, 5000)
   const reqOk =
@@ -56,13 +119,34 @@ export function ResidentialProxyCalculator() {
       : estimateGbFromRequests(Number(requestsInput) || 1000, payloadKb)
 
   const estimate = calculateProxyCosts(baseGb, retryPercent, billingMode)
+  const recommendedId = getRecommendedId(goal, estimate.cheapest.id)
+  const activeProviderId = manualProviderId ?? recommendedId
+  const activeRow =
+    estimate.rows.find((r) => r.id === activeProviderId) ?? estimate.cheapest
+
+  const activeGoalMeta =
+    WORKLOAD_GOALS.find((g) => g.id === goal) ?? WORKLOAD_GOALS[0]
+  const activeBadge = manualProviderId
+    ? "Selected provider quote"
+    : activeGoalMeta.badge
+
+  const activeSavingsVsBrightData =
+    Math.round(
+      (estimate.brightData.totalCost - activeRow.totalCost) * 100
+    ) / 100
+  const activeSavingsPercent =
+    estimate.brightData.totalCost > 0
+      ? Math.round(
+          (activeSavingsVsBrightData / estimate.brightData.totalCost) * 100
+        )
+      : 0
+
   const decodoRow = estimate.rows.find((r) => r.id === "decodo")
   const oxylabsRow = estimate.rows.find((r) => r.id === "oxylabs")
-  const iproyalRow = estimate.rows.find((r) => r.id === "iproyal")
 
   const effectivePer1kPages =
     inputMode === "requests" && Number(requestsInput) > 0
-      ? (estimate.cheapest.totalCost / Number(requestsInput)) * 1000
+      ? (activeRow.totalCost / Number(requestsInput)) * 1000
       : null
 
   function track() {
@@ -79,6 +163,8 @@ export function ResidentialProxyCalculator() {
     setPayloadKb(500)
     setRetryPercent(15)
     setBillingMode("monthly")
+    setGoal("balance")
+    setManualProviderId(null)
   }
 
   return (
@@ -91,7 +177,9 @@ export function ResidentialProxyCalculator() {
           }}
         >
           <fieldset>
-            <legend className="mb-2 font-medium">How do you want to estimate?</legend>
+            <legend className="mb-2 font-medium">
+              How do you want to estimate?
+            </legend>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -221,6 +309,30 @@ export function ResidentialProxyCalculator() {
           )}
 
           <fieldset>
+            <legend className="mb-1.5 font-medium">Workload priority</legend>
+            <div className="grid grid-cols-2 gap-1.5">
+              {WORKLOAD_GOALS.map((item) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={`${choice} text-left`}
+                  aria-pressed={!manualProviderId && goal === item.id}
+                  onClick={() => {
+                    setGoal(item.id)
+                    setManualProviderId(null)
+                    track()
+                  }}
+                >
+                  <span className="block font-medium">{item.label}</span>
+                  <span className="block text-xs opacity-75">
+                    {item.sublabel}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset>
             <legend className="mb-1.5 font-medium">
               Retry &amp; anti-bot block overhead
             </legend>
@@ -289,25 +401,30 @@ export function ResidentialProxyCalculator() {
               <>
                 <div>
                   <p className="text-xs font-medium tracking-wider text-orange-300 uppercase">
-                    Lowest estimated cost
+                    {activeBadge}
                   </p>
                   <h2 className="mt-1 text-lg font-medium text-white">
-                    {estimate.cheapest.name}
+                    {activeRow.name}
                   </h2>
                   <p className="mt-1.5">
                     <strong className="text-4xl tracking-tight">
-                      {usd(estimate.cheapest.totalCost)}
+                      {usd(activeRow.totalCost)}
                     </strong>{" "}
                     <span className="text-sm text-zinc-300">
-                      {billingMode === "payg" ? "one-time / PAYG" : "per month"}
+                      {billingMode === "payg" || activeRow.isPaygOnly
+                        ? "one-time / PAYG"
+                        : "per month"}
                     </span>
                   </p>
                   <p className="mt-1 text-sm text-zinc-300">
                     Effective{" "}
                     <strong className="text-white">
-                      {usd(estimate.cheapest.effectiveRate)}/GB
+                      {usd(activeRow.effectiveRate)}/GB
                     </strong>{" "}
-                    ({estimate.cheapest.planLabel})
+                    ({activeRow.planLabel})
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                    {PROVIDER_NOTES[activeRow.id]}
                   </p>
                 </div>
 
@@ -341,26 +458,43 @@ export function ResidentialProxyCalculator() {
                 </div>
 
                 <div className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-3 text-sm text-zinc-200">
-                  {estimate.savingsVsBrightData > 0 ? (
+                  {activeRow.id === "brightdata" ? (
+                    <p>
+                      Bright Data is the enterprise baseline at{" "}
+                      <strong className="text-white">
+                        {usd(estimate.brightData.totalCost)}
+                      </strong>
+                      . Switching to {estimate.cheapest.name} cuts spend by up
+                      to{" "}
+                      <strong className="text-orange-300">
+                        {usd(estimate.savingsVsBrightData)} (
+                        {estimate.savingsPercent}%)
+                      </strong>
+                      .
+                    </p>
+                  ) : activeSavingsVsBrightData > 0 ? (
                     <p>
                       Saves{" "}
                       <strong className="text-orange-300">
-                        {usd(estimate.savingsVsBrightData)}
+                        {usd(activeSavingsVsBrightData)}
                       </strong>{" "}
-                      ({estimate.savingsPercent}%) vs Bright Data (
+                      ({activeSavingsPercent}%) vs Bright Data (
                       {usd(estimate.brightData.totalCost)}) at{" "}
+                      {fmt(estimate.billableGb)} GB.
+                    </p>
+                  ) : activeSavingsVsBrightData < 0 ? (
+                    <p>
+                      Costs{" "}
+                      <strong className="text-white">
+                        {usd(Math.abs(activeSavingsVsBrightData))} more
+                      </strong>{" "}
+                      than Bright Data ({usd(estimate.brightData.totalCost)}) at{" "}
                       {fmt(estimate.billableGb)} GB.
                     </p>
                   ) : (
                     <p>
-                      At {fmt(estimate.billableGb)} GB, top-tier providers
-                      converge on enterprise volume pricing.
-                    </p>
-                  )}
-                  {billingMode === "payg" && iproyalRow && (
-                    <p className="mt-1.5 text-xs text-zinc-400">
-                      Note: IPRoyal ({usd(iproyalRow.totalCost)}) never expires
-                      unused GBs, making it cheaper across irregular months.
+                      Matches Bright Data ({usd(estimate.brightData.totalCost)})
+                      at {fmt(estimate.billableGb)} GB.
                     </p>
                   )}
                 </div>
@@ -378,7 +512,8 @@ export function ResidentialProxyCalculator() {
               GB)
             </h2>
             <p className="text-sm text-muted-foreground">
-              Sorted from lowest to highest total invoice for{" "}
+              Click any provider row to inspect its quote above. Sorted from
+              lowest to highest total invoice for{" "}
               {billingMode === "payg"
                 ? "pay-as-you-go traffic"
                 : "monthly subscription tiers"}{" "}
@@ -399,22 +534,44 @@ export function ResidentialProxyCalculator() {
                   </tr>
                 </thead>
                 <tbody>
-                  {estimate.rows.map((row, idx) => {
+                  {estimate.rows.map((row) => {
                     const diff = row.totalCost - estimate.brightData.totalCost
+                    const isSelected = row.id === activeRow.id
                     return (
                       <tr
                         key={row.id}
+                        onClick={() => {
+                          setManualProviderId(row.id)
+                          track()
+                        }}
                         className={
-                          idx === 0
-                            ? "border-t border-edge font-semibold"
-                            : "border-t border-edge"
+                          isSelected
+                            ? "cursor-pointer border-t border-edge bg-orange-500/8 font-semibold transition-colors"
+                            : "cursor-pointer border-t border-edge transition-colors hover:bg-muted/40"
                         }
                       >
-                        <th scope="row" className="py-3 text-left">
-                          <span className="block">{row.name}</span>
-                          <span className="block text-xs font-normal text-muted-foreground">
-                            {row.planLabel}
-                          </span>
+                        <th scope="row" className="py-3 pl-2 text-left">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              setManualProviderId(row.id)
+                              track()
+                            }}
+                            className="text-left focus-visible:outline-2 focus-visible:outline-orange-500"
+                          >
+                            <span className="inline-flex items-center gap-2">
+                              <span>{row.name}</span>
+                              {isSelected && (
+                                <span className="rounded-full bg-orange-500/15 px-2 py-0.5 font-mono text-[10px] font-medium text-orange-500">
+                                  Active
+                                </span>
+                              )}
+                            </span>
+                            <span className="block text-xs font-normal text-muted-foreground">
+                              {row.planLabel}
+                            </span>
+                          </button>
                         </th>
                         <td className="px-2 py-3 text-left font-normal">
                           <span className="block">{row.poolSize}</span>
@@ -427,7 +584,7 @@ export function ResidentialProxyCalculator() {
                         </td>
                         <td className="px-2 py-3">{usd(row.effectiveRate)}</td>
                         <td className="px-2 py-3">{usd(row.totalCost)}</td>
-                        <td className="py-3 pl-2">
+                        <td className="py-3 pr-2 pl-2">
                           {row.id === "brightdata"
                             ? "Baseline"
                             : diff === 0
