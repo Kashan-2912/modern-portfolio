@@ -158,14 +158,6 @@ export const AFFILIATES = {
     category: "seo",
     isAffiliate: true,
   },
-  // TBD partner slots: populate url once approved
-  apify: {
-    name: "Apify",
-    url: null,
-    network: "direct",
-    category: "automation",
-    isAffiliate: true,
-  },
 } as const satisfies Record<string, AffiliateEntry>
 
 export type AffiliateKey = keyof typeof AFFILIATES
