@@ -456,32 +456,34 @@ export function ResidentialProxyCalculator() {
             )}
           </section>
 
-          <section className="rounded-2xl border border-edge bg-muted/30 p-5 text-center sm:p-6">
-            <h2 className="text-lg font-semibold tracking-tight">
-              Need help picking the right provider beyond price?
-            </h2>
-            <p className="mx-auto mt-1.5 max-w-xl text-sm text-muted-foreground">
-              Per-GB rates only tell half the story. Read our full 2027
-              developer benchmarks covering KYC onboarding, Web Unlocker
-              alternatives, AI-agent scraping, and self-hosted Crawlee stacks.
+          <div className="space-y-3 pt-2 text-center">
+            <p className="mx-auto max-w-lg text-sm text-muted-foreground">
+              Per-GB pricing is only half the story. Compare KYC friction, Web
+              Unlocker alternatives, AI scrapers, and self-hosted stacks in our
+              2027 developer guides.
             </p>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-col items-center gap-3">
               <Link
                 href="/blog/best-bright-data-alternatives"
-                className="cta-glow-pill"
+                className="cta-glow-pill not-prose focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
               >
-                <span className="cta-glow-pill__inner">
+                <span aria-hidden="true" className="cta-glow-pill-halo" />
+                <span aria-hidden="true" className="cta-glow-pill-arc" />
+                <span className="cta-glow-pill-inner px-5 py-3 font-mono text-sm font-medium">
                   Read 2027 Bright Data Alternatives Guide
+                  <span aria-hidden="true" className="ml-1.5">
+                    →
+                  </span>
                 </span>
               </Link>
               <Link
                 href="/blog/oxylabs-vs-iproyal-vs-smartproxy-web-scraping-ai-agents"
-                className="inline-flex min-h-10 items-center rounded-full border border-edge bg-background px-4 py-2 text-sm font-medium transition-colors hover:border-orange-400"
+                className="text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
               >
-                Oxylabs vs Decodo vs IPRoyal Review
+                Or read Oxylabs vs Decodo vs IPRoyal (2027 Review) →
               </Link>
             </div>
-          </section>
+          </div>
         </>
       )}
     </div>
