@@ -60,6 +60,27 @@ export const AFFILIATES = {
     category: "proxies",
     isAffiliate: true,
   },
+  oxylabs: {
+    name: "Oxylabs",
+    url: "https://oxylabs.go2cloud.org/SH7r",
+    network: "direct",
+    category: "proxies",
+    isAffiliate: true,
+  },
+  oxylabsResidential: {
+    name: "Oxylabs Residential Proxies",
+    url: "https://oxylabs.go2cloud.org/SH7s",
+    network: "direct",
+    category: "proxies",
+    isAffiliate: true,
+  },
+  oxylabsScraperApi: {
+    name: "Oxylabs Web Scraper API",
+    url: "https://oxylabs.go2cloud.org/SH7v",
+    network: "direct",
+    category: "proxies",
+    isAffiliate: true,
+  },
   railway: {
     name: "Railway",
     url: "https://railway.com?referralCode=CPccCm",

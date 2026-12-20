@@ -20,6 +20,9 @@ const EXCLUDED_HOSTS = [
   "educative.io",
   "semrush.sjv.io",
   "sjv.io",
+  "oxylabs.go2cloud.org",
+  "go2cloud.org",
+  "oxylabs.io",
 ]
 
 const AFFILIATE_QUERY_KEYS = [
