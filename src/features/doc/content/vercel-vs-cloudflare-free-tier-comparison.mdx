@@ -6,7 +6,7 @@ imageAlt: "Matte black pyramid and matte orange cloud sculpture each tagged with
 imageCaption: "Both platforms start at $0, but edge bandwidth, build minutes, and Worker memory caps diverge quickly under real traffic."
 category: Web development
 createdAt: 2026-09-12
-updatedAt: 2026-12-19
+updatedAt: 2026-12-21
 new: true
 ---
 
@@ -41,6 +41,10 @@ Below is a data-driven breakdown that uses publicly available metrics, a small b
     ctaLabel="Read checklist"
   />
 </EditorialResourceBox>
+
+## How Much Traffic Can Vercel Free Tier Handle?
+
+Vercel's free Hobby tier includes 100 GB of fast data transfer (125 GB on older legacy limits) and 1 million edge requests per month, which typically supports 50,000 to 150,000 monthly visits on an optimized Next.js site with compressed assets. Heavy media files, unoptimized images, or sustained API spikes above 100 requests per second hit quotas much sooner than Cloudflare's free edge tier.
 
 ## Table of limits
 

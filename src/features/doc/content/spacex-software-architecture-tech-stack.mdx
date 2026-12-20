@@ -5,7 +5,7 @@ image: /spacex-crew-dragon.jpg
 imageAlt: "SpaceX Crew Dragon touchscreen avionics and flight computer architecture overview"
 category: Software architecture
 createdAt: 2026-08-17
-updatedAt: 2026-12-16
+updatedAt: 2026-12-21
 new: true
 ---
 
@@ -45,6 +45,24 @@ Whether you are building distributed web backends, microservices, or mission-cri
     ctaLabel="Explore course"
   />
 </EditorialResourceBox>
+
+---
+
+## What Is the SpaceX Technology Stack (C++, Python, Linux, and Starlink)?
+
+SpaceX runs its core flight software in C and C++ on custom real-time Linux over commercial dual-core x86 processors, while Crew Dragon touchscreens run Chromium, HTML5, CSS, and JavaScript. Ground telemetry, automated simulations, and data tooling rely heavily on Python, Rust, and Go, while Starlink satellites run stripped-down Linux and C++ for phased-array and inter-satellite laser routing.
+
+## What Software Design Pattern Choices Does SpaceX Use in Flight Systems?
+
+SpaceX flight systems favor deterministic control loops, Actor-style multi-string isolation, and decentralized actuator-level arbitration over a single centralized software voter. Because the exact same C++ flight binaries run on both real-time Linux avionics and containerized cloud simulators, engineers verify every design pattern continuously before launch.
+
+## How Do Fault Detection and Recovery Methods Work in SpaceX Spacecraft Software?
+
+SpaceX detects radiation-induced bit flips and hardware faults by executing identical flight loops across three independent dual-core strings and comparing outputs through majority voting and sliding-window health checks. Recoverable anomalies trigger real-time software mitigation such as shutting down a degraded engine and rerouting thrust, while fatal anomalies hand off immediately to the Autonomous Flight Termination System (AFTS).
+
+## How Does SpaceX Ensure Software Reliability and Redundancy During Launches?
+
+SpaceX ensures launch reliability through triple modular redundancy (three independent dual-core flight strings), downstream actuator controllers that evaluate commands from every string, and continuous Hardware-in-the-Loop (HITL) and Software-in-the-Loop (SITL) simulations on every code commit. If one flight computer string desynchronizes mid-ascent, engine and thruster controllers seamlessly fall back to the remaining healthy strings.
 
 ---
 
