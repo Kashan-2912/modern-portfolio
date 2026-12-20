@@ -78,6 +78,21 @@ const MENU_LINKS: CommandLinkItem[] = [
     keywords: ["tools", "MailCheap", "newsletter pricing"],
   },
   {
+    title: "Residential proxy cost calculator (2027)",
+    href: "/tools/residential-proxy-cost-calculator",
+    icon: CalculatorIcon,
+    keywords: [
+      "tools",
+      "proxy",
+      "Bright Data",
+      "Oxylabs",
+      "Decodo",
+      "Smartproxy",
+      "IPRoyal",
+      "bandwidth",
+    ],
+  },
+  {
     title: "Testimonials",
     href: "/testimonials",
     icon: QuoteIcon,

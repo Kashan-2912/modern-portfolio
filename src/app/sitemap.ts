@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/testimonials",
     "/tools",
     "/tools/newsletter-cost-calculator",
+    "/tools/residential-proxy-cost-calculator",
   ].map((route) => ({
     url: `${SITE_INFO.url}${route}`,
     lastModified: new Date().toISOString(),

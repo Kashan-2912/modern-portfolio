@@ -84,6 +84,7 @@ ${certificationsText}
 ## Tools
 
 - [Tools](${SITE_INFO.url}/tools)
+- [Residential proxy cost calculator (2027)](${SITE_INFO.url}/tools/residential-proxy-cost-calculator): Estimate monthly residential proxy bandwidth with retry overhead and compare Bright Data, Oxylabs, Decodo (Smartproxy), IPRoyal, and Webshare.
 - [Newsletter platform cost calculator](${SITE_INFO.url}/tools/newsletter-cost-calculator): Compare MailCheap and six alternatives by active readers, issues per month and extra sends.
 
 ## Blog
