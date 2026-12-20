@@ -1,14 +1,59 @@
+import { ArrowUpRightIcon } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
+import type { CollectionPage, WithContext } from "schema-dts"
+
+import { SITE_INFO } from "@/config/site"
 
 import { quote } from "./newsletter-cost-calculator/pricing"
 import { calculateProxyCosts } from "./residential-proxy-cost-calculator/pricing"
 
+const TOOLS_DESCRIPTION =
+  "Free interactive cost calculators for developers and creators. Compare 2027 residential proxy rates and newsletter platform bills with zero signup."
+
 export const metadata: Metadata = {
   title: "Free Developer & Creator Cost Calculators (2027)",
-  description:
-    "Compare residential proxy costs and newsletter platform bills with interactive 2027 calculators. Free, no signup required.",
+  description: TOOLS_DESCRIPTION,
   alternates: { canonical: "/tools" },
+}
+
+interface ToolPreviewRow {
+  label: string
+  value: number
+  highlight?: boolean
+}
+
+interface ToolCardItem {
+  href: string
+  category: string
+  title: string
+  description: string
+  caption: string
+  rows: ToolPreviewRow[]
+  maxValue: number
+}
+
+function getToolCollectionJsonLd(
+  tools: ToolCardItem[]
+): WithContext<CollectionPage> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `Tools – ${SITE_INFO.name}`,
+    description: TOOLS_DESCRIPTION,
+    url: `${SITE_INFO.url}/tools`,
+    inLanguage: "en-US",
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: tools.length,
+      itemListElement: tools.map((tool, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: `${SITE_INFO.url}${tool.href}`,
+        name: tool.title,
+      })),
+    },
+  }
 }
 
 export default function Tools() {
@@ -17,126 +62,145 @@ export default function Tools() {
   const proxyPreview = proxyEstimate.rows.filter(
     (r) => r.id === "decodo" || r.id === "oxylabs" || r.id === "brightdata"
   )
-  const proxyMax = Math.max(...proxyPreview.map((r) => r.totalCost), 1)
+
+  const tools: ToolCardItem[] = [
+    {
+      href: "/tools/residential-proxy-cost-calculator",
+      category: "Web Scraping",
+      title: "Residential proxy cost calculator (2027)",
+      description:
+        "Estimate monthly proxy bandwidth from page counts or raw GB, add retry overhead, and compare five providers.",
+      caption: "100 GB · monthly tiers · 2027 rates",
+      rows: proxyPreview.map((row, idx) => ({
+        label: row.name,
+        value: row.totalCost,
+        highlight: idx === 0,
+      })),
+      maxValue: Math.max(...proxyPreview.map((r) => r.totalCost), 1),
+    },
+    {
+      href: "/tools/newsletter-cost-calculator",
+      category: "Newsletters",
+      title: "Newsletter cost calculator",
+      description:
+        "See what seven newsletter platforms charge for your list size and check how one extra send affects your bill.",
+      caption: "10,000 readers · 4 issues · monthly",
+      rows: [newsletterRows[0], newsletterRows[2], newsletterRows[1]].map(
+        ([name, cost], idx) => ({
+          label: name,
+          value: cost ?? 0,
+          highlight: idx === 0,
+        })
+      ),
+      maxValue: 139,
+    },
+  ]
+
+  const countLabel = `${tools.length} ${tools.length === 1 ? "tool" : "tools"}`
 
   return (
-    <article className="space-y-8 px-5 py-9 sm:px-8">
-      <header>
-        <h1 className="text-4xl font-semibold tracking-tight">Tools</h1>
-        <p className="mt-2 text-muted-foreground">
-          Free interactive calculators for developers and creators. No signup,
-          no email required.
-        </p>
-      </header>
+    <div className="min-h-svh">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(getToolCollectionJsonLd(tools)).replace(
+            /</g,
+            "\\u003c"
+          ),
+        }}
+      />
 
-      <section className="space-y-3">
-        <Link
-          href="/tools/residential-proxy-cost-calculator"
-          className="group grid items-center gap-7 rounded-2xl border border-edge p-5 hover:border-orange-400 focus-visible:outline-2 focus-visible:outline-orange-500 sm:grid-cols-2 sm:p-7"
-        >
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Residential proxy cost calculator (2027)
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Estimate monthly proxy bandwidth from page counts or raw GB, add
-              retry overhead, and compare five major residential providers side
-              by side.
-            </p>
-            <span className="mt-5 inline-block rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background group-hover:bg-orange-400 group-hover:text-black">
-              Open calculator
-            </span>
-          </div>
-          <figure className="space-y-3 text-sm tabular-nums">
-            <figcaption className="text-xs text-muted-foreground">
-              100 GB · monthly tiers · 2027 published rates
-            </figcaption>
-            {proxyPreview.map((row, i) => (
-              <div key={row.id}>
-                <div className="mb-1 flex justify-between gap-2">
-                  <span>{row.name}</span>
-                  <strong>${row.totalCost}</strong>
-                </div>
-                <div className="h-2 rounded-full bg-muted">
-                  <div
-                    className={
-                      i === 0
-                        ? "h-full rounded-full bg-orange-400"
-                        : "h-full rounded-full bg-foreground/45"
-                    }
-                    style={{ width: (row.totalCost / proxyMax) * 100 + "%" }}
-                  />
-                </div>
-              </div>
-            ))}
-          </figure>
-        </Link>
-        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          <Link
-            className="underline underline-offset-4"
-            href="/blog/best-bright-data-alternatives"
-          >
-            Best Bright Data alternatives for web scraping &amp; AI (2027)
-          </Link>
-          <Link
-            className="underline underline-offset-4"
-            href="/blog/oxylabs-vs-iproyal-vs-smartproxy-web-scraping-ai-agents"
-          >
-            Oxylabs vs Decodo vs IPRoyal 2027 review
-          </Link>
+      <div className="screen-line-after flex items-baseline justify-between gap-4 px-4 py-3">
+        <div className="flex items-baseline gap-2.5">
+          <h1 className="text-3xl leading-none font-semibold tracking-tight">
+            Tools
+          </h1>
+          <span className="rounded-full border border-edge bg-muted/50 px-2.5 py-0.5 font-mono text-xs text-muted-foreground tabular-nums">
+            {countLabel}
+          </span>
         </div>
-      </section>
+        <span className="hidden font-mono text-xs text-muted-foreground sm:inline">
+          Free · No signup
+        </span>
+      </div>
 
-      <section className="space-y-3">
-        <Link
-          href="/tools/newsletter-cost-calculator"
-          className="group grid items-center gap-7 rounded-2xl border border-edge p-5 hover:border-orange-400 focus-visible:outline-2 focus-visible:outline-orange-500 sm:grid-cols-2 sm:p-7"
-        >
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Newsletter cost calculator
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              See what seven platforms charge for your list. Try sending one
-              more issue and see if your bill changes.
-            </p>
-            <span className="mt-5 inline-block rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background group-hover:bg-orange-400 group-hover:text-black">
-              Open calculator
-            </span>
-          </div>
-          <figure className="space-y-3 text-sm tabular-nums">
-            <figcaption className="text-xs text-muted-foreground">
-              10,000 readers · 4 issues · monthly billing
-            </figcaption>
-            {[newsletterRows[0], newsletterRows[2], newsletterRows[1]].map(
-              ([name, cost], i) => (
-                <div key={name}>
-                  <div className="mb-1 flex justify-between gap-2">
-                    <span>{name}</span>
-                    <strong>${cost}</strong>
-                  </div>
-                  <div className="h-2 rounded-full bg-muted">
-                    <div
-                      className={
-                        i === 0
-                          ? "h-full rounded-full bg-orange-400"
-                          : "h-full rounded-full bg-foreground/45"
-                      }
-                      style={{ width: ((cost ?? 0) / 139) * 100 + "%" }}
-                    />
-                  </div>
+      <div className="screen-line-after px-4 py-3">
+        <p className="font-mono text-sm text-balance text-muted-foreground">
+          Free interactive calculators for developers and creators. Pick a tool
+          below to estimate real costs without creating an account.
+        </p>
+      </div>
+
+      <div className="grid gap-4 p-4 sm:grid-cols-2">
+        {tools.map((tool, index) => (
+          <Link
+            key={tool.href}
+            href={tool.href}
+            className="group flex flex-col justify-between gap-5 rounded-2xl border border-edge bg-background p-5 transition-colors hover:border-orange-400 focus-visible:outline-2 focus-visible:outline-orange-500"
+          >
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 font-mono text-xs">
+                  <span className="text-muted-foreground tabular-nums">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-edge">/</span>
+                  <span className="rounded-md border border-edge bg-muted/40 px-2 py-0.5 text-muted-foreground">
+                    {tool.category}
+                  </span>
                 </div>
-              )
-            )}
-          </figure>
-        </Link>
-        <Link
-          className="inline-block text-sm underline underline-offset-4"
-          href="/blog/mailcheap-vs-mailchimp-beehiiv-pricing"
-        >
-          When is it worth switching from beehiiv to MailCheap?
-        </Link>
-      </section>
-    </article>
+                <ArrowUpRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-orange-400" />
+              </div>
+
+              <div>
+                <h2 className="text-xl leading-snug font-semibold tracking-tight group-hover:text-orange-400">
+                  {tool.title}
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                  {tool.description}
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <figure className="space-y-2.5 rounded-xl border border-edge/70 bg-muted/25 p-3.5 text-xs tabular-nums">
+                <figcaption className="font-mono text-[11px] text-muted-foreground">
+                  {tool.caption}
+                </figcaption>
+                {tool.rows.map((row) => (
+                  <div key={row.label}>
+                    <div className="mb-1 flex justify-between gap-2">
+                      <span className="truncate">{row.label}</span>
+                      <strong>${row.value}</strong>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-muted">
+                      <div
+                        className={
+                          row.highlight
+                            ? "h-full rounded-full bg-orange-400"
+                            : "h-full rounded-full bg-foreground/45"
+                        }
+                        style={{
+                          width: (row.value / tool.maxValue) * 100 + "%",
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </figure>
+
+              <div className="flex items-center justify-between pt-1">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-3.5 py-1.5 text-xs font-medium text-background transition-colors group-hover:bg-orange-400 group-hover:text-black">
+                  Open calculator
+                </span>
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  Interactive
+                </span>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
   )
 }
