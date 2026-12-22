@@ -5,11 +5,12 @@ import type { CollectionPage, WithContext } from "schema-dts"
 
 import { SITE_INFO } from "@/config/site"
 
+import { calculateEditorCosts } from "./ai-podcast-video-editor-cost-calculator/pricing"
 import { quote } from "./newsletter-cost-calculator/pricing"
 import { calculateProxyCosts } from "./residential-proxy-cost-calculator/pricing"
 
 const TOOLS_DESCRIPTION =
-  "Free interactive cost calculators for developers and creators. Compare 2027 residential proxy rates and newsletter platform bills with zero signup."
+  "Free interactive cost calculators for developers and creators. Compare 2027 residential proxy rates, AI video/podcast editors, and newsletter bills with zero signup."
 
 export const metadata: Metadata = {
   title: "Free Developer & Creator Cost Calculators (2027)",
@@ -62,8 +63,26 @@ export default function Tools() {
   const proxyPreview = proxyEstimate.rows.filter(
     (r) => r.id === "decodo" || r.id === "oxylabs" || r.id === "brightdata"
   )
+  const editorEstimate = calculateEditorCosts(10, 1, true)
+  const editorPreview = editorEstimate.rows.filter(
+    (r) => r.id === "async" || r.id === "descript" || r.id === "riverside"
+  )
 
   const tools: ToolCardItem[] = [
+    {
+      href: "/tools/ai-podcast-video-editor-cost-calculator",
+      category: "Video & Podcast",
+      title: "AI podcast & video editor cost calculator (2027)",
+      description:
+        "Compare Async (Podcastle), Descript, Riverside, CapCut Pro, and VEED by monthly hours, team seats, and billing cycle.",
+      caption: "10 hrs/mo · 1 seat · annual billing",
+      rows: editorPreview.map((row, idx) => ({
+        label: row.name,
+        value: row.monthlyRate,
+        highlight: idx === 0,
+      })),
+      maxValue: Math.max(...editorPreview.map((r) => r.monthlyRate), 1),
+    },
     {
       href: "/tools/residential-proxy-cost-calculator",
       category: "Web Scraping",

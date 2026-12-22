@@ -19,6 +19,7 @@ const content = `# ${SITE_INFO.name}
 ## Tools
 
 - [Tools](${SITE_INFO.url}/tools)
+- [AI podcast & video editor cost calculator (2027)](${SITE_INFO.url}/tools/ai-podcast-video-editor-cost-calculator): Compare monthly and annual pricing across Async (Podcastle), Descript, Riverside, CapCut Pro, and VEED by media hours and seats.
 - [Residential proxy cost calculator (2027)](${SITE_INFO.url}/tools/residential-proxy-cost-calculator): Estimate monthly residential proxy bandwidth with retry overhead and compare Bright Data, Oxylabs, Decodo (Smartproxy), IPRoyal, and Webshare.
 - [Newsletter platform cost calculator](${SITE_INFO.url}/tools/newsletter-cost-calculator): Compare MailCheap and six alternatives by active readers, issues per month and extra sends.
 

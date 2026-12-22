@@ -23,6 +23,7 @@ const EXCLUDED_HOSTS = [
   "oxylabs.go2cloud.org",
   "go2cloud.org",
   "oxylabs.io",
+  "async.com",
 ]
 
 const AFFILIATE_QUERY_KEYS = [

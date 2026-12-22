@@ -78,6 +78,22 @@ const MENU_LINKS: CommandLinkItem[] = [
     keywords: ["tools", "MailCheap", "newsletter pricing"],
   },
   {
+    title: "AI podcast & video editor cost calculator (2027)",
+    href: "/tools/ai-podcast-video-editor-cost-calculator",
+    icon: CalculatorIcon,
+    keywords: [
+      "tools",
+      "Async",
+      "Podcastle",
+      "Descript",
+      "Riverside",
+      "CapCut",
+      "VEED",
+      "podcast",
+      "video editor",
+    ],
+  },
+  {
     title: "Residential proxy cost calculator (2027)",
     href: "/tools/residential-proxy-cost-calculator",
     icon: CalculatorIcon,

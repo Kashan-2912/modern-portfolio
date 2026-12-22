@@ -15,6 +15,7 @@ export type AffiliateCategory =
   | "seo"
   | "education"
   | "newsletter"
+  | "video"
 
 export interface AffiliateEntry {
   name: string
@@ -156,6 +157,20 @@ export const AFFILIATES = {
     url: "https://semrush.sjv.io/c/8463971/1015267/13053",
     network: "impact",
     category: "seo",
+    isAffiliate: true,
+  },
+  async: {
+    name: "Async (AI Video & Podcast Studio)",
+    url: "https://async.com/?ref=nmvhntn",
+    network: "direct",
+    category: "video",
+    isAffiliate: true,
+  },
+  asyncPricing: {
+    name: "Async Pricing & Plans",
+    url: "https://async.com/pricing?ref=nmvhntn",
+    network: "direct",
+    category: "video",
     isAffiliate: true,
   },
 } as const satisfies Record<string, AffiliateEntry>
