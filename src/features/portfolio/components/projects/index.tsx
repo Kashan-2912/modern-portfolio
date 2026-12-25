@@ -1,6 +1,12 @@
 "use client"
 
-import { ChevronDownIcon, LayoutGridIcon, LayoutListIcon } from "lucide-react"
+import {
+  ArrowRightIcon,
+  ChevronDownIcon,
+  LayoutGridIcon,
+  LayoutListIcon,
+} from "lucide-react"
+import Link from "next/link"
 import { useState } from "react"
 
 import { Button } from "@/components/base/ui/button"
@@ -100,6 +106,18 @@ export function Projects() {
           )}
         </Collapsible>
       )}
+
+      <div className="screen-line-before flex justify-center py-2">
+        <Button
+          className="gap-2 border-none px-3"
+          size="sm"
+          nativeButton={false}
+          render={<Link href="/projects" />}
+        >
+          All Projects
+          <ArrowRightIcon />
+        </Button>
+      </div>
     </Panel>
   )
 }

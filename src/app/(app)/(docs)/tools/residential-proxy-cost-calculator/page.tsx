@@ -2,24 +2,20 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { SITE_INFO } from "@/config/site"
+import { pageAlternates, socialMetadata } from "@/lib/social-metadata"
 
 import { ResidentialProxyCalculator } from "./calculator"
 
-const title = "Residential Proxy Cost Calculator (2027) | Compare 5 Providers"
+const title = "Residential Proxy Cost Calculator (2027): 5 Providers"
 const description =
-  "Calculate residential proxy bandwidth and compare 2027 monthly costs across Bright Data, Oxylabs, Decodo (Smartproxy), IPRoyal, and Webshare. Free, no signup."
+  "Calculate residential proxy bandwidth and compare 2027 monthly costs across Bright Data, Oxylabs, SmartProxy, IPRoyal, and Webshare. Free, no signup."
 const path = "/tools/residential-proxy-cost-calculator"
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: path },
-  openGraph: {
-    title,
-    description,
-    url: path,
-    images: ["/blogs/best-bright-data-alternatives.jpg"],
-  },
+  alternates: pageAlternates(path),
+  ...socialMetadata({ title, description, path, image: "/blogs/best-bright-data-alternatives.jpg" }),
 }
 
 export default function Page() {
@@ -55,7 +51,7 @@ export default function Page() {
         <p className="text-muted-foreground">
           Estimate your real monthly bandwidth (including retry overhead) and
           compare 2027 residential proxy pricing across Bright Data, Oxylabs,
-          Decodo (Smartproxy), IPRoyal, and Webshare.
+          SmartProxy, IPRoyal, and Webshare.
         </p>
       </header>
 
@@ -90,22 +86,20 @@ export default function Page() {
             2027 Bright Data alternatives guide
           </Link>{" "}
           for Web Unlocker replacements, AI-native scrapers, and self-hosted
-          Crawlee or Scrapy benchmarks.
+          Crawlee or Scrapy setups.
         </p>
 
         <h3 className="font-semibold">
           Monthly plans vs non-expiring pay-as-you-go traffic
         </h3>
         <p>
-          If your scraper runs daily on a predictable schedule (10 GB to 500
-          GB/month), monthly tiers from Decodo (formerly Smartproxy), Webshare,
-          or Oxylabs usually deliver the lowest effective per-GB price. If your
-          jobs are bursty, seasonal, or still in development, non-expiring
-          pay-as-you-go traffic from IPRoyal prevents losing unused gigabytes at
-          the end of every billing cycle. See the exact rollover and pool
-          trade-offs in our{" "}
+          If your scraper runs daily on a predictable schedule, packs from
+          SmartProxy (30 days) or monthly plans from Webshare and Oxylabs
+          usually cost less per GB. If your jobs are irregular or still in
+          development, IPRoyal traffic never expires, so you do not lose unused
+          gigabytes. See the trade-offs in the{" "}
           <Link href="/blog/oxylabs-vs-iproyal-vs-smartproxy-web-scraping-ai-agents">
-            Oxylabs vs Decodo vs IPRoyal 2027 comparison
+            Oxylabs vs SmartProxy vs IPRoyal comparison
           </Link>
           .
         </p>

@@ -8,11 +8,13 @@ import {
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import type { BreadcrumbList, SoftwareApplication, WithContext } from "schema-dts"
+import type { CreativeWork, SoftwareApplication, WithContext } from "schema-dts"
 
 import { FramedImage } from "@/components/embed"
 import { InlineTOC } from "@/components/inline-toc"
+import { JsonLd } from "@/components/json-ld"
 import { MDX } from "@/components/mdx"
+import { AffiliateDisclosure } from "@/components/monetization/affiliate-disclosure"
 import { ShareMenu } from "@/components/share-menu"
 import { Button } from "@/components/ui/button"
 import { Prose } from "@/components/ui/typography"
@@ -24,12 +26,14 @@ import {
   getWordCount,
 } from "@/features/doc/lib/seo-utils"
 import { PROJECTS } from "@/features/portfolio/data/projects"
-import { USER } from "@/features/portfolio/data/user"
 import type { ProjectDoc } from "@/features/project/data/project-documents"
 import {
   getAllProjectDocs,
   getProjectDocBySlug,
 } from "@/features/project/data/project-documents"
+import { getPublicImageSize, getSocialImage } from "@/lib/public-image"
+import { getAuthorJsonLd, getBreadcrumbJsonLd } from "@/lib/schema"
+import { pageAlternates } from "@/lib/social-metadata"
 import { cn } from "@/lib/utils"
 import { toAbsoluteUrl } from "@/utils/url"
 
@@ -57,19 +61,20 @@ export async function generateMetadata({
 
   const { title, description, imageAlt, keywords, createdAt } = doc.metadata
   const projectUrl = `/projects/${doc.slug}`
-  const image = doc.metadata.image || projectInfo?.cover
+  const cover = doc.metadata.image || projectInfo?.cover
+  const image = cover && getSocialImage(cover)
   const ogImage =
     image ||
     `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
 
   return {
-    title,
+    title: { absolute: title },
     description,
     ...(keywords?.length ? { keywords } : {}),
-    alternates: {
-      canonical: projectUrl,
-    },
+    alternates: pageAlternates(projectUrl),
     openGraph: {
+      siteName: SITE_INFO.name,
+      locale: "en_US",
       title,
       description,
       url: projectUrl,
@@ -80,8 +85,7 @@ export async function generateMetadata({
         : new Date(createdAt).toISOString(),
       images: {
         url: ogImage,
-        width: 1200,
-        height: 630,
+        ...(image ? getPublicImageSize(image) : { width: 1200, height: 630 }),
         alt: imageAlt || title,
       },
     },
@@ -119,26 +123,14 @@ export default async function Page({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getProjectJsonLd(doc, projectInfo)).replace(/</g, "\\u003c"),
-        }}
+      <JsonLd data={getProjectJsonLd(doc, projectInfo)} />
+      <JsonLd
+        data={getBreadcrumbJsonLd([
+          { name: "Projects", path: "/projects" },
+          { name: doc.metadata.title, path: `/projects/${doc.slug}` },
+        ])}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getProjectBreadcrumbJsonLd(doc)).replace(/</g, "\\u003c"),
-        }}
-      />
-      {faqs.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(getFaqJsonLd(faqs)).replace(/</g, "\\u003c"),
-          }}
-        />
-      )}
+      {faqs.length > 0 && <JsonLd data={getFaqJsonLd(faqs)} />}
 
       <div className="flex items-center justify-between p-2 pl-4">
         <Button
@@ -147,7 +139,7 @@ export default async function Page({
           size="sm"
           asChild
         >
-          <Link href="/#projects">
+          <Link href="/projects">
             <ArrowLeftIcon />
             Projects
           </Link>
@@ -228,15 +220,16 @@ export default async function Page({
           )}
         </div>
 
+        <AffiliateDisclosure content={doc.content} />
+
         {coverImage && (
           <FramedImage
             src={coverImage}
             alt={doc.metadata.imageAlt || doc.metadata.title}
             caption={doc.metadata.imageCaption}
-            width={1200}
-            height={630}
+            {...getPublicImageSize(coverImage)}
             loading="eager"
-            decoding="async"
+            fetchPriority="high"
             className="w-full"
           />
         )}
@@ -257,7 +250,7 @@ export default async function Page({
             id="more-projects-heading"
             className="mb-3 font-mono text-xs font-medium tracking-wider uppercase text-muted-foreground"
           >
-            More Startups & Projects
+            More Projects
           </h2>
           <ul className="divide-y divide-edge rounded-xl border border-edge">
             {relatedProjects.map((item) => (
@@ -287,116 +280,72 @@ export default async function Page({
   )
 }
 
+/** The next three projects in the list, wrapping round, so each gets links. */
 function getRelatedProjectDocs(
   allDocs: ProjectDoc[],
   currentSlug: string
 ): ProjectDoc[] {
-  const docMap = new Map(allDocs.map((doc) => [doc.slug, doc]))
-  const othersWithInfo = PROJECTS.filter(
-    (p) => p.slug && p.slug !== currentSlug && docMap.has(p.slug)
+  const order = PROJECTS.flatMap((project) => {
+    const doc = allDocs.find((item) => item.slug === project.slug)
+    return doc ? [doc] : []
+  })
+  const start = order.findIndex((doc) => doc.slug === currentSlug)
+
+  return [...order.slice(start + 1), ...order.slice(0, Math.max(start, 0))].slice(
+    0,
+    3
   )
-  const prioritized = [
-    ...othersWithInfo.filter((p) => Boolean(p.badge)),
-    ...othersWithInfo.filter((p) => !p.badge),
-  ]
-
-  const picked: ProjectDoc[] = []
-  for (const project of prioritized) {
-    if (!project.slug) continue
-    const doc = docMap.get(project.slug)
-    if (doc && !picked.includes(doc)) {
-      picked.push(doc)
-    }
-    if (picked.length >= 3) return picked
-  }
-
-  for (const doc of allDocs) {
-    if (doc.slug !== currentSlug && !picked.includes(doc)) {
-      picked.push(doc)
-    }
-    if (picked.length >= 3) break
-  }
-
-  return picked
 }
 
 function getProjectJsonLd(
   doc: ProjectDoc,
   projectInfo?: { cover?: string; link?: string }
-): WithContext<SoftwareApplication> {
+): WithContext<SoftwareApplication | CreativeWork> {
+  const { metadata } = doc
   const projectPageUrl = `${SITE_INFO.url}/projects/${doc.slug}`
   const imageUrl =
-    doc.metadata.image ||
+    metadata.image ||
     projectInfo?.cover ||
-    `/og/simple?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`
+    `/og/simple?title=${encodeURIComponent(metadata.title)}&description=${encodeURIComponent(metadata.description)}`
+
+  const shared = {
+    name: metadata.title,
+    description: metadata.description,
+    image: toAbsoluteUrl(imageUrl, SITE_INFO.url),
+    url: projectPageUrl,
+    ...(projectInfo?.link && { sameAs: projectInfo.link }),
+    ...(metadata.keywords?.length && {
+      keywords: metadata.keywords.join(", "),
+    }),
+    mainEntityOfPage: { "@type": "WebPage" as const, "@id": projectPageUrl },
+    datePublished: new Date(metadata.createdAt).toISOString(),
+    dateModified: new Date(
+      metadata.updatedAt ?? metadata.createdAt
+    ).toISOString(),
+    author: getAuthorJsonLd(),
+  }
+
+  // Only projects with an app category in their frontmatter are apps.
+  if (!metadata.applicationCategory) {
+    return {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      ...shared,
+    }
+  }
 
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: doc.metadata.title,
-    description: doc.metadata.description,
-    image: toAbsoluteUrl(imageUrl, SITE_INFO.url),
-    url: projectPageUrl,
-    ...(projectInfo?.link && { sameAs: projectInfo.link }),
-    ...(doc.metadata.keywords?.length && {
-      keywords: doc.metadata.keywords.join(", "),
-    }),
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": projectPageUrl,
-    },
-    datePublished: new Date(doc.metadata.createdAt).toISOString(),
-    ...(doc.metadata.updatedAt && {
-      dateModified: new Date(doc.metadata.updatedAt).toISOString(),
-    }),
-    offers: {
-      "@type": "Offer",
-      price: doc.metadata.price ?? "0",
-      priceCurrency: "USD",
-    },
-    author: {
-      "@type": "Person",
-      name: USER.displayName,
-      identifier: USER.username,
-      url: SITE_INFO.url,
-      image: toAbsoluteUrl(USER.avatar, SITE_INFO.url),
-    },
-    publisher: {
-      "@type": "Person",
-      name: SITE_INFO.name,
-      url: SITE_INFO.url,
-    },
-    applicationCategory: doc.metadata.applicationCategory || "WebApplication",
+    ...shared,
+    applicationCategory: metadata.applicationCategory,
     operatingSystem: "Web",
-  }
-}
-
-function getProjectBreadcrumbJsonLd(doc: {
-  metadata: { title: string }
-  slug: string
-}): WithContext<BreadcrumbList> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_INFO.url,
+    ...(metadata.price && {
+      offers: {
+        "@type": "Offer",
+        price: metadata.price,
+        priceCurrency: "USD",
       },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Projects",
-        item: `${SITE_INFO.url}/#projects`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: doc.metadata.title,
-        item: `${SITE_INFO.url}/projects/${doc.slug}`,
-      },
-    ],
+    }),
   }
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { SITE_INFO } from "@/config/site"
+import { pageAlternates, socialMetadata } from "@/lib/social-metadata"
 
 import { Calculator } from "./calculator"
 
@@ -13,13 +14,8 @@ const path = "/tools/newsletter-cost-calculator"
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: path },
-  openGraph: {
-    title,
-    description,
-    url: path,
-    images: ["/blogs/mailcheap-costs.png"],
-  },
+  alternates: pageAlternates(path),
+  ...socialMetadata({ title, description, path, image: "/blogs/mailcheap-costs.png" }),
 }
 export default function Page() {
   const app = {

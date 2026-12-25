@@ -13,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/vcard/", "/rss", "/blog/rss"],
+        disallow: ["/vcard"],
       },
     ],
     sitemap: `${SITE_INFO.url}/sitemap.xml`,

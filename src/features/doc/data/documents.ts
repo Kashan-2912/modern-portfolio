@@ -3,7 +3,11 @@ import matter from "gray-matter"
 import path from "path"
 import { cache } from "react"
 
-import type { Doc, DocMetadata } from "@/features/doc/types/document"
+import type {
+  Doc,
+  DocMetadata,
+  PostPreview,
+} from "@/features/doc/types/document"
 
 function parseFrontmatter(fileContent: string) {
   const file = matter(fileContent)
@@ -52,6 +56,10 @@ export const getAllDocs = cache(() => {
     }
   )
 })
+
+export function getPostPreviews(): PostPreview[] {
+  return getAllDocs().map(({ slug, metadata }) => ({ slug, metadata }))
+}
 
 export function getDocBySlug(slug: string) {
   return getAllDocs().find((doc) => doc.slug === slug)

@@ -91,7 +91,6 @@ export const PROJECTS: Project[] = [
     link: "https://skillnest-xi.vercel.app/",
     slug: "skillnest",
     cover: "/project-showcase/skillnest-cover.png",
-    github: "https://github.com/Kashan-2912/SkillNest-Backend",
     skills: [
       "Next.js",
       "NestJS",
@@ -185,20 +184,19 @@ export const PROJECTS: Project[] = [
     link: "https://vizio-room-designer.vercel.app/",
     slug: "vizioroom",
     cover: "/project-showcase/vizioroom-showcase.png",
-    github: "https://github.com/Kashan-2912/ai-interior-designer",
     skills: [
       "Next.js",
       "Tailwind CSS",
       "Clerk",
       "Replicate",
-      "NeonDB",
+      "Neon Postgres",
       "Appwrite",
       "Paddle Payments",
     ],
     description: `- AI-powered Interior Designer web app
 - Users upload a screenshot of any room and receive AI-redesigned results based on custom pre-defined options
 - Integrated Replicate API for AI image generation
-- Clerk authentication, Appwrite storage, NeonDB for data persistence
+- Clerk authentication, Appwrite storage, Neon Postgres for room data
 - Paddle for subscription-based payments`,
   },
   {
@@ -345,7 +343,7 @@ export const PROJECTS: Project[] = [
       "Redux",
       "NestJS",
     ],
-    description: `- Production-grade Farm Management System
+    description: `- Farm marketplace app with separate buying and selling flows
 - Built with ReactJS, TailwindCSS, Formik, Yup (for validation) and Redux state management
 - Contains Sell and Purchase screens with responsive layouts
 - Different UIs for small and large devices
@@ -363,7 +361,6 @@ export const PROJECTS: Project[] = [
     link: "https://www.sereneheightslahore.com/",
     slug: "serene-heights",
     cover: "/project-showcase/serenelahore-showcase.png",
-    github: "https://github.com/Kashan-2912/serene-new-proj",
     skills: [
       "Next.js",
       "React",
@@ -397,9 +394,8 @@ export const PROJECTS: Project[] = [
       "Spline",
       "TypeScript",
     ],
-    description: `- 24/7 AI-powered front desk voice agent
-- Conversational AI that converts calls into booked revenue, day or night
-- Animated Spline 3D scenes that react to voice input during calls
+    description: `- Landing page for a client's AI front desk voice agent
+- Spline 3D scenes that visitors can play, stop, and switch
 - Interactive 3D visual experience powered by Spline Runtime
 - Built as an Upwork freelance project`,
   },

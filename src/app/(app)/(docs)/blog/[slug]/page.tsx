@@ -4,15 +4,13 @@ import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import type {
-  BlogPosting as PageSchema,
-  BreadcrumbList,
-  WithContext,
-} from "schema-dts"
+import type { BlogPosting as PageSchema, WithContext } from "schema-dts"
 
 import { FramedImage } from "@/components/embed"
 import { InlineTOC } from "@/components/inline-toc"
+import { JsonLd } from "@/components/json-ld"
 import { MDX } from "@/components/mdx"
+import { AffiliateDisclosure } from "@/components/monetization/affiliate-disclosure"
 import { Button } from "@/components/ui/button"
 import { Prose } from "@/components/ui/typography"
 import { SITE_INFO, X_USERNAME } from "@/config/site"
@@ -32,6 +30,9 @@ import {
 } from "@/features/doc/lib/seo-utils"
 import type { Doc } from "@/features/doc/types/document"
 import { USER } from "@/features/portfolio/data/user"
+import { getPublicImageSize } from "@/lib/public-image"
+import { getAuthorJsonLd, getBreadcrumbJsonLd, WEBSITE_ID } from "@/lib/schema"
+import { pageAlternates } from "@/lib/social-metadata"
 import { cn } from "@/lib/utils"
 import { toAbsoluteUrl } from "@/utils/url"
 
@@ -65,12 +66,14 @@ export async function generateMetadata({
     `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
 
   return {
-    title,
+    // The site name would push most titles past what search results show.
+    title: { absolute: title },
     description,
-    alternates: {
-      canonical: postUrl,
-    },
+    alternates: pageAlternates(postUrl, { "text/markdown": `${postUrl}.mdx` }),
     openGraph: {
+      siteName: SITE_INFO.name,
+      locale: "en_US",
+      authors: [`${SITE_INFO.url}/about`],
       title,
       description,
       url: postUrl,
@@ -79,8 +82,7 @@ export async function generateMetadata({
       modifiedTime: new Date(updatedAt).toISOString(),
       images: {
         url: ogImage,
-        width: 1200,
-        height: 630,
+        ...getPublicImageSize(ogImage),
         alt: imageAlt || title,
       },
     },
@@ -117,54 +119,39 @@ function getPageJsonLd(doc: Doc): WithContext<PageSchema> {
     wordCount,
     datePublished: new Date(doc.metadata.createdAt).toISOString(),
     dateModified: new Date(doc.metadata.updatedAt).toISOString(),
-    author: {
-      "@type": "Person",
-      name: USER.displayName,
-      identifier: USER.username,
-      url: SITE_INFO.url,
-      image: toAbsoluteUrl(USER.avatar, SITE_INFO.url),
-    },
-    publisher: {
-      "@type": "Person",
-      name: SITE_INFO.name,
-      url: SITE_INFO.url,
-    },
+    author: getAuthorJsonLd(),
+    publisher: getAuthorJsonLd(),
+    isPartOf: { "@id": WEBSITE_ID },
   }
 }
 
-function getBreadcrumbJsonLd(doc: Doc): WithContext<BreadcrumbList> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_INFO.url,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Blog",
-        item: `${SITE_INFO.url}/blog`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: doc.metadata.title,
-        item: `${SITE_INFO.url}${getDocUrl(doc)}`,
-      },
-    ],
-  }
-}
+const getSlugWords = (slug: string) =>
+  new Set(slug.split("-").filter((word) => word.length > 2))
 
+/**
+ * Three posts to read next: same category and shared slug words score highest.
+ * Ties go to the posts that follow this one, so older posts also get links.
+ */
 function getRelatedDocs(allDocs: Doc[], current: Doc): Doc[] {
-  const others = allDocs.filter((item) => item.slug !== current.slug)
-  const sameCategory = current.metadata.category
-    ? others.filter((item) => item.metadata.category === current.metadata.category)
-    : []
-  return sameCategory.slice(0, 3)
+  const words = getSlugWords(current.slug)
+  const start = allDocs.findIndex((item) => item.slug === current.slug)
+  const others = [...allDocs.slice(start + 1), ...allDocs.slice(0, start)]
+
+  const score = (item: Doc) => {
+    const shared = [...getSlugWords(item.slug)].filter((word) =>
+      words.has(word)
+    ).length
+    const sameCategory =
+      Boolean(current.metadata.category) &&
+      item.metadata.category === current.metadata.category
+    return shared + (sameCategory ? 2 : 0)
+  }
+
+  return others
+    .map((item) => ({ item, score: score(item) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map(({ item }) => item)
 }
 
 export default async function Page({
@@ -193,31 +180,16 @@ export default async function Page({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getPageJsonLd(doc)).replace(/</g, "\\u003c"),
-        }}
+      <JsonLd data={getPageJsonLd(doc)} />
+      <JsonLd
+        data={getBreadcrumbJsonLd([
+          { name: "Blog", path: "/blog" },
+          { name: doc.metadata.title, path: getDocUrl(doc) },
+        ])}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getBreadcrumbJsonLd(doc)).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
-      />
-      {faqs.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(getFaqJsonLd(faqs)).replace(/</g, "\\u003c"),
-          }}
-        />
-      )}
+      {faqs.length > 0 && <JsonLd data={getFaqJsonLd(faqs)} />}
 
-      <PostKeyboardShortcuts basePath="/blog" previous={previous} next={next} />
+      <PostKeyboardShortcuts basePath="/blog" previous={previous?.slug ?? null} next={next?.slug ?? null} />
 
       <div className="flex items-center justify-between p-2 pl-4">
         <Button
@@ -290,7 +262,16 @@ export default async function Page({
         <p className="text-muted-foreground">{doc.metadata.description}</p>
 
         <div className="not-prose mb-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-muted-foreground">
-          <span>{USER.displayName}</span>
+          <span>
+            By{" "}
+            <Link
+              href="/about"
+              rel="author"
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              {USER.displayName}
+            </Link>
+          </span>
           <span aria-hidden>·</span>
           <time dateTime={new Date(doc.metadata.createdAt).toISOString()}>
             {format(new Date(doc.metadata.createdAt), "MMM d, yyyy")}
@@ -310,15 +291,16 @@ export default async function Page({
           <span>{readingTime} min read</span>
         </div>
 
+        <AffiliateDisclosure content={doc.content} />
+
         {doc.metadata.image && (
           <FramedImage
             src={doc.metadata.image}
             alt={doc.metadata.imageAlt || doc.metadata.title}
             caption={doc.metadata.imageCaption}
-            width={1200}
-            height={630}
+            {...getPublicImageSize(doc.metadata.image)}
             loading="eager"
-            decoding="async"
+            fetchPriority="high"
             className="w-full"
           />
         )}
@@ -329,6 +311,24 @@ export default async function Page({
           <MDX code={doc.content} />
         </div>
       </Prose>
+
+      <section aria-label="About the author" className="screen-line-before px-4 py-6">
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Written by{" "}
+          <Link
+            href="/about"
+            className="font-medium text-foreground underline underline-offset-4"
+          >
+            {USER.displayName}
+          </Link>
+          , a full-stack developer in Islamabad, Pakistan, and co-founder and CTO
+          of Grothiv. Found a mistake?{" "}
+          <Link href="/about#corrections" className="underline underline-offset-4">
+            Tell me and I’ll fix it
+          </Link>
+          .
+        </p>
+      </section>
 
       {relatedDocs.length > 0 && (
         <section

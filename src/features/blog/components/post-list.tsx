@@ -1,8 +1,8 @@
-import type { Doc } from "@/features/doc/types/document"
+import type { PostPreview } from "@/features/doc/types/document"
 
 import { PostItem } from "./post-item"
 
-export function PostList({ posts }: { posts: Doc[] }) {
+export function PostList({ posts }: { posts: PostPreview[] }) {
   return (
     <div className="relative pt-4">
       <div className="absolute inset-0 -z-1 grid grid-cols-1 gap-4 max-sm:hidden sm:grid-cols-2">
@@ -15,7 +15,7 @@ export function PostList({ posts }: { posts: Doc[] }) {
           <PostItem
             key={post.slug}
             post={post}
-            shouldPreloadImage={index <= 4}
+            shouldPreloadImage={index < 2}
           />
         ))}
 

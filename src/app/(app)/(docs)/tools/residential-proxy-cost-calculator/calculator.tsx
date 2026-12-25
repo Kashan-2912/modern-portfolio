@@ -3,12 +3,14 @@
 import Link from "next/link"
 import { useState } from "react"
 
+import { AffiliateLink } from "@/components/monetization/affiliate-link"
+import type { AffiliateKey } from "@/config/affiliates"
 import { trackEvent } from "@/lib/events"
 
 import {
-  type BillingMode,
   calculateProxyCosts,
   estimateGbFromRequests,
+  PROXY_PRICES_CHECKED,
   type ProxyQuoteRow,
 } from "./pricing"
 
@@ -20,7 +22,7 @@ const usd = (n: number) =>
     maximumFractionDigits: 2,
   })
 
-type WorkloadGoal = "balance" | "hardened" | "rollover" | "cheapest"
+type WorkloadGoal = "cheapest" | "hardened" | "rollover" | "testing"
 type ProviderId = ProxyQuoteRow["id"]
 
 const WORKLOAD_GOALS: ReadonlyArray<{
@@ -30,42 +32,49 @@ const WORKLOAD_GOALS: ReadonlyArray<{
   badge: string
 }> = [
   {
-    id: "balance",
-    label: "Mid-market balance",
-    sublabel: "115M+ IPs, no KYC",
-    badge: "Best mid-market pick",
+    id: "cheapest",
+    label: "Lowest price",
+    sublabel: "Any provider",
+    badge: "Lowest estimated cost",
   },
   {
     id: "hardened",
-    label: "Hardened anti-bot",
-    sublabel: "175M+ IPs, tough sites",
-    badge: "Best for hardened targets",
+    label: "Large scale",
+    sublabel: "175M+ IPs, managed API",
+    badge: "Largest pool with partner pricing",
   },
   {
     id: "rollover",
     label: "Never expires",
-    sublabel: "Bursty / irregular jobs",
-    badge: "Best non-expiring PAYG",
+    sublabel: "Irregular jobs",
+    badge: "Traffic that never expires",
   },
   {
-    id: "cheapest",
-    label: "Lowest raw price",
-    sublabel: "Forgiving targets",
-    badge: "Lowest estimated cost",
+    id: "testing",
+    label: "Test for free",
+    sublabel: "Free starter proxies",
+    badge: "Free plan available",
   },
 ]
 
 const PROVIDER_NOTES: Record<ProviderId, string> = {
-  decodo:
-    "115M+ residential IPs with instant self-serve billing and strong mid-market per-GB value.",
+  smartproxy:
+    "SmartProxy (smartproxy.ai) sells traffic packs that last 30 days. It claims 100M+ IPs, but independent tests are hard to find, so start with a small pack.",
   oxylabs:
-    "175M+ residential IPs engineered for hardened e-commerce, SERP, and revenue-critical crawls.",
+    "175M+ residential IPs. Monthly plans give you credits to spend on proxies or the scraping API, and unused credits expire.",
   iproyal:
-    "64M+ residential IPs where unused traffic never expires across irregular or seasonal months.",
+    "64M+ residential IPs. Traffic never expires, so you can spread one order over many months. It does not publish rates between 10 GB and 10 TB, so larger orders may cost less than shown.",
   webshare:
-    "80M+ budget residential pool delivering the lowest raw per-GB spend on forgiving targets.",
+    "80M+ residential IPs on monthly plans, plus a free plan with 10 datacenter proxies for testing.",
   brightdata:
-    "Enterprise proxy baseline with strict KYC review and broad compliance tooling.",
+    "The largest advertised pool here, with identity checks before full residential access. These are list prices. A 50% coupon for the first three months is common, so confirm your quote.",
+}
+
+/** Providers with a partner link. The others are listed without one. */
+const PARTNER_LINKS: Partial<Record<ProviderId, AffiliateKey>> = {
+  smartproxy: "smartproxy",
+  oxylabs: "oxylabsResidential",
+  iproyal: "iproyal",
 }
 
 const PAYLOAD_PRESETS = [
@@ -90,9 +99,9 @@ function getRecommendedId(
   goal: WorkloadGoal,
   cheapestId: ProviderId
 ): ProviderId {
-  if (goal === "balance") return "decodo"
   if (goal === "hardened") return "oxylabs"
   if (goal === "rollover") return "iproyal"
+  if (goal === "testing") return "webshare"
   return cheapestId
 }
 
@@ -102,8 +111,7 @@ export function ResidentialProxyCalculator() {
   const [requestsInput, setRequestsInput] = useState("100000")
   const [payloadKb, setPayloadKb] = useState<number>(500)
   const [retryPercent, setRetryPercent] = useState<number>(15)
-  const [billingMode, setBillingMode] = useState<BillingMode>("monthly")
-  const [goal, setGoal] = useState<WorkloadGoal>("balance")
+  const [goal, setGoal] = useState<WorkloadGoal>("cheapest")
   const [manualProviderId, setManualProviderId] = useState<ProviderId | null>(
     null
   )
@@ -118,7 +126,7 @@ export function ResidentialProxyCalculator() {
       ? Number(gbInput) || 1
       : estimateGbFromRequests(Number(requestsInput) || 1000, payloadKb)
 
-  const estimate = calculateProxyCosts(baseGb, retryPercent, billingMode)
+  const estimate = calculateProxyCosts(baseGb, retryPercent)
   const recommendedId = getRecommendedId(goal, estimate.cheapest.id)
   const activeProviderId = manualProviderId ?? recommendedId
   const activeRow =
@@ -141,8 +149,7 @@ export function ResidentialProxyCalculator() {
         )
       : 0
 
-  const decodoRow = estimate.rows.find((r) => r.id === "decodo")
-  const oxylabsRow = estimate.rows.find((r) => r.id === "oxylabs")
+  const partnerLink = PARTNER_LINKS[activeRow.id]
 
   const effectivePer1kPages =
     inputMode === "requests" && Number(requestsInput) > 0
@@ -162,8 +169,7 @@ export function ResidentialProxyCalculator() {
     setRequestsInput("100000")
     setPayloadKb(500)
     setRetryPercent(15)
-    setBillingMode("monthly")
-    setGoal("balance")
+    setGoal("cheapest")
     setManualProviderId(null)
   }
 
@@ -368,32 +374,6 @@ export function ResidentialProxyCalculator() {
         </div>
 
         <section className="flex flex-col gap-5 bg-zinc-950 p-5 text-white sm:p-6">
-          <div
-            role="group"
-            aria-label="Billing style"
-            className="grid grid-cols-2 rounded-full bg-zinc-800 p-1"
-          >
-            {(
-              [
-                ["Monthly plan", "monthly"],
-                ["Pay-as-you-go", "payg"],
-              ] as const
-            ).map(([label, mode]) => (
-              <button
-                key={mode}
-                type="button"
-                aria-pressed={billingMode === mode}
-                className="min-h-11 rounded-full py-2 text-sm font-medium aria-pressed:bg-white aria-pressed:text-black"
-                onClick={() => {
-                  setBillingMode(mode)
-                  track()
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
           <div aria-live="polite" aria-atomic="true" className="space-y-4">
             {!ready ? (
               <p>Check your numbers to calculate 2027 proxy costs.</p>
@@ -411,9 +391,7 @@ export function ResidentialProxyCalculator() {
                       {usd(activeRow.totalCost)}
                     </strong>{" "}
                     <span className="text-sm text-zinc-300">
-                      {billingMode === "payg" || activeRow.isPaygOnly
-                        ? "one-time / PAYG"
-                        : "per month"}
+                      {activeRow.isOneTime ? "for this traffic" : "per month"}
                     </span>
                   </p>
                   <p className="mt-1 text-sm text-zinc-300">
@@ -512,24 +490,19 @@ export function ResidentialProxyCalculator() {
               GB)
             </h2>
             <p className="text-sm text-muted-foreground">
-              Click any provider row to inspect its quote above. Sorted from
-              lowest to highest total invoice for{" "}
-              {billingMode === "payg"
-                ? "pay-as-you-go traffic"
-                : "monthly subscription tiers"}{" "}
-              using published 2027 self-serve pricing.
+              Click any provider row to inspect its quote above. Rows run from
+              the lowest to the highest total, using published self-serve prices
+              checked in {PROXY_PRICES_CHECKED}. Promotions are not included.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[620px] text-right text-sm tabular-nums">
                 <thead className="text-muted-foreground">
                   <tr>
                     <th className="py-2 text-left">Provider</th>
-                    <th className="px-2 py-2 text-left">Pool &amp; KYC</th>
-                    <th className="px-2 py-2 text-left">Rollover</th>
+                    <th className="px-2 py-2 text-left">Pool &amp; billing</th>
+                    <th className="px-2 py-2 text-left">Traffic expiry</th>
                     <th className="px-2 py-2">Effective / GB</th>
-                    <th className="px-2 py-2">
-                      {billingMode === "payg" ? "PAYG Total" : "USD / mo"}
-                    </th>
+                    <th className="px-2 py-2">Total USD</th>
                     <th className="py-2 pl-2">vs Bright Data</th>
                   </tr>
                 </thead>
@@ -576,7 +549,7 @@ export function ResidentialProxyCalculator() {
                         <td className="px-2 py-3 text-left font-normal">
                           <span className="block">{row.poolSize}</span>
                           <span className="block text-xs text-muted-foreground">
-                            {row.kyc}
+                            {row.billing}
                           </span>
                         </td>
                         <td className="px-2 py-3 text-left font-normal text-muted-foreground">
@@ -600,24 +573,34 @@ export function ResidentialProxyCalculator() {
               </table>
             </div>
 
-            {decodoRow && oxylabsRow && (
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                Quick takeaway: At {fmt(estimate.billableGb)} GB, Decodo runs{" "}
-                {usd(decodoRow.totalCost)} ({usd(decodoRow.effectiveRate)}/GB)
-                for mid-market value, while Oxylabs runs{" "}
-                {usd(oxylabsRow.totalCost)} ({usd(oxylabsRow.effectiveRate)}/GB)
-                for larger enterprise IP pools and hardened anti-bot targets.
-                Custom enterprise contracts above 1 TB can negotiate lower
-                rates.
-              </p>
-            )}
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Top-ups are estimated at the same rate as the plan. SmartProxy
+              totals assume you can buy more than one pack in a month. IP counts
+              are the vendors&apos; own claims, and a cheap gigabyte is only a
+              saving if your target sites accept the IPs.
+            </p>
           </section>
+
+          {partnerLink && (
+            <div className="text-center">
+              <AffiliateLink
+                glow
+                id={partnerLink}
+                placement="proxy_calculator"
+              >
+                See {activeRow.name} pricing
+              </AffiliateLink>
+              <p className="mt-1 text-xs text-muted-foreground">
+                I earn a commission if you sign up through my link. It does not
+                change the prices or the order of this table.
+              </p>
+            </div>
+          )}
 
           <div className="space-y-3 pt-2 text-center">
             <p className="mx-auto max-w-lg text-sm text-muted-foreground">
-              Per-GB pricing is only half the story. Compare KYC friction, Web
-              Unlocker alternatives, AI scrapers, and self-hosted stacks in our
-              2027 developer guides.
+              Price per GB is only half the story. Compare identity checks, managed
+              scraping APIs, and self-hosted options in the full guides.
             </p>
             <div className="flex flex-col items-center gap-3">
               <Link
@@ -637,7 +620,7 @@ export function ResidentialProxyCalculator() {
                 href="/blog/oxylabs-vs-iproyal-vs-smartproxy-web-scraping-ai-agents"
                 className="text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
               >
-                Or read Oxylabs vs Decodo vs IPRoyal (2027 Review) →
+                Or read Oxylabs vs SmartProxy vs IPRoyal (2027) →
               </Link>
             </div>
           </div>

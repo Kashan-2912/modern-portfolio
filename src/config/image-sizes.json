@@ -1,0 +1,318 @@
+{
+  "/project-showcase/aicredits-showcase.png": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/artlab-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/ava-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/cadenzo-showcase.png": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/clario-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/cyberfiction-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/ezyshopper-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/fifa-architecture.png": {
+    "width": 1600,
+    "height": 880
+  },
+  "/project-showcase/fifa-automation-cover.png": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/filmpire-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/fragbyte-cover.png": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/gitquest-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/grothiv-showcase.png": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/kissan360-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/learnify-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/luminary-cover.png": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/moodify-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/portfolio-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/serenelahore-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/sharepad-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/skillnest-architecture.png": {
+    "width": 1600,
+    "height": 920
+  },
+  "/project-showcase/skillnest-cover.png": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/smartflex-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/vizioroom-showcase.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/project-showcase/og/aicredits-showcase.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/og/artlab-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/ava-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/cadenzo-showcase.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/og/clario-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/cyberfiction-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/ezyshopper-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/fifa-architecture.jpg": {
+    "width": 1200,
+    "height": 660
+  },
+  "/project-showcase/og/fifa-automation-cover.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/og/filmpire-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/fragbyte-cover.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/og/gitquest-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/grothiv-showcase.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/og/kissan360-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/learnify-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/luminary-cover.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/og/moodify-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/portfolio-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/serenelahore-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/sharepad-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/skillnest-architecture.jpg": {
+    "width": 1200,
+    "height": 690
+  },
+  "/project-showcase/og/skillnest-cover.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/project-showcase/og/smartflex-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/project-showcase/og/vizioroom-showcase.jpg": {
+    "width": 1200,
+    "height": 800
+  },
+  "/blogs/best-ai-glasses-with-hud-display-students-engineers.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/blogs/best-bright-data-alternatives.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/blogs/best-descript-alternatives.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/blogs/best-riverside-alternatives.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/blogs/building-autonomous-ai-agents-nextjs-n8n.jpg": {
+    "width": 1376,
+    "height": 768
+  },
+  "/blogs/can-meta-ai-glasses-solve-math-problems.jpg": {
+    "width": 1376,
+    "height": 768
+  },
+  "/blogs/educative-github-student-pack-free-6-months-guide.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/blogs/educative-vs-udemy-system-design-coding-interviews.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/blogs/even-g2-vs-ray-ban-meta-glasses-math.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/blogs/gpt-6-astra-vs-claude-fable-5-1.jpg": {
+    "width": 1376,
+    "height": 768
+  },
+  "/blogs/gta-6-technology-explained.png": {
+    "width": 1200,
+    "height": 630
+  },
+  "/blogs/how-much-can-developers-earn-from-apify-actors.jpg": {
+    "width": 1376,
+    "height": 768
+  },
+  "/blogs/how-to-use-claude-ai-to-build-a-million-dollar-ai-startup.jpg": {
+    "width": 1376,
+    "height": 768
+  },
+  "/blogs/mailcheap-costs.png": {
+    "width": 1200,
+    "height": 630
+  },
+  "/blogs/oxylabs-vs-iproyal-vs-smartproxy-web-scraping-ai-agents.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/blogs/profitable-apify-actor-ideas-low-competition.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/blogs/vercel-vs-cloudflare-free-tier-comparison.jpg": {
+    "width": 1376,
+    "height": 768
+  },
+  "/duck.webp": {
+    "width": 768,
+    "height": 384
+  },
+  "/fixux-job.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/github-icon.webp": {
+    "width": 460,
+    "height": 460
+  },
+  "/icon-192.png": {
+    "width": 192,
+    "height": 192
+  },
+  "/icon-512.png": {
+    "width": 512,
+    "height": 512
+  },
+  "/linkedin-icon.webp": {
+    "width": 460,
+    "height": 460
+  },
+  "/og-image.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/outbid-lol-leaderboard.png": {
+    "width": 1024,
+    "height": 593
+  },
+  "/outbid-lol-traffic-analytics.png": {
+    "width": 1024,
+    "height": 655
+  },
+  "/pic.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/spacex-crew-dragon.jpg": {
+    "width": 1376,
+    "height": 768
+  },
+  "/spacex-software-architecture.jpg": {
+    "width": 1376,
+    "height": 768
+  },
+  "/spline-job.jpg": {
+    "width": 200,
+    "height": 200
+  },
+  "/x-icon.webp": {
+    "width": 460,
+    "height": 460
+  }
+}

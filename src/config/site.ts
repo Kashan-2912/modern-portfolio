@@ -21,7 +21,7 @@ export const MAIN_NAV: NavItem[] = [
   },
   {
     title: "Projects",
-    href: "/#projects",
+    href: "/projects",
   },
   {
     title: "Blog",

@@ -3,6 +3,7 @@ import type { ProfilePage as PageSchema, WithContext } from "schema-dts"
 
 import { NewsletterCallout } from "@/components/monetization/newsletter-callout"
 import { SITE_INFO } from "@/config/site"
+import { getAllDocs } from "@/features/doc/data/documents"
 import { About } from "@/features/portfolio/components/about"
 import { Blog } from "@/features/portfolio/components/blog"
 import { Bookmarks } from "@/features/portfolio/components/bookmarks"
@@ -19,25 +20,21 @@ import { SocialLinks } from "@/features/portfolio/components/social-links-v2"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
 import { TestimonialsMarquee } from "@/features/portfolio/components/testimonials-marquee"
 import { USER } from "@/features/portfolio/data/user"
+import { PERSON_ID } from "@/lib/schema"
+import { pageAlternates, socialMetadata } from "@/lib/social-metadata"
 import { cn } from "@/lib/utils"
 import { toAbsoluteUrl } from "@/utils/url"
 
+const TITLE = "Hire Best Product & AI Agents Developer in Pakistan | Kashan"
+
 export const metadata: Metadata = {
-  title: {
-    absolute: "Hire Best Product & AI Agents Developer in Pakistan | Kashan",
-  },
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "Hire Best Product & AI Agents Developer in Pakistan | Kashan",
+  title: { absolute: TITLE },
+  alternates: pageAlternates("/"),
+  ...socialMetadata({
+    title: TITLE,
     description: SITE_INFO.description,
-    url: "/",
-  },
-  twitter: {
-    title: "Hire Best Product & AI Agents Developer in Pakistan | Kashan",
-    description: SITE_INFO.description,
-  },
+    path: "/",
+  }),
 }
 
 export default function Page() {
@@ -105,14 +102,22 @@ export default function Page() {
   )
 }
 
+/** Newest post date. The build date would change even when nothing else did. */
+function getLastUpdated() {
+  return Math.max(
+    ...getAllDocs().map((doc) => new Date(doc.metadata.updatedAt).getTime())
+  )
+}
+
 function getPageJsonLd(): WithContext<PageSchema> {
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     dateCreated: new Date(USER.dateCreated).toISOString(),
-    dateModified: new Date().toISOString(),
+    dateModified: new Date(getLastUpdated()).toISOString(),
     mainEntity: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: USER.displayName,
       identifier: USER.username,
       url: SITE_INFO.url,

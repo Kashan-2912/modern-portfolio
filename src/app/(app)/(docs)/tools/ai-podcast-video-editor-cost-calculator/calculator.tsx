@@ -3,10 +3,12 @@
 import Link from "next/link"
 import { useState } from "react"
 
+import { AffiliateLink } from "@/components/monetization/affiliate-link"
 import { trackEvent } from "@/lib/events"
 
 import {
   calculateEditorCosts,
+  EDITOR_PRICES_CHECKED,
   type EditorProviderId,
 } from "./pricing"
 
@@ -17,7 +19,7 @@ const usd = (n: number) =>
     maximumFractionDigits: 2,
   })
 
-type WorkloadPriority = "async" | "riverside" | "descript" | "cheapest"
+type WorkloadPriority = "cheapest" | "riverside" | "descript" | "async"
 
 const WORKLOAD_PRIORITIES: ReadonlyArray<{
   id: WorkloadPriority
@@ -26,42 +28,42 @@ const WORKLOAD_PRIORITIES: ReadonlyArray<{
   badge: string
 }> = [
   {
-    id: "async",
-    label: "Chat AI + Studio",
-    sublabel: "Async (Podcastle)",
-    badge: "Best overall pick",
+    id: "cheapest",
+    label: "Lowest price",
+    sublabel: "Any of the five",
+    badge: "Lowest estimated cost",
   },
   {
     id: "riverside",
-    label: "Remote 4K guests",
-    sublabel: "Local multitrack",
-    badge: "Best for interviews",
+    label: "Remote guests",
+    sublabel: "Riverside",
+    badge: "Built for remote interviews",
   },
   {
     id: "descript",
-    label: "Script timeline",
-    sublabel: "Document editing",
-    badge: "Baseline comparison",
+    label: "Edit by script",
+    sublabel: "Descript",
+    badge: "Built for transcript editing",
   },
   {
-    id: "cheapest",
-    label: "Lowest price",
-    sublabel: "Tightest budget",
-    badge: "Lowest estimated cost",
+    id: "async",
+    label: "Studio + AI chat",
+    sublabel: "Async (Podcastle)",
+    badge: "Recording and AI editing together",
   },
 ]
 
 const PROVIDER_NOTES: Record<EditorProviderId, string> = {
   async:
-    "Combines chat-based AI video editing, 4K Podcast Studio (up to 10 guests), Magic Dust cleanup, and voice cloning in one browser suite.",
+    "Browser studio for up to 10 people with chat-based AI editing and Magic Dust audio cleanup. 4K starts on the Pro plan.",
   descript:
-    "Deep document-style transcript editing with built-in SquadCast, metered per seat by monthly media hours and AI credits.",
+    "Edit video by editing its transcript. Each seat has a monthly limit on media hours and AI credits.",
   riverside:
-    "Records uncompressed local 4K video and 48kHz audio per guest with Magic Clips and transcript trimming.",
+    "Records each guest locally for cleaner remote interviews. Plans limit how many hours of separate tracks you can download.",
   capcut:
-    "Fast short-form social timeline with animated captions, templates, and 4K exports for TikTok, Reels, and Shorts.",
+    "Fast editor for short vertical videos with captions and templates. These are US prices, and other countries differ.",
   veed:
-    "Browser-first marketing video editor built around quick subtitles, translation, and team brand kits.",
+    "Browser editor for marketing videos, subtitles, and translation. Each editor needs a paid seat.",
 }
 
 const HOUR_PRESETS = [2, 5, 10, 20, 40] as const
@@ -80,14 +82,16 @@ export function EditorCostCalculator() {
   const [hoursInput, setHoursInput] = useState("10")
   const [seats, setSeats] = useState<number>(1)
   const [annual, setAnnual] = useState<boolean>(true)
-  const [priority, setPriority] = useState<WorkloadPriority>("async")
+  const [needs4k, setNeeds4k] = useState<boolean>(false)
+  const [priority, setPriority] = useState<WorkloadPriority>("cheapest")
   const [manualId, setManualId] = useState<EditorProviderId | null>(null)
 
   const hoursOk = validWhole(hoursInput, 1, 100)
   const estimate = calculateEditorCosts(
     hoursOk ? Number(hoursInput) : 10,
     seats,
-    annual
+    annual,
+    needs4k
   )
 
   const recommendedId: EditorProviderId =
@@ -117,7 +121,8 @@ export function EditorCostCalculator() {
     setHoursInput("10")
     setSeats(1)
     setAnnual(true)
-    setPriority("async")
+    setNeeds4k(false)
+    setPriority("cheapest")
     setManualId(null)
   }
 
@@ -188,9 +193,34 @@ export function EditorCostCalculator() {
               ))}
             </div>
             <p className="mt-1.5 text-xs text-muted-foreground">
-              Descript and VEED charge per editor seat, so multi-person teams
-              multiply bills quickly.
+              Async Teams, Descript, and VEED charge per seat. Riverside charges
+              per account and limits the number of studios.
             </p>
+          </fieldset>
+
+          <fieldset>
+            <legend className="mb-1.5 font-medium">Export quality</legend>
+            <div className="grid grid-cols-2 gap-1.5">
+              {(
+                [
+                  ["1080p is enough", false],
+                  ["I need 4K", true],
+                ] as const
+              ).map(([label, value]) => (
+                <button
+                  type="button"
+                  key={label}
+                  className={choice}
+                  aria-pressed={needs4k === value}
+                  onClick={() => {
+                    setNeeds4k(value)
+                    track()
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </fieldset>
 
           <fieldset>
@@ -277,6 +307,11 @@ export function EditorCostCalculator() {
                   <p className="mt-2 text-xs leading-relaxed text-zinc-400">
                     {PROVIDER_NOTES[activeRow.id]}
                   </p>
+                  {activeRow.limitNote && (
+                    <p className="mt-2 text-xs leading-relaxed text-amber-300">
+                      {activeRow.limitNote}
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-1.5 border-t border-zinc-800 pt-4 text-sm">
@@ -354,7 +389,7 @@ export function EditorCostCalculator() {
             <p className="text-sm text-muted-foreground">
               Click any tool row to inspect its quote above. Showing{" "}
               {annual ? "annual billing (monthly equivalent)" : "month-to-month"}{" "}
-              published 2027 rates.
+              prices checked in {EDITOR_PRICES_CHECKED}.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[600px] text-right text-sm tabular-nums">
@@ -407,6 +442,7 @@ export function EditorCostCalculator() {
                             </span>
                             <span className="block text-xs font-normal text-muted-foreground">
                               {row.planName}
+                              {row.limitNote && " · over plan limits"}
                             </span>
                           </button>
                         </th>
@@ -434,15 +470,33 @@ export function EditorCostCalculator() {
               </table>
             </div>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Want a $0/month local option with no cloud caps? DaVinci Resolve
-              Free (video) and Audacity + Whisper (audio) cost $0 forever.
+              Prices come from each vendor&apos;s pricing page. CapCut charges
+              different prices by country, so its row shows the US price. Want a
+              free local option? DaVinci Resolve (video) and Audacity with
+              Whisper (audio) have no monthly fee.
             </p>
           </section>
 
+          {activeRow.id === "async" && (
+            <div className="text-center">
+              <AffiliateLink
+                glow
+                id="asyncPricing"
+                placement="editor_calculator"
+              >
+                See Async plans
+              </AffiliateLink>
+              <p className="mt-1 text-xs text-muted-foreground">
+                I earn a commission if you sign up through my link. It does not
+                change the prices or the order of this table.
+              </p>
+            </div>
+          )}
+
           <div className="space-y-3 pt-2 text-center">
             <p className="mx-auto max-w-lg text-sm text-muted-foreground">
-              Compare recording quality, AI voice cleanup, and free desktop
-              alternatives in our full 2027 creator breakdowns.
+              Compare recording, audio cleanup, and free desktop options in the full
+              guides.
             </p>
             <div className="flex flex-col items-center gap-3">
               <Link

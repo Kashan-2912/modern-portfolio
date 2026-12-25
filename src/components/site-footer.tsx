@@ -1,9 +1,19 @@
 import { RssIcon } from "lucide-react"
+import Link from "next/link"
 
 import { SITE_INFO, SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import { cn } from "@/lib/utils"
 
 import { Icons } from "./icons"
+
+const FOOTER_LINKS = [
+  { title: "Blog", href: "/blog" },
+  { title: "Projects", href: "/projects" },
+  { title: "Tools", href: "/tools" },
+  { title: "About", href: "/about" },
+  { title: "Affiliate disclosure", href: "/affiliate-disclosure" },
+  { title: "Privacy", href: "/privacy" },
+]
 
 export function SiteFooter({
   width = "default",
@@ -16,6 +26,21 @@ export function SiteFooter({
         data-width={width}
         className="screen-line-before mx-auto border-x border-edge pt-4 data-[width=wide]:container data-[width=default]:md:max-w-3xl"
       >
+        <nav aria-label="Footer" className="mb-4 px-4">
+          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2 font-mono text-sm text-muted-foreground">
+            {FOOTER_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="underline-offset-4 transition-[color] hover:text-foreground hover:underline"
+                >
+                  {item.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <p className="mb-1 px-4 text-center font-mono text-sm text-balance text-muted-foreground">
           Inspired by{" "}
           <a

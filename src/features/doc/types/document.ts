@@ -45,6 +45,9 @@ export type Doc = {
   content: string
 }
 
+/** A post without its body. Use this for lists so pages stay small. */
+export type PostPreview = Omit<Doc, "content">
+
 /**
  * Minimal doc data for client components that don't need the full content.
  * Reduces serialization overhead and bundle size.

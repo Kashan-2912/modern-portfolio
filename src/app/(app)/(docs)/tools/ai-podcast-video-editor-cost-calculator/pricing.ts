@@ -1,3 +1,6 @@
+/** Month the published prices below were last compared with vendor pages. */
+export const EDITOR_PRICES_CHECKED = "December 2026"
+
 export type EditorProviderId =
   | "async"
   | "descript"
@@ -13,6 +16,8 @@ export interface EditorQuoteRow {
   meteringNote: string
   monthlyRate: number
   annualTotal: number
+  /** Set when the workload is larger than the biggest published plan. */
+  limitNote?: string
 }
 
 export interface EditorCostEstimate {
@@ -26,157 +31,181 @@ export interface EditorCostEstimate {
   savingsPercent: number
 }
 
+interface Workload {
+  hours: number
+  seats: number
+  annual: boolean
+  needs4k: boolean
+}
+
+type Quote = Omit<EditorQuoteRow, "annualTotal">
+
 function round2(n: number): number {
   return Math.round(n * 100) / 100
 }
 
-function quoteAsync(
-  hours: number,
-  seats: number,
-  annual: boolean
-): EditorQuoteRow {
-  const needsPro = hours > 10 || seats > 1
-  const perSeat = needsPro ? (annual ? 23.99 : 30) : annual ? 11.99 : 15
-  const monthlyRate = round2(perSeat * seats)
+/** Essentials: 2 recording hours, 1080p. Pro: 20 hours, 4K. Teams: 50 hours. */
+function quoteAsync({ hours, seats, annual, needs4k }: Workload): Quote {
+  const base = { id: "async", name: "Async (Podcastle)" } as const
+
+  if (seats > 1 || hours > 20) {
+    return {
+      ...base,
+      planName: seats > 1 ? `Teams × ${seats}` : "Teams",
+      exportSpec: "Up to 4K",
+      meteringNote: "50 recording hrs/mo",
+      monthlyRate: round2((annual ? 49.99 : 84.99) * seats),
+      ...(hours > 50 && {
+        limitNote: "Over the 50 recording hours in Teams. Ask about Business.",
+      }),
+    }
+  }
+  if (needs4k || hours > 2) {
+    return {
+      ...base,
+      planName: "Pro",
+      exportSpec: "Up to 4K",
+      meteringNote: "20 recording hrs/mo",
+      monthlyRate: annual ? 23.99 : 39.99,
+    }
+  }
   return {
-    id: "async",
-    name: "Async (Podcastle)",
-    planName: needsPro
-      ? seats > 1
-        ? `Pro / Team (${seats} seats)`
-        : "Pro (4K + AI Suite)"
-      : "Essentials / Storyteller",
-    exportSpec: needsPro ? "Up to 4K" : "1080p HD",
-    meteringNote: "Chat AI + 4K Podcast Studio",
-    monthlyRate,
-    annualTotal: round2(monthlyRate * 12),
+    ...base,
+    planName: "Essentials",
+    exportSpec: "1080p",
+    meteringNote: "2 multitrack hrs/mo",
+    monthlyRate: annual ? 11.99 : 19.99,
   }
 }
 
-function quoteDescript(
-  hours: number,
-  seats: number,
-  annual: boolean
-): EditorQuoteRow {
+function quoteDescript({ hours, seats, annual, needs4k }: Workload): Quote {
   const hoursPerSeat = hours / seats
-  let planName = "Hobbyist (10 hrs)"
-  let exportSpec = "1080p HD"
-  let perSeat = annual ? 16 : 24
+  const base = { id: "descript", name: "Descript" } as const
+  const plan = (name: string) => (seats > 1 ? `${name} × ${seats}` : name)
 
   if (hoursPerSeat > 30 || seats > 3) {
-    planName = "Business (40 hrs/seat)"
-    exportSpec = "4K UHD"
-    perSeat = annual ? 50 : 65
-  } else if (hoursPerSeat > 10 || seats > 1) {
-    planName = "Creator (30 hrs/seat)"
-    exportSpec = "4K UHD"
-    perSeat = annual ? 24 : 35
+    return {
+      ...base,
+      planName: plan("Business"),
+      exportSpec: "Up to 4K",
+      meteringNote: "40 media hrs/seat",
+      monthlyRate: round2((annual ? 50 : 65) * seats),
+      ...((hoursPerSeat > 40 || seats > 5) && {
+        limitNote:
+          "Over the published Business limits. Ask about extra hours or Enterprise.",
+      }),
+    }
   }
-
-  const monthlyRate = round2(perSeat * seats)
+  if (needs4k || hoursPerSeat > 10 || seats > 1) {
+    return {
+      ...base,
+      planName: plan("Creator"),
+      exportSpec: "Up to 4K",
+      meteringNote: "30 media hrs/seat",
+      monthlyRate: round2((annual ? 24 : 35) * seats),
+    }
+  }
   return {
-    id: "descript",
-    name: "Descript",
-    planName: seats > 1 ? `${planName} × ${seats}` : planName,
-    exportSpec,
-    meteringNote: "Media hours + AI credits",
-    monthlyRate,
-    annualTotal: round2(monthlyRate * 12),
+    ...base,
+    planName: "Hobbyist",
+    exportSpec: "1080p",
+    meteringNote: "10 media hrs/mo",
+    monthlyRate: annual ? 16 : 24,
   }
 }
 
-function quoteRiverside(
-  hours: number,
-  seats: number,
-  annual: boolean
-): EditorQuoteRow {
-  let planName = "Pro (15 hrs)"
-  let monthlyRate = annual ? 24 : 35
+/** Priced per account. Plans differ by studios and separate-track hours. */
+function quoteRiverside({ hours, seats, annual }: Workload): Quote {
+  const base = {
+    id: "riverside",
+    name: "Riverside",
+    exportSpec: "Up to 4K",
+  } as const
 
   if (hours > 20 || seats > 2) {
-    const extraSeats = Math.max(0, seats - 3)
-    planName = seats > 3 ? `Webinar / Team (${seats} seats)` : "Webinar (25 hrs)"
-    monthlyRate = (annual ? 79 : 99) + extraSeats * (annual ? 25 : 35)
-  } else if (hours > 15 || seats > 1) {
-    planName = "Grow (20 hrs)"
-    monthlyRate = annual ? 34 : 45
+    return {
+      ...base,
+      planName: "Webinar (3 studios)",
+      meteringNote: "25 track download hrs/mo",
+      monthlyRate: annual ? 79 : 99,
+      ...((hours > 25 || seats > 3) && {
+        limitNote: "Over the published Webinar limits. Ask about Business.",
+      }),
+    }
   }
-
+  if (hours > 15 || seats > 1) {
+    return {
+      ...base,
+      planName: "Grow (2 studios)",
+      meteringNote: "20 track download hrs/mo",
+      monthlyRate: annual ? 34 : 39,
+    }
+  }
   return {
-    id: "riverside",
-    name: "Riverside.fm",
-    planName,
-    exportSpec: "Up to 4K local",
-    meteringNote: "Track download hour cap",
-    monthlyRate: round2(monthlyRate),
-    annualTotal: round2(monthlyRate * 12),
+    ...base,
+    planName: "Pro (1 studio)",
+    meteringNote: "15 track download hrs/mo",
+    monthlyRate: annual ? 24 : 29,
   }
 }
 
-function quoteCapCut(
-  _hours: number,
-  seats: number,
-  annual: boolean
-): EditorQuoteRow {
-  const isTeam = seats > 1
-  const perSeat = isTeam ? (annual ? 8.96 : 12.49) : annual ? 15 : 19.99
-  const monthlyRate = round2(perSeat * seats)
+function quoteCapCut({ seats, annual }: Workload): Quote {
   return {
     id: "capcut",
     name: "CapCut Pro",
-    planName: isTeam ? `Teams (${seats} seats)` : "Pro Individual",
+    planName: seats > 1 ? `Pro × ${seats} (US price)` : "Pro (US price)",
     exportSpec: "Up to 4K",
     meteringNote: "1,200 AI credits/mo",
-    monthlyRate,
-    annualTotal: round2(monthlyRate * 12),
+    monthlyRate: round2((annual ? 15 : 19.99) * seats),
   }
 }
 
-function quoteVeed(
-  hours: number,
-  seats: number,
-  annual: boolean
-): EditorQuoteRow {
-  const isPro = hours / seats > 10
-  const perSeat = isPro ? (annual ? 22 : 45) : annual ? 12 : 25
-  const monthlyRate = round2(perSeat * seats)
+function quoteVeed({ seats, annual, needs4k }: Workload): Quote {
+  const plan = needs4k ? "Pro" : "Creator"
+  const perSeat = needs4k ? (annual ? 22 : 44) : annual ? 10 : 20
   return {
     id: "veed",
-    name: "VEED.io",
-    planName: isPro
-      ? seats > 1
-        ? `Pro (${seats} seats)`
-        : "Pro"
-      : seats > 1
-        ? `Creator (${seats} seats)`
-        : "Creator",
-    exportSpec: isPro ? "Up to 4K" : "1080p HD",
-    meteringNote: isPro ? "1,500 AI credits/seat" : "500 AI credits/seat",
-    monthlyRate,
-    annualTotal: round2(monthlyRate * 12),
+    name: "VEED",
+    planName: seats > 1 ? `${plan} × ${seats}` : plan,
+    exportSpec: needs4k ? "Up to 4K" : "1080p",
+    meteringNote: "Priced per user",
+    monthlyRate: perSeat * seats,
   }
 }
 
 export function calculateEditorCosts(
   hoursInput: number,
   seatsInput: number,
-  annualBilling: boolean
+  annualBilling: boolean,
+  needs4k = false
 ): EditorCostEstimate {
   const hoursPerMonth = Math.max(1, Math.min(100, Math.round(hoursInput || 1)))
   const seats = Math.max(1, Math.min(20, Math.round(seatsInput || 1)))
+  const workload: Workload = {
+    hours: hoursPerMonth,
+    seats,
+    annual: annualBilling,
+    needs4k,
+  }
 
   const rows: EditorQuoteRow[] = [
-    quoteAsync(hoursPerMonth, seats, annualBilling),
-    quoteDescript(hoursPerMonth, seats, annualBilling),
-    quoteRiverside(hoursPerMonth, seats, annualBilling),
-    quoteCapCut(hoursPerMonth, seats, annualBilling),
-    quoteVeed(hoursPerMonth, seats, annualBilling),
-  ]
+    quoteAsync(workload),
+    quoteDescript(workload),
+    quoteRiverside(workload),
+    quoteCapCut(workload),
+    quoteVeed(workload),
+  ].map((quote) => ({ ...quote, annualTotal: round2(quote.monthlyRate * 12) }))
 
-  rows.sort((a, b) => a.monthlyRate - b.monthlyRate)
+  // Plans that do not cover the workload go last, whatever they cost.
+  rows.sort(
+    (a, b) =>
+      Number(Boolean(a.limitNote)) - Number(Boolean(b.limitNote)) ||
+      a.monthlyRate - b.monthlyRate
+  )
 
   const cheapest = rows[0]
-  const descript = rows.find((r) => r.id === "descript") ?? rows[rows.length - 1]
+  const descript =
+    rows.find((r) => r.id === "descript") ?? rows[rows.length - 1]
   const savingsVsDescript = round2(
     Math.max(0, descript.monthlyRate - cheapest.monthlyRate)
   )

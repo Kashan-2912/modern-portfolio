@@ -1,121 +1,139 @@
 "use client"
 
-import { ArrowUpRightIcon } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 
-import { AFFILIATES } from "@/config/affiliates"
 import { trackEvent } from "@/lib/events"
 import { cn } from "@/lib/utils"
 
-type WorkloadType = "static-edge" | "nextjs-ssr" | "long-worker"
+import { AffiliateLink } from "./affiliate-link"
+
+type WorkloadType = "static" | "nextjs-ssr" | "always-on"
 
 const WORKLOAD_OPTIONS: Array<{
   value: WorkloadType
   label: string
 }> = [
-  { value: "static-edge", label: "Static / Edge API" },
-  { value: "nextjs-ssr", label: "Next.js SSR / App Router" },
-  { value: "long-worker", label: "Long Worker / WebSocket / n8n" },
+  { value: "static", label: "Static site" },
+  { value: "nextjs-ssr", label: "Next.js with server pages" },
+  { value: "always-on", label: "WebSocket, n8n, or worker" },
 ]
 
+/** Published free plan limits, checked December 2026. */
+const VERCEL_TRANSFER_GB = 100
+const VERCEL_FUNCTION_CALLS = 1_000_000
+const VERCEL_MAX_SECONDS = 300
+const CLOUDFLARE_DAILY_REQUESTS = 100_000
+
 interface Recommendation {
-  winner: "Cloudflare Free ($0)" | "Vercel Free ($0)" | "Railway (Usage-Based)"
+  winner: string
   reason: string
-  bottlenecks: string[]
-  suggestRailway: boolean
+  notes: string[]
+  suggestRailway?: boolean
 }
 
-function evaluateFreeTier(
-  bandwidthGb: number,
-  buildMinutes: number,
-  maxExecSec: number,
+interface Usage {
   workload: WorkloadType
-): Recommendation {
-  const bottlenecks: string[] = []
+  transferGb: number
+  dailyRequests: number
+  maxSeconds: number
+  commercial: boolean
+}
 
-  if (bandwidthGb > 125) {
-    bottlenecks.push(
-      `Vercel Free edge bandwidth cap (125 GB/mo) exceeded by ${bandwidthGb - 125} GB`
-    )
-  }
-  if (buildMinutes > 450 && workload !== "static-edge") {
-    bottlenecks.push(
-      `Vercel Free build quota (450 min/mo) exceeded by ${buildMinutes - 450} min`
-    )
-  }
-  if (maxExecSec > 30) {
-    bottlenecks.push(
-      `Cloudflare Workers Free CPU/request window (30s) exceeded at ${maxExecSec}s`
-    )
-  }
-  if (maxExecSec > 60) {
-    bottlenecks.push(
-      `Vercel Free serverless timeout (60s) exceeded at ${maxExecSec}s`
-    )
-  }
-
-  if (workload === "long-worker" || maxExecSec > 60) {
+function evaluateFreeTier({
+  workload,
+  transferGb,
+  dailyRequests,
+  maxSeconds,
+  commercial,
+}: Usage): Recommendation {
+  if (workload === "always-on") {
     return {
-      winner: "Railway (Usage-Based)",
+      winner: "An always-on container host",
       reason:
-        "Persistent processes, WebSockets, n8n self-hosting, or >60s jobs exceed both serverless free-tier timeouts. An always-on container avoids cold-start drops and unpredictable per-invocation overages.",
-      bottlenecks,
+        "Neither free plan is made for processes that run all the time. Keep the website on Vercel or Cloudflare and host this part separately.",
+      notes: [],
       suggestRailway: true,
     }
   }
 
-  if (workload === "nextjs-ssr") {
-    if (bandwidthGb <= 125 && buildMinutes <= 450) {
-      return {
-        winner: "Vercel Free ($0)",
-        reason:
-          "Fits comfortably inside Vercel's 125 GB bandwidth, 450 build minutes, and 1024 MB / 60s serverless runtime with zero extra adapter setup.",
-        bottlenecks,
-        suggestRailway: false,
-      }
-    }
+  const vercelProblems: string[] = []
+  if (commercial) {
+    vercelProblems.push("Vercel Hobby does not allow commercial use")
+  }
+  if (transferGb > VERCEL_TRANSFER_GB) {
+    vercelProblems.push(`Over Vercel's ${VERCEL_TRANSFER_GB} GB of traffic`)
+  }
 
+  if (workload === "static") {
     return {
-      winner: "Cloudflare Free ($0)",
+      winner: "Cloudflare Free",
       reason:
-        "Your bandwidth or build frequency exceeds Vercel Free limits. Pair Cloudflare's 500 GB edge tier (via OpenNext/Workers) or offload heavy SSR containers to Railway.",
-      bottlenecks,
-      suggestRailway: true,
+        "Static files are free and unmetered on Cloudflare, and commercial use is allowed.",
+      notes: vercelProblems.length
+        ? vercelProblems
+        : ["Vercel Hobby also fits this usage"],
     }
   }
 
-  // static-edge
-  if (bandwidthGb <= 500 && maxExecSec <= 30) {
+  if (dailyRequests * 30 > VERCEL_FUNCTION_CALLS) {
+    vercelProblems.push("Over Vercel's 1 million function calls a month")
+  }
+  if (maxSeconds > VERCEL_MAX_SECONDS) {
+    vercelProblems.push(`Over Vercel's ${VERCEL_MAX_SECONDS}-second limit`)
+  }
+
+  if (vercelProblems.length === 0) {
     return {
-      winner: "Cloudflare Free ($0)",
+      winner: "Vercel Hobby",
       reason:
-        "Cloudflare gives you 500 GB edge bandwidth, unlimited deployments, and 1000 req/s zone rate limits with ~30 ms cold starts.",
-      bottlenecks,
-      suggestRailway: false,
+        "Your usage fits the free plan, and Next.js works without extra setup.",
+      notes: [
+        "Vercel also limits CPU time to 4 hours a month",
+        "Cloudflare Free allows 10 ms of CPU time per request",
+      ],
+    }
+  }
+
+  if (dailyRequests > CLOUDFLARE_DAILY_REQUESTS) {
+    return {
+      winner: "A paid plan",
+      reason:
+        "This is over both free plans. Cloudflare Workers starts at $5 a month and Vercel Pro at $20 per user a month.",
+      notes: [
+        ...vercelProblems,
+        "Over Cloudflare's 100,000 requests a day",
+      ],
     }
   }
 
   return {
-    winner: "Railway (Usage-Based)",
+    winner: "Cloudflare Free, if your pages are light",
     reason:
-      "Traffic above 500 GB/mo or >30s edge execution generally signals it's time for a dedicated origin or containerized worker alongside Cloudflare caching.",
-    bottlenecks,
-    suggestRailway: true,
+      "Cloudflare allows 10 ms of CPU time per request on the free plan. If your pages need more, compare Workers at $5 a month with Vercel Pro at $20 per user a month.",
+    notes: vercelProblems,
   }
 }
 
 export function FreeTierCalculator() {
   const pathname = usePathname()
-  const [bandwidthGb, setBandwidthGb] = useState(80)
-  const [buildMinutes, setBuildMinutes] = useState(120)
-  const [maxExecSec, setMaxExecSec] = useState(10)
+  const [transferGb, setTransferGb] = useState(50)
+  const [dailyRequests, setDailyRequests] = useState(10_000)
+  const [maxSeconds, setMaxSeconds] = useState(10)
+  const [commercial, setCommercial] = useState(false)
   const [workload, setWorkload] = useState<WorkloadType>("nextjs-ssr")
   const hasMounted = useRef(false)
 
   const result = useMemo(
-    () => evaluateFreeTier(bandwidthGb, buildMinutes, maxExecSec, workload),
-    [bandwidthGb, buildMinutes, maxExecSec, workload]
+    () =>
+      evaluateFreeTier({
+        workload,
+        transferGb,
+        dailyRequests,
+        maxSeconds,
+        commercial,
+      }),
+    [workload, transferGb, dailyRequests, maxSeconds, commercial]
   )
 
   useEffect(() => {
@@ -127,10 +145,12 @@ export function FreeTierCalculator() {
       trackEvent({
         name: "calculator_interact",
         properties: {
+          calculator: "hosting-free-tier",
           workload,
-          bandwidth_gb: bandwidthGb,
-          build_minutes: buildMinutes,
-          max_exec_sec: maxExecSec,
+          transfer_gb: transferGb,
+          daily_requests: dailyRequests,
+          max_seconds: maxSeconds,
+          commercial,
           winner: result.winner,
           page: pathname || "/",
         },
@@ -138,17 +158,25 @@ export function FreeTierCalculator() {
     }, 600)
 
     return () => clearTimeout(timer)
-  }, [bandwidthGb, buildMinutes, maxExecSec, workload, result.winner, pathname])
+  }, [
+    workload,
+    transferGb,
+    dailyRequests,
+    maxSeconds,
+    commercial,
+    result.winner,
+    pathname,
+  ])
 
   return (
     <div className="not-prose my-6 rounded-xl border border-edge bg-muted/20 p-4 sm:p-5">
       <div className="mb-4 space-y-1">
         <p className="font-mono text-xs font-medium tracking-wider uppercase text-muted-foreground">
-          Interactive Fit Check · Free Tier Thresholds
+          Free plan fit check
         </p>
         <p className="text-sm text-muted-foreground">
-          Adjust your expected monthly usage to see which runtime fits before
-          hitting hard limits.
+          Enter your expected usage to see which free plan fits. Limits checked
+          December 2026.
         </p>
       </div>
 
@@ -157,6 +185,7 @@ export function FreeTierCalculator() {
           <button
             key={opt.value}
             type="button"
+            aria-pressed={workload === opt.value}
             onClick={() => setWorkload(opt.value)}
             className={cn(
               "rounded-lg border px-2.5 py-1.5 font-mono text-xs transition-colors",
@@ -171,92 +200,69 @@ export function FreeTierCalculator() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <label className="space-y-1.5">
-          <div className="flex items-center justify-between font-mono text-xs">
-            <span className="text-muted-foreground">Bandwidth</span>
-            <span className="font-medium text-foreground">
-              {bandwidthGb} GB/mo
-            </span>
-          </div>
-          <input
-            type="range"
-            min={10}
-            max={600}
-            step={10}
-            value={bandwidthGb}
-            onChange={(e) => setBandwidthGb(Number(e.target.value))}
-            className="w-full accent-foreground"
-          />
-        </label>
-
-        <label className="space-y-1.5">
-          <div className="flex items-center justify-between font-mono text-xs">
-            <span className="text-muted-foreground">Build Minutes</span>
-            <span className="font-medium text-foreground">
-              {buildMinutes} min/mo
-            </span>
-          </div>
-          <input
-            type="range"
-            min={0}
-            max={600}
-            step={15}
-            value={buildMinutes}
-            onChange={(e) => setBuildMinutes(Number(e.target.value))}
-            className="w-full accent-foreground"
-          />
-        </label>
-
-        <label className="space-y-1.5">
-          <div className="flex items-center justify-between font-mono text-xs">
-            <span className="text-muted-foreground">Max Task Time</span>
-            <span className="font-medium text-foreground">{maxExecSec}s</span>
-          </div>
-          <input
-            type="range"
-            min={1}
-            max={120}
-            step={1}
-            value={maxExecSec}
-            onChange={(e) => setMaxExecSec(Number(e.target.value))}
-            className="w-full accent-foreground"
-          />
-        </label>
+        <RangeField
+          label="Traffic"
+          display={`${transferGb} GB/mo`}
+          min={10}
+          max={600}
+          step={10}
+          value={transferGb}
+          onChange={setTransferGb}
+        />
+        <RangeField
+          label="Server requests"
+          display={`${dailyRequests.toLocaleString("en-US")}/day`}
+          min={1000}
+          max={200000}
+          step={1000}
+          value={dailyRequests}
+          onChange={setDailyRequests}
+        />
+        <RangeField
+          label="Longest request"
+          display={`${maxSeconds}s`}
+          min={1}
+          max={600}
+          step={1}
+          value={maxSeconds}
+          onChange={setMaxSeconds}
+        />
       </div>
+
+      <label className="mt-4 flex w-fit items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={commercial}
+          onChange={(e) => setCommercial(e.target.checked)}
+          className="size-4 accent-foreground"
+        />
+        This project makes money or is for a client
+      </label>
 
       <div className="mt-4 rounded-lg border border-edge bg-background p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span className="font-mono text-[11px] uppercase text-muted-foreground">
-              Recommended Fit
+              Best fit
             </span>
             <p className="text-base font-semibold tracking-tight text-foreground">
               {result.winner}
             </p>
           </div>
 
-          {result.suggestRailway && AFFILIATES.railway.url && (
-            <a
-              href={AFFILIATES.railway.url}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-              onClick={() => {
-                trackEvent({
-                  name: "affiliate_click",
-                  properties: {
-                    partner: "railway",
-                    category: AFFILIATES.railway.category,
-                    network: AFFILIATES.railway.network,
-                    placement: "free_tier_calculator",
-                    page: pathname || "/",
-                  },
-                })
-              }}
-              className="inline-flex items-center gap-1 rounded-md border border-edge bg-muted/40 px-2.5 py-1.5 font-mono text-xs font-medium text-foreground transition-colors hover:bg-accent"
-            >
-              Run container on Railway
-              <ArrowUpRightIcon className="size-3.5 text-muted-foreground" />
-            </a>
+          {result.suggestRailway && (
+            <div className="text-right">
+              <AffiliateLink
+                id="railway"
+                placement="free_tier_calculator"
+                className="inline-flex items-center gap-1 rounded-md border border-edge bg-muted/40 px-2.5 py-1.5 font-mono text-xs font-medium text-foreground transition-colors hover:bg-accent"
+              >
+                Try Railway ↗
+              </AffiliateLink>
+              <p className="mt-1 text-[11px] text-muted-foreground">
+                Referral link
+              </p>
+            </div>
           )}
         </div>
 
@@ -264,9 +270,9 @@ export function FreeTierCalculator() {
           {result.reason}
         </p>
 
-        {result.bottlenecks.length > 0 && (
+        {result.notes.length > 0 && (
           <ul className="mt-2.5 space-y-1 border-t border-edge pt-2">
-            {result.bottlenecks.map((item) => (
+            {result.notes.map((item) => (
               <li
                 key={item}
                 className="font-mono text-[11px] text-muted-foreground"
@@ -278,5 +284,37 @@ export function FreeTierCalculator() {
         )}
       </div>
     </div>
+  )
+}
+
+function RangeField({
+  label,
+  display,
+  value,
+  onChange,
+  ...range
+}: {
+  label: string
+  display: string
+  min: number
+  max: number
+  step: number
+  value: number
+  onChange: (value: number) => void
+}) {
+  return (
+    <label className="space-y-1.5">
+      <span className="flex items-center justify-between font-mono text-xs">
+        <span className="text-muted-foreground">{label}</span>
+        <span className="font-medium text-foreground">{display}</span>
+      </span>
+      <input
+        type="range"
+        {...range}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="w-full accent-foreground"
+      />
+    </label>
   )
 }

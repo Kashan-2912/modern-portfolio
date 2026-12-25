@@ -1,446 +1,384 @@
 ---
-title: "Building Autonomous AI Agents With Next.js & n8n"
-description: "Step-by-step guide to connect a Next.js UI to n8n workflows, including an e-commerce AI agent JSON template, HMAC webhook signing, and low-cost hosting."
+title: "How to Build an AI Agent With Next.js and n8n"
+description: "Connect a Next.js app to an n8n AI agent: a secured webhook, an App Router API route, a workflow JSON you can import, and how to keep running costs low."
 image: /blogs/building-autonomous-ai-agents-nextjs-n8n.jpg
 imageAlt: "Minimalist ceramic architecture blocks and copper data cable illustrating Next.js connected to n8n autonomous AI agent workflows"
 category: AI engineering
 createdAt: 2026-09-12
-updatedAt: 2026-12-21
-new: true
+updatedAt: 2026-12-25
 ---
 
-## Overview
+<Callout title="At a Glance">
 
-An autonomous AI agent consists of three moving parts:
+Your Next.js app sends the user's request to an **n8n webhook**. n8n decides what to do, runs the action, and sends a reply back.
 
-1. **Front‑end** – a Next.js app that gathers user intent and displays results.  
-2. **Orchestrator** – n8n workflows that decide which model to call, how to chain calls, and when to store data.  
-3. **Execution environment** – Vercel (or any Node host) for the UI, n8n Cloud (or self‑hosted) for the workflows.
+- Call n8n from a **server route**, never from the browser, so your secret stays private.
+- Protect the webhook with **Header Auth**, which is built into n8n.
+- Use fixed rules for simple requests, and the **AI Agent node** when the model needs to choose between tools.
 
-The guide builds a simple “Task‑assistant” that can:
+</Callout>
 
-* Receive a natural‑language request (e.g., “Schedule a meeting with John tomorrow at 3 pm”).  
-* Choose the appropriate OpenAI function call (calendar, email, reminder).  
-* Trigger the chosen action via n8n.  
-* Return a confirmation to the user.
+*Updated December 25, 2026. An earlier version described a signature setting that the n8n Webhook node does not have, and it used node names that do not exist. The steps below follow the [n8n Webhook docs](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook).*
 
-All code is TypeScript, and the n8n side uses low-code nodes only.
+## How does Next.js work with n8n?
 
-<EditorialResourceBox
-  variant="tldr"
-  title="TL;DR: Production Stack for Self-Hosted AI Agent Workflows"
-  subtitle="Pair Next.js API routes with self-hosted n8n containers to avoid per-execution cloud automation bills."
->
-  <EditorialResourceItem
-    id="railway"
-    placement="tldr_top"
-    title="Railway Container Hosting"
-    tag="Self-Host n8n"
-    note="Run Dockerized n8n + PostgreSQL with pay-per-usage CPU/RAM instead of per-task SaaS pricing."
-    ctaLabel="Deploy on Railway"
-  />
-  <EditorialResourceItem
-    id="udemy"
-    placement="tldr_top"
-    title="Udemy: AI Agents, n8n & TypeScript Courses"
-    tag="Hands-On Labs"
-    note="Step-by-step courses on LLM tool calling, webhook security, and workflow automation."
-    ctaLabel="Browse courses"
-  />
-</EditorialResourceBox>
+```text
+Browser -> Next.js API route -> n8n webhook -> AI model or action
+Browser <- Next.js API route <- n8n reply
+```
 
----
+Next.js handles the page, the login, and input checks. n8n handles the AI call and the connections to email, calendars, or your store. You can then change the workflow without deploying your website again.
 
 ## How Do I Run an AI Workflow for a Next.js Service Without Expensive API Bills?
 
-Self-host n8n in a flat-rate Docker container on Railway or a small VPS instead of paying per-execution SaaS automation fees, and route routine classification steps to low-cost mini models before escalating hard prompts to frontier LLMs. Pair that with response caching, strict max-token caps, and schema validation in your Next.js API route to prevent runaway retry loops.
+Use fixed rules for predictable requests, a small model for simple decisions, and a large model only when it is needed. Limit how long replies can be, cache repeated answers, and set a rate limit so one user cannot run up your bill. If you run many workflows, hosting n8n yourself can cost less than a plan that limits executions.
 
 ## How Can I Automate Repetitive Tasks in a Next.js Service With an AI Agent?
 
-Send user requests or scheduled triggers from a Next.js API route to an HMAC-signed n8n webhook, where an LLM tool-calling node picks the exact downstream action such as sending emails, updating CRM records, or creating calendar events. Keeping orchestration inside n8n isolates retries, rate limits, and third-party OAuth tokens from your Next.js frontend so your app stays fast and serverless-safe.
+Send the task from a Next.js server route to a protected n8n webhook. In n8n, the AI Agent node can pick the right tool, such as sending an email, updating a customer record, or adding a calendar event. Ask for approval before anything that is hard to undo, such as a refund or a message to a customer.
 
 ---
 
-## Directory layout
+## Step 1: Create the webhook in n8n
 
-```
-/my-agent/
-│
-├─ /pages/
-│   ├─ index.tsx                # UI entry point
-│   └─ api/
-│       └─ agent.ts             # Proxy to n8n webhook
-│
-├─ /components/
-│   └─ ChatBox.tsx              # Minimal chat UI
-│
-├─ /lib/
-│   └─ n8nClient.ts             # Helper for signed webhook calls
-│
-└─ next.config.js               # Vercel config (optional)
+1. Add a **Webhook** node and set the method to `POST`.
+2. Set the path to `store-agent`.
+3. Set **Authentication** to **Header Auth** and create a credential. Use `x-agent-key` as the name and a long random string as the value.
+4. Set **Respond** to **Using 'Respond to Webhook' Node**.
+
+n8n gives you a test URL and a production URL. The production URL works only after you publish the workflow. Older versions call this **Activate**.
+
+## Step 2: Add the secret to Next.js
+
+```bash
+# .env.local
+N8N_WEBHOOK_URL=https://your-n8n-address.com/webhook/store-agent
+N8N_WEBHOOK_KEY=the-same-long-random-string
 ```
 
----
+Do not start these names with `NEXT_PUBLIC_`. That would send the secret to every visitor.
 
-## 1. Create the n8n workflow
-
-### 1.1 Webhook trigger
-
-1. Add a **Webhook** node.  
-   * Method: `POST`  
-   * Path: `/webhook/agent`  
-   * Enable **Response** → *Return data* (so Next.js can read the result).
-
-### 1.2 Parse user request
-
-Add a **Function** node called **ParseIntent**:
-
-```js
-// Input: { text: string }
-const { text } = items[0].json;
-
-// Simple regex‑based intent detection (replace with LLM if needed)
-let intent = 'unknown';
-if (/schedule|meeting/i.test(text)) intent = 'calendar';
-if (/email|send/i.test(text)) intent = 'email';
-if (/remind|reminder/i.test(text)) intent = 'reminder';
-
-return [{ json: { intent, original: text } }];
-```
-
-### 1.3 Branch by intent
-
-Add an **IF** node that checks `{{ $json.intent }} === 'calendar'`, `=== 'email'`, `=== 'reminder'`. Connect each branch to the appropriate action node.
-
-### 1.4 Calendar action (example)
-
-* **HTTP Request** – call Google Calendar API (or any internal endpoint).  
-* **Set** node – format the response: `{ status: 'scheduled', details: … }`.
-
-### 1.5 Email action
-
-* **SMTP** node – send an email.  
-* **Set** node – `{ status: 'sent', to: … }`.
-
-### 1.6 Reminder action
-
-* **Delay** node – wait for the requested time.  
-* **Set** node – `{ status: 'reminded', at: … }`.
-
-### 1.7 Return to caller
-
-All branches converge on a final **Respond** node:
-
-```json
-{
-  "status": "ok",
-  "result": {{$json}}
-}
-```
-
-Publish the workflow and copy the **Webhook URL**. It will look like:
-
-```
-https://your-n8n-instance.com/webhook/agent
-```
-
----
-
-## 2. Secure the webhook
-
-n8n supports **Signature Authentication**. Generate a secret (e.g., `AGENT_WEBHOOK_SECRET`) and store it in Vercel environment variables.
-
-In the **Webhook** node:
-
-* Enable **Authentication** → **Signature**.  
-* Set **Signature Header** to `x-n8n-signature`.  
-* Choose **HMAC SHA256** and paste the secret.
-
-Now the webhook will reject any request that does not provide a matching HMAC.
-
----
-
-## 3. Front‑end – Next.js UI
-
-### 3.1 `pages/index.tsx`
-
-```tsx
-import { useState } from 'react';
-import ChatBox from '../components/ChatBox';
-
-export default function Home() {
-  const [messages, setMessages] = useState<
-    { role: 'user' | 'assistant'; text: string }[]
-  >([]);
-
-  const handleSubmit = async (input: string) => {
-    // Optimistic UI
-    setMessages((prev) => [...prev, { role: 'user', text: input }]);
-
-    const res = await fetch('/api/agent', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: input }),
-    });
-
-    const data = await res.json();
-    setMessages((prev) => [
-      ...prev,
-      { role: 'assistant', text: data.result?.status ?? 'unknown' },
-    ]);
-  };
-
-  return (
-    <main style={{ maxWidth: '600px', margin: 'auto', padding: '2rem' }}>
-      <h1>Task Assistant</h1>
-      <ChatBox messages={messages} onSubmit={handleSubmit} />
-    </main>
-  );
-}
-```
-
-### 3.2 `components/ChatBox.tsx`
-
-```tsx
-import { useState, FormEvent } from 'react';
-
-type Props = {
-  messages: { role: 'user' | 'assistant'; text: string }[];
-  onSubmit: (input: string) => Promise<void>;
-};
-
-export default function ChatBox({ messages, onSubmit }: Props) {
-  const [input, setInput] = useState('');
-
-  const handle = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!input.trim()) return;
-    await onSubmit(input);
-    setInput('');
-  };
-
-  return (
-    <div>
-      <div style={{ minHeight: '300px', marginBottom: '1rem' }}>
-        {messages.map((msg, i) => (
-          <div key={i} style={{ textAlign: msg.role === 'user' ? 'right' : 'left' }}>
-            <p>{msg.text}</p>
-          </div>
-        ))}
-      </div>
-
-      <form onSubmit={handle}>
-        <input
-          type="text"
-          placeholder="Ask me to schedule, email, or remind"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          style={{ width: '80%' }}
-        />
-        <button type="submit" style={{ width: '18%' }}>
-          Send
-        </button>
-      </form>
-    </div>
-  );
-}
-```
-
-### 3.3 API proxy – `pages/api/agent.ts`
+## Step 3: Create the API route
 
 ```ts
-import type { NextApiRequest, NextApiResponse } from 'next';
-import { signWebhook } from '../../lib/n8nClient';
+// app/api/agent/route.ts
+export async function POST(request: Request) {
+  // Check the user's session here before you call the workflow.
+  const body = await request.json().catch(() => null)
+  const text = typeof body?.text === "string" ? body.text.trim() : ""
 
-const WEBHOOK_URL = process.env.N8N_WEBHOOK_URL!;
-const WEBHOOK_SECRET = process.env.N8N_WEBHOOK_SECRET!;
-
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', ['POST']);
-    return res.status(405).end('Method Not Allowed');
+  if (!text || text.length > 1000) {
+    return Response.json(
+      { error: "Send between 1 and 1,000 characters." },
+      { status: 400 }
+    )
   }
-
-  // Forward the payload to n8n
-  const payload = req.body;
-  const signature = signWebhook(JSON.stringify(payload), WEBHOOK_SECRET);
 
   try {
-    const n8nRes = await fetch(WEBHOOK_URL, {
-      method: 'POST',
+    const response = await fetch(process.env.N8N_WEBHOOK_URL!, {
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
-        'x-n8n-signature': signature,
+        "Content-Type": "application/json",
+        "x-agent-key": process.env.N8N_WEBHOOK_KEY!,
       },
-      body: JSON.stringify(payload),
-    });
+      body: JSON.stringify({ text, orderId: body.orderId ?? null }),
+      signal: AbortSignal.timeout(25_000),
+    })
 
-    const data = await n8nRes.json();
-    return res.status(200).json(data);
-  } catch (err) {
-    console.error('n8n call failed', err);
-    return res.status(502).json({ error: 'Workflow execution failed' });
+    if (!response.ok) throw new Error(`n8n returned ${response.status}`)
+
+    return Response.json(await response.json())
+  } catch (error) {
+    console.error("Workflow failed", error)
+    return Response.json(
+      { error: "Something went wrong. Please try again." },
+      { status: 502 }
+    )
   }
 }
 ```
 
-### 3.4 HMAC helper – `lib/n8nClient.ts`
+## Step 4: Add a simple form
 
-```ts
-import crypto from 'crypto';
+```tsx
+// app/agent-form.tsx
+"use client"
 
-export function signWebhook(body: string, secret: string): string {
-  return crypto.createHmac('sha256', secret).update(body).digest('hex');
+import { useState } from "react"
+
+export function AgentForm() {
+  const [reply, setReply] = useState("")
+  const [pending, setPending] = useState(false)
+
+  async function send(formData: FormData) {
+    setPending(true)
+    try {
+      const response = await fetch("/api/agent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: formData.get("text") }),
+      })
+      const data = await response.json()
+      setReply(data.reply ?? data.error)
+    } catch {
+      setReply("Could not connect. Please try again.")
+    } finally {
+      setPending(false)
+    }
+  }
+
+  return (
+    <form action={send}>
+      <label htmlFor="text">How can we help?</label>
+      <textarea id="text" name="text" maxLength={1000} required />
+      <button disabled={pending}>{pending ? "Sending" : "Send"}</button>
+      <p aria-live="polite">{reply}</p>
+    </form>
+  )
 }
 ```
 
 ---
 
-## 4. Environment variables
+## E-commerce AI agent workflow JSON
 
-Add these to Vercel (or your `.env.local` for local dev):
+Copy this into n8n to start with a store support workflow. It sorts each request, answers order questions, and sends everything else to a person. After you import it, select your Header Auth credential in the Webhook node and publish the workflow.
 
-```
-N8N_WEBHOOK_URL=https://your-n8n-instance.com/webhook/agent
-N8N_WEBHOOK_SECRET=super-secret-123
-```
-
----
-
-## 5. Deployment checklist
-
-| Step | Action | Typical failure |
-|------|--------|-----------------|
-| 1 | Push repo to GitHub | CI pipeline misconfiguration |
-| 2 | Connect repo to Vercel | Missing env vars cause 502 on first request |
-| 3 | Deploy n8n workflow | Wrong webhook path → 404 |
-| 4 | Test end‑to‑end | Signature mismatch → 401 from n8n |
-| 5 | Enable Vercel Edge Functions (optional) | Edge runtime does not support `crypto` without polyfill |
-
-**Tip:** Enable Vercel’s **Preview Deployments** for each PR. The preview URL can be used as a temporary webhook target while you iterate on the workflow.
-
-### Self-hosting n8n to avoid high per-execution API bills
-
-If your Next.js service triggers thousands of multi-step agent runs per month, per-task SaaS automation pricing scales quickly. Self-hosting n8n with PostgreSQL on a container platform like Railway (linked in the TL;DR box above) lets you pay strictly for container CPU/RAM while keeping webhook latency low and pairing small, fast models (or prompt caching) for classification steps.
-
----
-
-## 5.5 E-commerce AI Agent Workflow JSON Example
-
-You can import this minimal n8n workflow JSON to handle e-commerce support intents (`order_status` vs. `refund_triage`) sent from the `/api/agent` Next.js route above:
+This file was tested in n8n 2.50.20 with order, refund, and general questions, and with a missing and a wrong key.
 
 ```json
 {
-  "name": "Next.js E-commerce AI Agent",
+  "name": "Store support agent",
   "nodes": [
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "ecommerce-agent",
+        "path": "store-agent",
+        "authentication": "headerAuth",
         "responseMode": "responseNode",
         "options": {}
       },
       "name": "Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [240, 300]
+      "webhookId": "store-agent",
+      "position": [
+        240,
+        300
+      ]
     },
     {
       "parameters": {
-        "jsCode": "const body = $input.first().json.body ?? $input.first().json;\nconst text = String(body.text || '').toLowerCase();\nlet intent = 'general';\nif (/order|track|shipping|where is/.test(text)) intent = 'order_status';\nif (/refund|return|damaged|cancel/.test(text)) intent = 'refund_triage';\nreturn [{ json: { intent, orderId: body.orderId ?? null, text } }];"
+        "jsCode": "const body = $input.first().json.body ?? {};\nconst text = String(body.text ?? '').toLowerCase();\nlet intent = 'general';\nif (/order|track|shipping|where is/.test(text)) intent = 'order_status';\nif (/refund|return|damaged|cancel/.test(text)) intent = 'refund';\nreturn [{ json: { intent, orderId: body.orderId ?? null } }];"
       },
-      "name": "Classify Intent",
+      "name": "Classify request",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [480, 300]
+      "position": [
+        480,
+        300
+      ]
     },
     {
       "parameters": {
         "conditions": {
           "string": [
-            { "value1": "={{ $json.intent }}", "value2": "order_status" }
+            {
+              "value1": "={{ $json.intent }}",
+              "value2": "order_status"
+            }
           ]
         }
       },
-      "name": "Route Order Lookup",
+      "name": "Is it an order question?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 1,
-      "position": [720, 300]
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Replace this with a lookup in your store.\nconst { orderId } = $input.first().json;\nconst reply = orderId\n  ? `Checking order ${orderId}.`\n  : 'Please send your order number.';\nreturn [{ json: { reply } }];"
+      },
+      "name": "Order reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { reply: 'A person will get back to you soon.' } }];"
+      },
+      "name": "Send to a person",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        400
+      ]
     },
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { status: 'ok', intent: $json.intent, orderId: $json.orderId } }}"
+        "responseBody": "={{ JSON.stringify({ reply: $json.reply }) }}"
       },
-      "name": "Respond to Next.js",
+      "name": "Respond",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1,
-      "position": [980, 300]
+      "position": [
+        1200,
+        300
+      ]
     }
   ],
   "connections": {
-    "Webhook": { "main": [[{ "node": "Classify Intent", "type": "main", "index": 0 }]] },
-    "Classify Intent": { "main": [[{ "node": "Route Order Lookup", "type": "main", "index": 0 }]] },
-    "Route Order Lookup": {
+    "Webhook": {
       "main": [
-        [{ "node": "Respond to Next.js", "type": "main", "index": 0 }],
-        [{ "node": "Respond to Next.js", "type": "main", "index": 0 }]
+        [
+          {
+            "node": "Classify request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify request": {
+      "main": [
+        [
+          {
+            "node": "Is it an order question?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it an order question?": {
+      "main": [
+        [
+          {
+            "node": "Order reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send to a person",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Order reply": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to a person": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   }
 }
 ```
 
-Swap the `Classify Intent` Code node for an LLM node (and connect your store API or Postgres order table between the `IF` branch and `Respond to Next.js`) once you verify the signed webhook round-trip.
+This version uses keyword rules, so it costs nothing per request. Get it working first, then add AI.
+
+### How to add an AI model
+
+Replace **Classify request** with an **AI Agent** node and connect a chat model to it. Then add tools, such as an order lookup. Write a clear description for each tool, because the model uses it to decide when to call that tool.
+
+Give each tool only the access it needs. A tool that reads orders should not be able to change them.
 
 ---
 
-## 6. Extending the agent
+## Should you host n8n yourself?
 
-| Feature | Where to add | Example |
-|---------|--------------|---------|
-| LLM intent extraction | Replace `ParseIntent` Function node with an **OpenAI** node. | Prompt: “Classify the following request into calendar, email, or reminder.” |
-| Persistent memory | Add a **Postgres** node before the **IF** to store `{{ $json.original }}` and retrieve prior context. | Use `SELECT … FROM conversations WHERE user_id = …` |
-| Multi‑step plans | Chain multiple **HTTP Request** nodes under the same intent branch. | For “Book a flight and send confirmation”, call flight API then email node. |
-| Rate limiting | Insert a **Throttle** node after the webhook. | Max 5 calls per minute per user. |
+n8n Cloud is easier because updates and backups are done for you. Hosting it yourself gives you more control and no limit on workflow runs, but you have to keep it updated and secure.
 
----
+n8n needs to stay running, so Vercel and Cloudflare's free plans do not fit it. I explain why in [Vercel vs Cloudflare free tiers](/blog/vercel-vs-cloudflare-free-tier-comparison).
 
-## 7. Common pitfalls and how to address them
+<EditorialResourceBox
+  title="Host or learn n8n"
+  subtitle="Only needed if you want to run it yourself or learn step by step."
+>
+  <EditorialResourceItem
+    id="railway"
+    placement="article_body"
+    title="Railway"
+    tag="Hosting"
+    note="Runs n8n and Postgres in containers. You pay for what you use."
+    ctaLabel="Try Railway"
+  />
+  <EditorialResourceItem
+    id="udemy"
+    placement="article_body"
+    title="Udemy: n8n and AI agent courses"
+    tag="Courses"
+    note="Video courses on workflows, webhooks, and AI tools."
+    ctaLabel="Browse courses"
+  />
+</EditorialResourceBox>
 
-1. **Signature mismatch** – Ensure the same secret is used in both n8n webhook config and the `signWebhook` helper. A stray newline in the secret string will break the HMAC.
-2. **CORS errors** – The API route runs on the same domain as the UI, so CORS is not an issue. If you expose the webhook directly to the browser, add CORS headers in the n8n **Webhook** node.
-3. **Timeouts** – n8n default execution timeout is 30 seconds. Long‑running actions (e.g., large file uploads) need the **Execute Workflow** node with increased timeout or a background queue.
-4. **Missing environment variables on local dev** – Vercel CLI (`vercel dev`) reads `.env.local`. Verify the variables are present before running `npm run dev`.
+## Common problems
 
----
+| Problem | Likely cause | Fix |
+| :--- | :--- | :--- |
+| **403 from n8n** | The header name or value is different | Check the credential and your environment variable |
+| **404 from n8n** | The workflow is not published, or the path does not match | Publish it, then copy the production URL from the Webhook node |
+| **The request times out** | The workflow waits for something slow | Reply first, then finish the slow work |
+| **It works locally only** | The variables are missing in production | Add them to your host and deploy again |
+| **The AI picks the wrong tool** | The tool descriptions are vague | Say when to use each tool and when not to |
 
-## 8. Recap
+## Do you need a signed webhook?
 
-* Set up an n8n workflow that receives a webhook, decides on an intent, runs the appropriate low‑code node, and returns a JSON payload.  
-* Secure the webhook with HMAC and store the secret in Vercel.  
-* Build a minimal Next.js UI that posts user text to an internal API route, which forwards the request to n8n and returns the result.  
-* Deploy both sides, test the end‑to‑end flow, and iterate with additional LLM calls or persistence as needed.
+Header Auth is enough when only your own server calls the webhook over HTTPS. A signature adds proof that the message was not changed. n8n has no built-in setting to check an HMAC signature, so you would turn on **Raw Body** in the Webhook node and compare the signature in a Code node.
 
-The pattern scales: you can add more intents, replace the regex parser with a sophisticated model, or move the workflow to a self‑hosted n8n instance for tighter control. The core idea (using Next.js as a thin front‑end and n8n as the orchestrator) keeps the codebase small while giving you the flexibility of a full workflow engine.
-
-If you are also building paid scraping or MCP tools to feed your agents, see [How Much Can Developers Earn from Apify Actors?](/blog/how-much-can-developers-earn-from-apify-actors).
+If you want to sell the tools you build for agents, read [how much developers earn from Apify Actors](/blog/how-much-can-developers-earn-from-apify-actors).
 
 ---
 
 ## Frequently Asked Questions
 
 ### How do I run an AI workflow for a Next.js service without expensive API bills?
-Route simple intent classification and extraction to smaller, cheaper models (or deterministic regex/code nodes like the `Classify Intent` step above), enable prompt caching for repeated system instructions, and self-host n8n on a usage-based container rather than paying per-execution SaaS markups.
+
+Use rules or a small model for simple steps, limit reply length, cache repeated answers, and set a rate limit. Save large models for requests that need them.
 
 ### How can I automate repetitive tasks in a Next.js service with an AI agent?
-Expose a signed Next.js API route (`/api/agent`) that forwards structured user requests over HTTPS with an HMAC signature (`x-n8n-signature`) to an n8n Webhook node, branch by intent with an `IF` or AI Agent node, and return the JSON result via `Respond to Webhook`.
+
+Send the task from a Next.js server route to a protected n8n webhook. The workflow runs the action and returns the result to your app.
 
 ### Should I use the n8n AI Agent node or separate webhook branches?
-Use explicit `IF` or Switch branches when you have predictable business workflows (order status, email, calendar) because they are faster, cheaper, and deterministic. Reserve the n8n AI Agent node with tool calling for open-ended queries where the model must choose dynamically across multiple APIs.
+
+Use branches when the steps are always the same. Use the AI Agent node when the model needs to choose between several tools.
+
+### Can I call an n8n webhook directly from the browser?
+
+You can, but you should not. Anyone could see the address and the key. Call it from a server route.
 
 <NewsletterCallout
-  context="Subscribe to The Art of Visibility for practical AI agent architectures, automation workflows, and AEO growth notes."
-  serviceNote="Need help wiring Next.js applications to production n8n or LLM agent pipelines?"
+  context="I write about AI agents, automation, and search visibility in The Art of Visibility."
+  serviceNote="Need help connecting a Next.js app to n8n or an AI agent?"
   serviceSlug="nextjs-n8n-agents"
 />

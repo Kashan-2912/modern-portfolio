@@ -4,6 +4,7 @@ import Link from "next/link"
 import type { CollectionPage, WithContext } from "schema-dts"
 
 import { SITE_INFO } from "@/config/site"
+import { pageAlternates, socialMetadata } from "@/lib/social-metadata"
 
 import { calculateEditorCosts } from "./ai-podcast-video-editor-cost-calculator/pricing"
 import { quote } from "./newsletter-cost-calculator/pricing"
@@ -13,9 +14,14 @@ const TOOLS_DESCRIPTION =
   "Free interactive cost calculators for developers and creators. Compare 2027 residential proxy rates, AI video/podcast editors, and newsletter bills with zero signup."
 
 export const metadata: Metadata = {
-  title: "Free Developer & Creator Cost Calculators (2027)",
+  title: { absolute: "Free Developer & Creator Cost Calculators (2027)" },
   description: TOOLS_DESCRIPTION,
-  alternates: { canonical: "/tools" },
+  alternates: pageAlternates("/tools"),
+  ...socialMetadata({
+    title: "Free Developer & Creator Cost Calculators (2027)",
+    description: TOOLS_DESCRIPTION,
+    path: "/tools",
+  }),
 }
 
 interface ToolPreviewRow {
@@ -59,9 +65,9 @@ function getToolCollectionJsonLd(
 
 export default function Tools() {
   const { rows: newsletterRows } = quote(10000, 4, 0)
-  const proxyEstimate = calculateProxyCosts(100, 0, "monthly")
+  const proxyEstimate = calculateProxyCosts(100, 0)
   const proxyPreview = proxyEstimate.rows.filter(
-    (r) => r.id === "decodo" || r.id === "oxylabs" || r.id === "brightdata"
+    (r) => r.id === "smartproxy" || r.id === "oxylabs" || r.id === "brightdata"
   )
   const editorEstimate = calculateEditorCosts(10, 1, true)
   const editorPreview = editorEstimate.rows.filter(
@@ -75,7 +81,7 @@ export default function Tools() {
       title: "AI podcast & video editor cost calculator (2027)",
       description:
         "Compare Async (Podcastle), Descript, Riverside, CapCut Pro, and VEED by monthly hours, team seats, and billing cycle.",
-      caption: "10 hrs/mo · 1 seat · annual billing",
+      caption: "10 hrs/mo · 1 seat · 1080p · yearly billing",
       rows: editorPreview.map((row, idx) => ({
         label: row.name,
         value: row.monthlyRate,
@@ -89,7 +95,7 @@ export default function Tools() {
       title: "Residential proxy cost calculator (2027)",
       description:
         "Estimate monthly proxy bandwidth from page counts or raw GB, add retry overhead, and compare five providers.",
-      caption: "100 GB · monthly tiers · 2027 rates",
+      caption: "100 GB · published prices, December 2026",
       rows: proxyPreview.map((row, idx) => ({
         label: row.name,
         value: row.totalCost,
