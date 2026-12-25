@@ -41,7 +41,7 @@ export function AffiliateLink({
     )
   }
 
-  return (
+  const link = (
     <a
       href={entry.url}
       target="_blank"
@@ -52,7 +52,7 @@ export function AffiliateLink({
       }
       className={
         glow
-          ? "cta-glow-pill not-prose my-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
+          ? "cta-glow-pill focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
           : className
       }
       onClick={() => {
@@ -83,5 +83,12 @@ export function AffiliateLink({
         (children ?? entry.name)
       )}
     </a>
+  )
+
+  // Buttons sit on their own centered row; plain links stay inline in the text.
+  return glow ? (
+    <span className="not-prose flex justify-center py-2">{link}</span>
+  ) : (
+    link
   )
 }
