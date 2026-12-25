@@ -3,22 +3,21 @@
 import { useRouter } from "next/navigation"
 import { useHotkeys } from "react-hotkeys-hook"
 
-import type { Doc } from "@/features/doc/types/document"
-
 export function PostKeyboardShortcuts({
   basePath,
   previous,
   next,
 }: {
   basePath: string
-  previous: Doc | null
-  next: Doc | null
+  /** Slug of the neighbouring post. */
+  previous: string | null
+  next: string | null
 }) {
   const router = useRouter()
 
-  const navigate = (post: Doc | null) => {
-    if (post) {
-      router.push(`${basePath}/${post.slug}`)
+  const navigate = (slug: string | null) => {
+    if (slug) {
+      router.push(`${basePath}/${slug}`)
     }
   }
 

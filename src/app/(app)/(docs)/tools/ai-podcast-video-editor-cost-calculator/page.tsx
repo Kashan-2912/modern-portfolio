@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { SITE_INFO } from "@/config/site"
+import { pageAlternates, socialMetadata } from "@/lib/social-metadata"
 
 import { EditorCostCalculator } from "./calculator"
 
@@ -13,13 +14,8 @@ const path = "/tools/ai-podcast-video-editor-cost-calculator"
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: path },
-  openGraph: {
-    title,
-    description,
-    url: path,
-    images: ["/blogs/best-descript-alternatives.jpg"],
-  },
+  alternates: pageAlternates(path),
+  ...socialMetadata({ title, description, path, image: "/blogs/best-descript-alternatives.jpg" }),
 }
 
 export default function Page() {
@@ -77,18 +73,19 @@ export default function Page() {
           Comparing Async (Podcastle), Descript, and Riverside
         </h3>
         <p>
-          For solo creators and small podcast teams recording 5 to 20 hours per
-          month, Async (formerly Podcastle) typically undercuts Descript Creator
-          and Riverside Pro while bundling chat-based AI editing and a 4K
-          remote studio. Read our full{" "}
+          The cheapest tool depends on your export quality, hours, and team size.
+          On yearly billing, one person recording about 10 hours a month pays
+          about $10 for VEED Creator, $16 for Descript Hobbyist, $24 for Async
+          Pro, and $24 for Riverside Pro. Only the last two include 4K at that
+          price. Read the full{" "}
           <Link href="/blog/best-descript-alternatives">
             Best Descript Alternatives (2027)
           </Link>{" "}
-          guide and our{" "}
+          guide and the{" "}
           <Link href="/blog/best-riverside-alternatives">
             Best Riverside Alternatives &amp; Podcastle vs Descript (2027)
           </Link>{" "}
-          comparison for feature-by-feature reviews.
+          comparison for features and limits.
         </p>
 
         <h3 className="font-semibold">

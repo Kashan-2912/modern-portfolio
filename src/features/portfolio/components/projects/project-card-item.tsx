@@ -28,7 +28,8 @@ export function ProjectCardItem({ project }: { project: Project }) {
             alt={project.title}
             width={1200}
             height={630}
-            quality={85}
+            quality={75}
+            sizes="(min-width: 768px) 368px, (min-width: 640px) 50vw, 100vw"
           />
 
           <div className="pointer-events-none absolute inset-0 rounded-xl" />
@@ -55,7 +56,16 @@ export function ProjectCardItem({ project }: { project: Project }) {
         {/* Title + Icons */}
         <div className="flex items-start justify-between gap-2">
           <h3 className="text-lg leading-snug font-medium text-balance">
-            {project.title}
+            {project.slug ? (
+              <Link
+                href={`/projects/${project.slug}`}
+                className="underline-offset-4 hover:underline"
+              >
+                {project.title}
+              </Link>
+            ) : (
+              project.title
+            )}
           </h3>
           <div className="flex shrink-0 items-center gap-1.5">
             {project.link && (
@@ -64,6 +74,7 @@ export function ProjectCardItem({ project }: { project: Project }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Visit Site"
+                aria-label={`Visit ${project.title}`}
                 className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
                 <GlobeIcon className="size-4" />
@@ -75,6 +86,7 @@ export function ProjectCardItem({ project }: { project: Project }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="View on GitHub"
+                aria-label={`${project.title} on GitHub`}
                 className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
                 <GithubIcon className="size-4" />
@@ -142,6 +154,7 @@ export function ProjectCardItem({ project }: { project: Project }) {
               className="inline-flex items-center gap-1 text-xs font-semibold tracking-wider uppercase text-muted-foreground transition-colors hover:text-foreground"
             >
               View Details
+              <span className="sr-only"> about {project.title}</span>
               <ArrowUpRightIcon className="size-3.5" />
             </Link>
           ) : project.link ? (

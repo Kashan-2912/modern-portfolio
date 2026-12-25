@@ -1,241 +1,173 @@
 ---
-title: "Vercel vs Cloudflare Free Tier Comparison"
-description: "Side-by-side comparison of Vercel and Cloudflare free plans: bandwidth limits, Worker memory caps, latency benchmarks, and an interactive calculator."
+title: "Vercel vs Cloudflare Free Tier Comparison (2027 Limits)"
+description: "Vercel vs Cloudflare free tier limits: 100 GB vs unmetered static traffic, 1M function calls a month vs 100,000 requests a day, and who allows commercial use."
 image: /blogs/vercel-vs-cloudflare-free-tier-comparison.jpg
 imageAlt: "Matte black pyramid and matte orange cloud sculpture each tagged with a $0 paper label on warm cream paper"
-imageCaption: "Both platforms start at $0, but edge bandwidth, build minutes, and Worker memory caps diverge quickly under real traffic."
+imageCaption: "Both plans cost $0. Commercial use, traffic, and CPU limits are where they differ."
 category: Web development
 createdAt: 2026-09-12
-updatedAt: 2026-12-21
-new: true
+updatedAt: 2026-12-25
 ---
 
-## Overview
+<Callout title="At a Glance">
 
-Both Vercel and Cloudflare offer generous free tiers that let developers ship static sites, serverless functions, and edge‑cached assets without spending a cent. The choice often comes down to three questions:
+**Choose Vercel's free tier for a personal Next.js app.** It needs almost no setup, and it includes 100 GB of traffic and 1 million function calls a month.
 
-1. **What are the hard limits?**  
-2. **How does raw performance compare under load?**  
-3. **Which feature set aligns with a typical Next.js or Cloudflare Worker workflow?**
+**Choose Cloudflare's free tier for static sites, heavy traffic, or anything commercial.** Static files are free and unmetered, and Workers include 100,000 requests a day.
 
-Below is a data-driven breakdown that uses publicly available metrics, a small benchmark suite, and a few real-world code samples.
+The rule most people miss: Vercel's free Hobby plan is for personal, non-commercial use only.
 
-<EditorialResourceBox
-  variant="tldr"
-  title="TL;DR: Pick Hosting by Bottleneck (or Move Stateful Workers)"
-  subtitle="Choose Vercel for full Next.js SSR, Cloudflare for 500 GB+ bandwidth, or Railway when serverless timeouts block you."
->
-  <EditorialResourceItem
-    id="railway"
-    placement="tldr_top"
-    title="Railway (For Always-On Workers & WebSockets)"
-    tag="No 60s Timeout"
-    note="When scrapers, n8n, or long-running AI agents exceed 30s-60s serverless caps, run stateful containers here."
-    ctaLabel="Try Railway"
-  />
-  <EditorialResourceItem
-    title="Next.js App Router SEO Checklist"
-    tag="Internal Guide"
-    note="Pair Vercel or Cloudflare hosting with clean canonicals, metadata, sitemaps, and robots hygiene."
-    href="/blog/nextjs-app-router-seo-metadata-sitemap-robots"
-    ctaLabel="Read checklist"
-  />
-</EditorialResourceBox>
+</Callout>
 
-## How Much Traffic Can Vercel Free Tier Handle?
+*Updated December 25, 2026. I replaced older limits and removed benchmark results that I could not verify. The limits below come from the [Vercel](https://vercel.com/docs/plans/hobby) and [Cloudflare](https://developers.cloudflare.com/workers/platform/limits/) docs.*
 
-Vercel's free Hobby tier includes 100 GB of fast data transfer (125 GB on older legacy limits) and 1 million edge requests per month, which typically supports 50,000 to 150,000 monthly visits on an optimized Next.js site with compressed assets. Heavy media files, unoptimized images, or sustained API spikes above 100 requests per second hit quotas much sooner than Cloudflare's free edge tier.
+## Vercel vs Cloudflare free tier limits
 
-## Table of limits
-
-| Feature | Vercel Free | Cloudflare Free |
-|---------|------------|-----------------|
-| Deployments per month | 100 | Unlimited (subject to 1000 requests per minute on Workers) |
-| Serverless execution time | 60 s per invocation | 30 s per Worker request |
-| Max memory per function | 1024 MB | 128 MB |
-| Build minutes | 450 min | 0 (no build step for Workers) |
-| Bandwidth (edge) | 125 GB | 500 GB |
-| Concurrent builds | 1 | N/A |
-| Custom domains | 1 (with verification) | Unlimited |
-| SSL/TLS | Automatic | Automatic |
-| Edge cache TTL default | 0 s (configurable) | 0 s (configurable) |
-| Rate limiting (API) | 100 req/s per project | 1000 req/s per zone |
-
-The numbers are taken from each provider’s public documentation and verified against a fresh account created on 2026‑09‑01.
+| Limit | Vercel Hobby (free) | Cloudflare Workers (free) |
+| :--- | :--- | :--- |
+| **Commercial use** | Not allowed | Allowed |
+| **Static traffic** | 100 GB a month | Free and unmetered |
+| **Requests** | 1 million CDN requests a month | Static files are unlimited |
+| **Function calls** | 1 million a month | 100,000 a day |
+| **CPU time** | 4 hours a month | 10 ms per request |
+| **Longest request** | 300 seconds | No fixed limit, but CPU time still applies |
+| **Memory** | 2 GB | 128 MB |
+| **Builds** | 100 deployments a day, 45 minutes each | 500 builds a month on Pages, 20 minutes each |
+| **Builds at once** | 1 | 1 on Pages |
+| **Custom domains** | 50 per project | 100 per Pages project |
+| **Image optimization** | 5,000 transformations a month | Separate service with its own limits |
+| **If you go over** | The project can be paused | Requests return an error until the daily reset |
+| **First paid plan** | $20 per user a month | $5 a month |
 
 <FreeTierCalculator />
 
-## Benchmark methodology
+## How Much Traffic Can Vercel Free Tier Handle?
 
-* **Test app** – A minimal Next.js site (`pages/index.tsx`) that serves a static HTML page and an API route (`/api/hello`) returning JSON. The same logic is ported to a Cloudflare Worker (`src/index.ts`).
-* **Deployment** – Vercel: `vercel --prod`. Cloudflare: `wrangler publish`.
-* **Load generator** – `k6` script running 30 seconds, 200 virtual users, target 100 req/s.
-* **Metrics collected** – 99th‑percentile latency, CPU time per request, error rate.
+Vercel's free Hobby tier includes 100 GB of fast data transfer and 1 million CDN requests a month. At about 1 MB per visit, 100 GB is roughly 100,000 visits. Each page load also makes several requests, so a site that loads 20 files per visit reaches 1 million requests at about 50,000 visits. Caching and smaller images help with both.
 
-All tests were executed from a VPS in Frankfurt (AWS `t3.micro`) to keep network distance consistent.
+If you go over a limit, Vercel can pause the project, and you may have to wait up to 30 days for the limit to reset. You are not billed for extra use on Hobby.
 
-## Results
+## How much traffic can Cloudflare's free tier handle?
 
-| Metric | Vercel (Free) | Cloudflare (Free) |
-|--------|---------------|-------------------|
-| Static page 99th‑pct latency | 45 ms | 30 ms |
-| API route 99th‑pct latency | 78 ms | 55 ms |
-| CPU time per request (API) | 12 ms | 9 ms |
-| Error rate under 100 req/s | 0 % | 0 % |
-| Failure point (max sustained RPS) | 180 req/s (error spikes) | 350 req/s (rate‑limit) |
+A static site can take very large traffic, because Cloudflare does not charge for static file requests or bandwidth. The limit applies when your code runs. You get 100,000 Worker requests a day, and each one gets 10 ms of CPU time.
 
-The edge network behind Cloudflare shows a modest speed advantage for static assets, while Vercel’s Node.js runtime adds a few milliseconds of overhead. Both platforms stay reliable up to the documented limits.
+Ten milliseconds is enough for simple APIs, redirects, and login checks. It can be too little for server-rendered pages, large JSON files, or image work. Time spent waiting for a database or another API does not count as CPU time.
 
-## Feature deep dive
+## Can you use the free tier for a business?
 
-### 1. Build pipeline
+**Vercel: no.** [Vercel's terms](https://vercel.com/legal/terms) say the Hobby plan is only for "personal or non-commercial use." A paid product, a client site, or a page that earns money needs Pro at $20 per user a month.
 
-*Vercel* runs a full Node.js build step (Webpack, Turbopack, etc.). The free tier caps at 450 build minutes per month. For a typical Next.js site with a 2‑minute build, you can push roughly 200 deployments before hitting the quota.
+**Cloudflare: yes.** The free Workers plan has no such rule. You still have to follow its general terms, which limit things like serving large video libraries.
 
-*Cloudflare* does not perform a build step for Workers. Static assets must be uploaded to a separate bucket (e.g., R2) or bundled with the Worker script. This eliminates build‑minute accounting but adds a manual step for assets.
+## Which is better for Next.js?
 
-#### Code example – Vercel build script (`package.json`)
+Vercel makes Next.js, so rendering, image optimization, and caching work without extra setup.
 
-```json
-{
-  "scripts": {
-    "build": "next build",
-    "start": "next start"
-  }
+Next.js also runs on Cloudflare Workers, with more work. Cloudflare now points new projects to **vinext**, which is still in beta, while existing apps often use the OpenNext adapter. Some features may behave differently, so test yours before you move. The 10 ms CPU limit is the usual problem on the free plan, and the $5 plan removes it for most apps.
+
+If your site has no server features, export it as static files and host it on Cloudflare at no cost:
+
+```ts
+// next.config.ts
+import type { NextConfig } from "next"
+
+const nextConfig: NextConfig = {
+  output: "export",
 }
+
+export default nextConfig
 ```
 
-*(If you want purely static HTML for Cloudflare Pages or R2 without a Node server, set `output: "export"` in `next.config.ts` rather than using the deprecated `next export` CLI.)*
+Whichever host you choose, check your [Next.js SEO setup](/blog/nextjs-app-router-seo-metadata-sitemap-robots) after you deploy.
 
-#### Code example – Cloudflare Worker with Static Assets binding
+## A small API on Cloudflare Workers
+
+This Worker answers `/api/` requests and serves static files for everything else:
 
 ```ts
 // src/index.ts
 interface Env {
-  ASSETS: { fetch: (req: Request) => Promise<Response> }
+  ASSETS: Fetcher
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request, env): Promise<Response> {
     const url = new URL(request.url)
 
     if (url.pathname.startsWith("/api/")) {
       return Response.json({ hello: "world" })
     }
 
-    // Serve static assets bound via [assets] in wrangler.toml
     return env.ASSETS.fetch(request)
   },
-}
+} satisfies ExportedHandler<Env>
 ```
 
-### 2. Serverless function limits
+Publish it with `npx wrangler deploy`.
 
-| Limit | Vercel | Cloudflare |
-|-------|--------|------------|
-| Max execution time | 60 s | 30 s |
-| Max memory | 1024 MB | 128 MB |
-| Cold start latency | ~150 ms (cold) | ~30 ms (cold) |
-| Warm instance reuse | Yes (up to 10 min) | Yes (up to 5 min) |
+## Which free tier fits your project?
 
-If your workload needs more than 30 seconds or more than 128 MB of RAM (e.g., image processing), Vercel’s free tier can still handle it, whereas Cloudflare will terminate the request.
-
-### 3. Rate limiting and abuse protection
-
-Vercel enforces a per‑project request cap of 100 req/s. Exceeding that results in HTTP 429 responses. Cloudflare’s free tier allows 1000 req/s per zone, but the limit is enforced at the edge, so you may see throttling only when the traffic spikes beyond that threshold.
-
-### 4. Logging and observability
-
-* Vercel provides a UI‑based logs view limited to the most recent 100 lines per deployment. Exporting logs requires a paid plan.
-* Cloudflare Workers expose logs through `wrangler tail` and can forward them to a Logpush endpoint (R2 or external services) at no extra cost.
-
-## Real‑world use cases
-
-### Use case A – Personal blog with occasional traffic spikes
-
-*Requirements*: Static HTML, a few API endpoints for comment submission, custom domain.
-
-*Recommendation*: Cloudflare Free. The edge cache delivers sub‑30 ms static pages, and the 1000 req/s limit comfortably covers occasional spikes from social media referrals. No build minutes needed.
-
-### Use case B – SaaS prototype with server‑side rendering (SSR)
-
-*Requirements*: Next.js SSR, image optimization, occasional background jobs.
-
-*Recommendation*: Vercel Free. The built‑in Next.js support means you can write `pages/api` routes, use `next/image`, and rely on Vercel’s serverless runtime without manually wiring R2 or Workers. The 60 s execution window and 1 GB memory cover most SSR workloads.
-
-### Use case C – Edge‑heavy API (Geo‑aware routing)
-
-*Requirements*: Sub‑10 ms response, per‑user rate limiting, need to run at the edge.
-
-*Recommendation*: Cloudflare Workers Free. Workers run on the edge network, giving the lowest latency for simple JSON APIs. The built‑in KV and R2 integrations let you store rate‑limit counters without extra services.
-
-## Trade‑offs and failure modes
-
-| Scenario | Vercel failure mode | Cloudflare failure mode |
-|----------|--------------------|--------------------------|
-| Build minutes exhausted | Deployments start failing with `Error: Build minutes exceeded` | No impact (no build step) |
-| Function exceeds memory | Runtime error `Memory limit exceeded` → 500 response | Same error, but lower threshold (128 MB) |
-| Cold start latency spikes | Users see 200‑300 ms delay on first request after idle period | Cold starts are shorter, but still noticeable for large Workers bundles |
-| Rate limit breach | HTTP 429 with `Retry-After` header | HTTP 429 after 1000 req/s; may affect legitimate traffic during flash crowds |
-| Asset cache miss | Vercel edge cache may fetch from origin, adding ~50 ms | Cloudflare cache miss similar, but can be tuned with `Cache-Control` headers |
-
-Understanding these failure points helps you design fallback strategies. For example, a Vercel deployment can pre‑warm functions using a scheduled cron job (`vercel cron`) to keep instances warm, while Cloudflare can use a tiny “keep‑alive” Worker that pings the main endpoint every 30 seconds.
-
-## Cost‑to‑value summary
-
-| Metric | Vercel Free | Cloudflare Free |
-|--------|-------------|-----------------|
-| Monthly cost | $0 | $0 |
-| Build minutes | 450 min (may run out) | N/A |
-| Edge bandwidth | 125 GB | 500 GB |
-| Serverless runtime | 60 s / 1 GB | 30 s / 128 MB |
-| Ideal workload | SSR, Next.js, heavy builds | Static assets, edge APIs, low‑memory tasks |
-| Upgrade path | Vercel Pro ($20/mo) adds unlimited builds, higher limits | Cloudflare Workers Bundled ($5/mo) adds 10 M requests, 1 GB memory per request |
-
-If your project lives mostly in the static realm and you need generous bandwidth, Cloudflare wins. If you rely on Next.js features, server‑side rendering, or need more memory per request, Vercel’s free tier offers better value.
-
-## Practical migration checklist
-
-1. **Identify the runtime** – SSR → Vercel, edge‑only API → Cloudflare.
-2. **Export environment variables** – Vercel uses `process.env`, Workers use `env` argument.
-3. **Static assets** –  
-   * Vercel: place in `public/`.  
-   * Cloudflare: upload to R2 bucket and bind as `ASSET_NAMESPACE`.
-4. **Update CI/CD** –  
-   * Vercel: `vercel --prod` in GitHub Actions.  
-   * Cloudflare: `wrangler publish` with a `wrangler.toml` file.
-5. **Test rate limits** – Run a local `k6` script against a staging deployment before going live.
-6. **Configure cache headers** – `Cache-Control: public, max-age=31536000` for immutable assets; adjust per‑route TTL as needed.
-
-## Conclusion
-
-Both platforms give developers a free way to ship production‑grade sites. The data shows:
-
-* **Performance** – Cloudflare edges are a few milliseconds faster for static content.  
-* **Limits** – Vercel provides more generous function memory and execution time, while Cloudflare supplies far more bandwidth and higher request caps.  
-* **Feature fit** – Choose Vercel for Next.js‑centric projects; choose Cloudflare for edge‑first APIs and static sites with heavy traffic.
-
-Pick the platform that matches your workload’s bottleneck, and you’ll stay within the free tier while still delivering a responsive user experience.
+- **Personal blog or portfolio**: Either works. Choose Cloudflare if it is static, or Vercel if it uses Next.js server features.
+- **Next.js side project**: Vercel, as long as it does not make money.
+- **Business website**: Cloudflare Free, or a paid Vercel plan.
+- **Simple public API**: Cloudflare Workers, if each request needs little CPU time.
+- **Image or file processing**: Vercel, because functions get 2 GB of memory and up to 300 seconds.
+- **WebSockets, n8n, or background jobs**: Neither. Use a host that runs all the time.
 
 ## When Serverless Free Tiers Stop Fitting
 
-Neither Vercel Free nor Cloudflare Workers Free is designed for persistent WebSockets, long-running background scrapers, Dockerized n8n instances, or jobs exceeding 30–60 seconds. When you hit those boundaries, moving stateful workers to a usage-based container platform such as Railway (linked in the TL;DR card above) alongside Cloudflare in front of your static edge keeps infrastructure predictable without paying for enterprise serverless plans.
+Some apps need a process that never stops, such as an n8n server, a queue worker, or a long scraping job. A container host suits those better.
+
+<EditorialResourceBox
+  title="For apps that run all the time"
+  subtitle="Keep the website on Vercel or Cloudflare and move only the long-running part."
+>
+  <EditorialResourceItem
+    id="railway"
+    placement="article_body"
+    title="Railway"
+    tag="Container hosting"
+    note="Runs containers, databases, and background workers. You pay for what you use."
+    ctaLabel="Try Railway"
+  />
+</EditorialResourceBox>
+
+## How to move from Vercel to Cloudflare
+
+1. List the Next.js features you use, such as image optimization, revalidation, and middleware.
+2. Build with OpenNext or vinext on a test branch.
+3. Move your environment variables to Worker secrets.
+4. Deploy to a `workers.dev` address and test the pages that use the most CPU.
+5. Move your domain when everything works, and keep the Vercel project for a few days in case you need it.
+
+---
 
 ## Frequently Asked Questions
 
 ### How does Cloudflare Pages vs. Vercel free tier compare?
-Cloudflare Pages (now unified with Workers Static Assets) gives you unlimited bandwidth for purely static sites and 500 GB/month on dynamic edge routes, compared to Vercel's 125 GB/month edge bandwidth and 450 build minutes. Vercel remains simpler out of the box for full Next.js SSR, Image Optimization, and ISR without adapter setup.
+
+Cloudflare Pages gives you unmetered static traffic, 500 builds a month, and commercial use. Vercel gives you 100 GB of traffic a month, better Next.js support, and 2 GB of function memory, but only for non-commercial projects.
 
 ### Which free tier is better for a Next.js App Router project?
-If your project uses React Server Components, dynamic API routes, and Next.js Image Optimization under 125 GB monthly bandwidth, Vercel Free is the fastest path to production. If your Next.js app is mostly static or hits high traffic spikes, Cloudflare's free tier stretches bandwidth much further.
+
+Vercel is better for a personal App Router project because everything works without an adapter. Choose Cloudflare if the project is commercial or can be exported as static files.
+
+### Can I use the Vercel free plan for a commercial site?
+
+No. The Hobby plan is only for personal or non-commercial use. A site that makes money needs Vercel Pro, which costs $20 per user a month.
+
+### What happens when I go over the free limits?
+
+Vercel can pause your project until the limit resets. Cloudflare returns an error for Worker requests after 100,000 in a day, and the count resets daily. Static files on Cloudflare keep working if your setup serves them without running a Worker.
 
 ### When do developers outgrow both Vercel Free and Cloudflare Free?
-You typically outgrow both free tiers when running persistent WebSockets, long-lived AI scraping/agent tasks beyond 30 to 60 seconds, or self-hosted workflow engines like n8n, at which point an always-on container host fits better.
 
-Hosting is only part of the bill. Use the [newsletter cost calculator](/tools/newsletter-cost-calculator) to price your product updates, or [compare MailCheap and Mailchimp](/blog/mailcheap-vs-mailchimp-beehiiv-pricing).
+You usually outgrow both when you need WebSockets, n8n, or jobs that run for a long time. An always-on container host fits that work better.
+
+Hosting is only part of the bill. If you also send product updates by email, compare prices with the [newsletter cost calculator](/tools/newsletter-cost-calculator).
 
 <NewsletterCallout
-  context="I write practical engineering benchmarks on hosting, Next.js performance, and search visibility in The Art of Visibility."
-  serviceNote="Hitting Vercel bandwidth limits, build failures, or planning a Cloudflare migration?"
+  context="I write about hosting, Next.js, and search visibility in The Art of Visibility."
+  serviceNote="Hitting Vercel limits, build failures, or planning a Cloudflare migration?"
   serviceSlug="vercel-cloudflare-audit"
 />

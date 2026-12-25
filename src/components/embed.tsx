@@ -1,3 +1,5 @@
+import Image from "next/image"
+
 import { cn } from "@/lib/utils"
 
 import { ImageZoom } from "./kibo-ui/image-zoom"
@@ -49,12 +51,25 @@ export function FramedImage({
   canZoom?: boolean
   caption?: string
 }) {
-  // eslint-disable-next-line jsx-a11y/alt-text
-  const image = <img {...props} />
+  const { src, alt = "", width, height, ...rest } = props
+  // Files in /public with a known size are resized and compressed by Next.js.
+  const image =
+    typeof src === "string" && src.startsWith("/") && width && height ? (
+      <Image
+        {...rest}
+        src={src}
+        alt={alt}
+        width={Number(width)}
+        height={Number(height)}
+        sizes="(min-width: 768px) 736px, 100vw"
+      />
+    ) : (
+      <img {...props} alt={alt} />
+    )
 
   return (
     <figure className="my-[1.25em]">
-      <div className="relative overflow-hidden rounded-xl [&_img]:rounded-xl">
+      <div className="relative overflow-hidden rounded-xl [&_img]:my-0 [&_img]:rounded-xl">
         {canZoom ? <ImageZoom>{image}</ImageZoom> : image}
 
         <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-black/10 ring-inset dark:ring-white/10" />

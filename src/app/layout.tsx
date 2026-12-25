@@ -12,6 +12,7 @@ import { Providers } from "@/components/providers"
 import { META_THEME_COLORS, SITE_INFO, X_USERNAME } from "@/config/site"
 import { USER } from "@/features/portfolio/data/user"
 import { fontMono, fontPixelSquare, fontSans } from "@/lib/fonts"
+import { PERSON_ID, WEBSITE_ID } from "@/lib/schema"
 import { cn } from "@/lib/utils"
 
 const GOOGLE_TAG_ID = "G-MQHYSVPBHS"
@@ -20,6 +21,8 @@ function getWebSiteJsonLd(): WithContext<WebSite> {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    publisher: { "@id": PERSON_ID },
     name: SITE_INFO.name,
     url: SITE_INFO.url,
     description: SITE_INFO.description,

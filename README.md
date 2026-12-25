@@ -175,7 +175,7 @@ All content is **data-driven** — edit TypeScript files, not components:
 | Education | `src/features/portfolio/data/education.ts` |
 | Certifications | `src/features/portfolio/data/certifications.ts` |
 | Bookmarks | `src/features/portfolio/data/bookmarks.ts` |
-| Blog posts | `src/features/doc/content/blog/*.mdx` |
+| Blog posts | `src/features/doc/content/*.mdx` |
 | Project pages | `src/features/doc/content/projects/*.mdx` |
 
 ---

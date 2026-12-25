@@ -1,5 +1,6 @@
 import { BoxIcon, GithubIcon, InfinityIcon, LinkIcon } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 
 import {
   Collapsible,
@@ -149,6 +150,15 @@ export function ProjectItem({
             <ProseMono>
               <SimpleDescription text={project.description} />
             </ProseMono>
+          )}
+
+          {project.slug && (
+            <Link
+              href={`/projects/${project.slug}`}
+              className="inline-block text-sm font-medium underline underline-offset-4"
+            >
+              Read the {project.title} case study
+            </Link>
           )}
 
           {project.skills.length > 0 && (

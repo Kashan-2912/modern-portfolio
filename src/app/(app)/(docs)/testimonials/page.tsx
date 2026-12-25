@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
-import type { BreadcrumbList, WithContext } from "schema-dts"
 
+import { JsonLd } from "@/components/json-ld"
 import {
   Testimonial,
   TestimonialAuthor,
@@ -11,64 +11,27 @@ import {
   TestimonialAvatarRing,
   TestimonialQuote,
 } from "@/components/testimonial"
-import { SITE_INFO, X_USERNAME } from "@/config/site"
 import {
   TESTIMONIALS_1,
   TESTIMONIALS_2,
 } from "@/features/portfolio/data/testimonials"
+import { getBreadcrumbJsonLd } from "@/lib/schema"
+import { pageAlternates, socialMetadata } from "@/lib/social-metadata"
 import { cn } from "@/lib/utils"
 
-const TESTIMONIALS_TITLE = "Loved by Devs Worldwide"
+const TESTIMONIALS_TITLE = "Client Testimonials for M. Kashan Ashraf"
 const TESTIMONIALS_DESCRIPTION =
-  "See what clients & developers are saying about my work and projects."
+  "Reviews from Upwork clients who hired M. Kashan Ashraf for Next.js, UX, and deployment work, with a link to each review."
 
 export const metadata: Metadata = {
-  title: TESTIMONIALS_TITLE,
+  title: { absolute: TESTIMONIALS_TITLE },
   description: TESTIMONIALS_DESCRIPTION,
-  alternates: {
-    canonical: "/testimonials",
-  },
-  openGraph: {
+  alternates: pageAlternates("/testimonials"),
+  ...socialMetadata({
     title: TESTIMONIALS_TITLE,
     description: TESTIMONIALS_DESCRIPTION,
-    url: "/testimonials",
-    type: "website",
-    images: {
-      url: SITE_INFO.ogImage,
-      width: 1200,
-      height: 630,
-      alt: TESTIMONIALS_TITLE,
-    },
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TESTIMONIALS_TITLE,
-    description: TESTIMONIALS_DESCRIPTION,
-    site: X_USERNAME,
-    creator: X_USERNAME,
-    images: [SITE_INFO.ogImage],
-  },
-}
-
-function getTestimonialsBreadcrumbJsonLd(): WithContext<BreadcrumbList> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_INFO.url,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Testimonials",
-        item: `${SITE_INFO.url}/testimonials`,
-      },
-    ],
-  }
+    path: "/testimonials",
+  }),
 }
 
 const TESTIMONIALS = [
@@ -83,18 +46,14 @@ const TESTIMONIALS = [
 export default function TestimonialsPage() {
   return (
     <div className="min-h-svh">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getTestimonialsBreadcrumbJsonLd()).replace(
-            /</g,
-            "\\u003c"
-          ),
-        }}
+      <JsonLd
+        data={getBreadcrumbJsonLd([
+          { name: "Testimonials", path: "/testimonials" },
+        ])}
       />
       <div className="screen-line-after px-4">
         <h1 className="text-3xl font-semibold tracking-tight">
-          Loved by Devs Worldwide
+          What Clients Say
         </h1>
       </div>
 

@@ -1,248 +1,177 @@
 ---
-title: "SpaceX Software Architecture: C++, Linux & Flight Systems"
-description: "Inside SpaceX's software architecture: C/C++ flight loops, stripped Linux, triple modular redundancy, Crew Dragon Chromium UI, and reliability lessons."
+title: "SpaceX Software Stack: C++, Linux, and Flight Computers"
+description: "What software SpaceX uses: C++ flight code on Linux, three flight computers, Chromium displays in Crew Dragon, and how it handles faults. With sources."
 image: /spacex-crew-dragon.jpg
 imageAlt: "SpaceX Crew Dragon touchscreen avionics and flight computer architecture overview"
 category: Software architecture
 createdAt: 2026-08-17
-updatedAt: 2026-12-21
-new: true
+updatedAt: 2026-12-25
 ---
 
-When most people think about SpaceX, they picture stainless steel Starship prototypes, towering Falcon 9 boosters, and fire-breathing Raptor engines. But the real magic that makes a 70-meter rocket land autonomously on a moving autonomous spaceport drone ship isn't just propulsion: it is **software**.
+<Callout title="At a Glance">
 
-SpaceX revolutionized aerospace not by using ultra-expensive, radiation-hardened 1990s microchips, but by leveraging **modern software engineering principles**, commercial off-the-shelf (COTS) hardware, and relentless testing paradigms.
+SpaceX flies rockets with **C++ code on Linux**. The Crew Dragon touchscreens run on **Chromium with HTML, CSS, and JavaScript**, and engineers use **Python** for testing.
 
-Whether you are building distributed web backends, microservices, or mission-critical cloud infrastructure, the architectural patterns SpaceX uses to fly rockets provide some of the best lessons in fault tolerance and resilient systems engineering.
+Several flight computers run the same software at once and check each other, so one fault does not stop the flight.
+
+</Callout>
+
+SpaceX does not publish its flight code or full system design. The details here come mostly from a 2020 Q&A with its software team, later talks, and technical reporting. I mark the parts that are secondhand.
+
+## What Is the SpaceX Technology Stack (C++, Python, Linux, and Starlink)?
+
+SpaceX writes its flight software in C++ and runs it on Linux with real-time changes. Crew Dragon's screens use Chromium, HTML, CSS, and JavaScript. Python is used for testing. Starlink satellites also run Linux, and small devices use microcontrollers without an operating system.
+
+| Part | Technology | What it does |
+| :--- | :--- | :--- |
+| **Flight control** | C++ | Guides and controls the vehicle |
+| **Operating system** | Linux with the PREEMPT_RT patch | Runs tasks on a predictable schedule |
+| **Small controllers** | Microcontrollers running code directly | Control individual parts, with no operating system |
+| **Crew Dragon displays** | Chromium, HTML, CSS, JavaScript | Show flight data and accept touch input |
+| **Testing** | Python | Automates tests |
+| **Starlink satellites** | Linux | Run each satellite's computers |
+
+Sources: [the software team's answers quoted on LWN](https://lwn.net/Articles/991179/), [InfoQ on the Dragon displays](https://www.infoq.com/news/2020/06/javascript-spacex-dragon/), and [a summary of ZDNet's reporting](https://science.slashdot.org/story/20/06/06/2023249/how-spacex-uses-linux-chromium-c-and-open-source-libraries).
+
+## What Software Design Pattern Choices Does SpaceX Use in Flight Systems?
+
+SpaceX flight code favors predictable behavior over clever code. The team has said it avoids allocating memory during flight, avoids loops without a limit, and gives every task a set priority. It also measures how long tasks take, to confirm they finish on time in every phase of a flight.
+
+For redundancy, engineers and writers often describe an **actor-judge** pattern. The flight computers are the actors that propose a command. The controllers near the engines and valves are the judges that decide whether to follow it.
+
+## How Do Fault Detection and Recovery Methods Work in SpaceX Spacecraft Software?
+
+Several computers run the same software at the same time and vote on the result. If radiation flips a bit in one of them, its answer no longer matches and the others carry on. The team has said a computer with a fault can restart and rejoin the group, which brings back full redundancy.
+
+A separate safety system watches for danger. It runs on its own microcontrollers, reads some sensors directly, and can end the flight if the rocket goes far off course.
+
+## How Does SpaceX Ensure Software Reliability and Redundancy During Launches?
+
+SpaceX uses more than one flight computer, lets the controllers compare commands, keeps the safety system separate, and tests heavily before launch. No single computer has to be perfect, because the system is designed to keep working when one fails.
+
+---
+
+## How do the Falcon 9 flight computers work?
+
+Falcon 9 is reported to use **three flight computers, each with a dual-core x86 processor**. That detail comes from [Hackaday](https://hackaday.com/2024/02/10/the-usage-of-embedded-linux-in-spacecraft) and [Wind River](https://www.windriver.com/blog/Linux-Flies-into-Space), not from an official SpaceX document. SpaceX's Dragon software lead has separately described [a triple computer design](https://stackoverflow.blog/2021/05/10/dont-push-that-button-exploring-the-software-that-flies-spacex-starships/) for Dragon.
+
+```text
+ Flight computer 1    Flight computer 2    Flight computer 3
+ core A + core B      core A + core B      core A + core B
+        |                    |                    |
+        +--------- commands from all three -------+
+                             |
+                  Controllers near the hardware
+                  compare them and pick one
+                             |
+                  Engines, valves, grid fins
+```
+
+According to [one collected account](https://yasoob.me/posts/software_engineering_within_spacex_launch/), it works like this:
+
+1. The two cores in each computer calculate the same answer separately.
+2. If they agree, that computer sends its command.
+3. The controllers receive the commands and compare them.
+4. If one computer disagrees, the controllers follow one that has been correct so far.
+
+This means there is no single "voting computer" in the middle that could fail and take the rocket with it. An earlier version of this article showed one, and I have corrected the diagram.
+
+### Why not use radiation-hardened chips?
+
+Chips made for space survive radiation better, but they cost much more and are much slower than normal ones. SpaceX uses ordinary processors and handles faults with redundancy and software instead.
+
+---
+
+## Why does Crew Dragon use Chromium and JavaScript?
+
+The crew display is a web interface running in Chromium. SpaceX engineers have said they use web components and a reactive library they built themselves.
+
+There are practical reasons for that choice:
+
+- **Many developers know these tools**, so hiring and reviewing code is easier.
+- **Screens are quicker to change** than in low-level graphics code.
+- **The display is separate from flight control.** The screen shows data and sends requests, while the C++ flight software flies the vehicle.
+
+The crew also has physical buttons for critical actions, so a failed screen does not leave them without control.
+
+---
+
+## How does SpaceX test its flight software?
+
+SpaceX runs its flight software in simulation and on real flight hardware on the ground. Engineers call these two methods **software-in-the-loop** and **hardware-in-the-loop** testing.
+
+In a hardware-in-the-loop test, the real flight computer receives simulated sensor data. It responds as if it were flying, and the simulator calculates what the rocket would do next. The team can then add faults, such as a dead sensor or a failed computer, without risking a rocket.
+
+---
+
+## What can web developers learn from this?
+
+1. **Keep the screen separate from the logic.** If your interface crashes, the important work should continue.
+2. **Plan for failure.** Ask what happens when one server, API, or database stops responding.
+3. **Set limits.** Give every loop, retry, and request a maximum.
+4. **Test the bad days.** Add slow networks, wrong data, and dead services to your tests.
+5. **Keep safety checks independent.** A check that runs inside the system it watches can fail with it.
+
+Game engines face similar limits on time and memory. I cover those in [GTA 6 technology explained](/blog/gta-6-technology-explained-open-world).
 
 <EditorialResourceBox
   variant="tldr"
-  title="TL;DR: Fault-Tolerant & Distributed Systems Stack"
-  subtitle="Recommended references for consensus, replication, real-time C++, and embedded Linux architecture."
+  title="Books and courses on this topic"
+  subtitle="Learn more about fault tolerance, C++, and system design."
 >
   <EditorialResourceItem
     id="bookDdia"
-    placement="tldr_top"
+    placement="article_end"
     title="Designing Data-Intensive Applications (Martin Kleppmann)"
     tag="Systems Classic"
-    note="The gold-standard reference on consensus, replication, fault tolerance, and distributed state."
+    note="A clear book on replication, consensus, and handling failures."
     ctaLabel="View on Amazon"
   />
   <EditorialResourceItem
     id="udemy"
-    placement="tldr_top"
+    placement="article_end"
     title="Udemy: Distributed Systems, C++ & Embedded Linux"
     tag="Video Labs"
-    note="Structured hands-on engineering courses for real-time C++, concurrency, and embedded systems."
+    note="Video courses on C++, concurrency, and embedded systems."
     ctaLabel="Browse courses"
   />
   <EditorialResourceItem
     id="educativeSystemDesign"
-    placement="tldr_top"
+    placement="article_end"
     title="Educative: Grokking the System Design Interview"
     tag="Interactive Labs"
-    note="Text-based interactive browser courses on distributed systems, fault tolerance, and system design."
+    note="An interactive course you read and practice in the browser."
     ctaLabel="Explore course"
   />
 </EditorialResourceBox>
 
 ---
 
-## What Is the SpaceX Technology Stack (C++, Python, Linux, and Starlink)?
-
-SpaceX runs its core flight software in C and C++ on custom real-time Linux over commercial dual-core x86 processors, while Crew Dragon touchscreens run Chromium, HTML5, CSS, and JavaScript. Ground telemetry, automated simulations, and data tooling rely heavily on Python, Rust, and Go, while Starlink satellites run stripped-down Linux and C++ for phased-array and inter-satellite laser routing.
-
-## What Software Design Pattern Choices Does SpaceX Use in Flight Systems?
-
-SpaceX flight systems favor deterministic control loops, Actor-style multi-string isolation, and decentralized actuator-level arbitration over a single centralized software voter. Because the exact same C++ flight binaries run on both real-time Linux avionics and containerized cloud simulators, engineers verify every design pattern continuously before launch.
-
-## How Do Fault Detection and Recovery Methods Work in SpaceX Spacecraft Software?
-
-SpaceX detects radiation-induced bit flips and hardware faults by executing identical flight loops across three independent dual-core strings and comparing outputs through majority voting and sliding-window health checks. Recoverable anomalies trigger real-time software mitigation such as shutting down a degraded engine and rerouting thrust, while fatal anomalies hand off immediately to the Autonomous Flight Termination System (AFTS).
-
-## How Does SpaceX Ensure Software Reliability and Redundancy During Launches?
-
-SpaceX ensures launch reliability through triple modular redundancy (three independent dual-core flight strings), downstream actuator controllers that evaluate commands from every string, and continuous Hardware-in-the-Loop (HITL) and Software-in-the-Loop (SITL) simulations on every code commit. If one flight computer string desynchronizes mid-ascent, engine and thruster controllers seamlessly fall back to the remaining healthy strings.
-
----
-
-## The SpaceX Software Tech Stack: Overview
-
-SpaceX uses a pragmatically layered technology stack. They do not reinvent wheels where standard tools suffice, but they enforce strict boundaries between real-time control, simulation, and user interfaces.
-
-| Layer | Primary Technologies | Purpose |
-|---|---|---|
-| **Flight Software (GNC)** | C / C++ | Real-time Guidance, Navigation, and Control algorithms running on Falcon 9, Dragon, and Starship |
-| **Operating System** | Custom Stripped-Down Linux | Deterministic execution with real-time kernel patches |
-| **Crew Dragon UI** | Chromium, HTML5, CSS, Custom JS | Astronaut touchscreen display and telemetry visualization |
-| **Data Pipelines & Telemetry** | Python, Rust, Go | Flight data telemetry parsing, mission analytics, and ground communications |
-| **Testing & Simulation** | C++, Python | Hardware-in-the-Loop (HITL) and Software-in-the-Loop (SITL) simulators |
-| **Starlink Routing** | Linux, C++, Custom Protocol | Inter-satellite laser optical links and phased array mesh routing |
-
----
-
-## 1. The Flight Computer Architecture & Triple Modular Redundancy
-
-Space environment is unforgiving. Cosmic rays and solar radiation frequently cause **single-event upsets (SEUs)**: bit-flips in RAM or CPU registers that can corrupt calculations.
-
-Traditional aerospace programs solved this by buying specialized radiation-hardened processors (like the RAD750), which cost hundreds of thousands of dollars each and run at meager clock speeds (~133 MHz).
-
-SpaceX took a radically different, software-first approach called **Triple Modular Redundancy (TMR)** powered by standard commercial dual-core x86 processors.
-
-```
-                  ┌──────────────────────┐
-                  │ Sensor Inputs (IMU)  │
-                  └──────────┬───────────┘
-                             │
-            ┌────────────────┼────────────────┐
-            ▼                ▼                ▼
-   ┌────────────────┐ ┌────────────────┐ ┌────────────────┐
-   │ Flight Comp 1  │ │ Flight Comp 2  │ │ Flight Comp 3  │
-   │  (Dual-Core)   │ │  (Dual-Core)   │ │  (Dual-Core)   │
-   └────────┬───────┘ └────────┬───────┘ └────────┬───────┘
-            │                  │                  │
-            └────────────────┬─┴──────────────────┘
-                             ▼
-                 ┌───────────────────────┐
-                 │ 2-out-of-3 Voting Bus │
-                 └───────────┬───────────┘
-                             ▼
-                 ┌───────────────────────┐
-                 │ Actuators / Thrusters │
-                 └───────────────────────┘
-```
-
-### How the 2-out-of-3 Voting System Works:
-1. **Three Flight Computers:** Each Falcon 9 and Dragon capsule runs **3 separate flight computers**.
-2. **Core Pair Verification:** Each physical computer has two processor cores running identical calculations in lockstep. If the two cores disagree on a calculation, that computer marks itself as faulty.
-3. **Byzantine Fault Consensus:** The outputs of all three computers are broadcast onto a high-speed shared voting bus. The rocket's actuators (gimbal motors, cold gas thrusters, grid fins) only act on commands that receive at least a **2-out-of-3 majority consensus**.
-4. **Instant Reboot:** If one computer experiences a cosmic ray bit-flip, the other two continue flying the rocket without interruption while the corrupted node reboots and resynchronizes state in milliseconds.
-
-<Callout type="info">
-**Key Takeaway for Engineers:** Hardware will fail. Network packets will drop. Instead of searching for indestructible infrastructure, build deterministic systems where consensus and automated node recovery handle failure transparently.
-</Callout>
-
----
-
-## 2. Yes, Crew Dragon Touchscreens Run on Chromium and JavaScript
-
-One of the most surprising facts about the Crew Dragon spacecraft is that its primary flight display interface is built with **modern web technologies**: Chromium, HTML5, CSS, and custom reactive JavaScript.
-
-When Bob Behnken and Doug Hurley flew the Demo-2 mission, they controlled the vehicle through a sleek capacitive touchscreen instead of the hundreds of mechanical switches found on the Space Shuttle or Apollo capsules.
-
-```
- ┌─────────────────────────────────────────────────────────┐
- │                   Crew Dragon Cockpit                   │
- │                                                         │
- │  ┌───────────────────────────────────────────────────┐  │
- │  │        Chromium Display Layer (HTML5 / CSS)       │  │
- │  │  - Render gauges, maps, flight trajectories       │  │
- │  │  - Responsive touch feedback & status displays    │  │
- │  └─────────────────────────▲─────────────────────────┘  │
- │                            │ Fast IPC / WebSockets      │
- │  ┌─────────────────────────▼─────────────────────────┐  │
- │  │           Real-Time Flight Computer (C++)         │  │
- │  │  - Autonomous Guidance, Navigation, Thrusters     │  │
- │  │  - Hardware safety interlocks & manual overrides  │  │
- │  └───────────────────────────────────────────────────┘  │
- └─────────────────────────────────────────────────────────┘
-```
-
-### Why Web Technologies in Human Spaceflight?
-- **Rapid UI Iteration:** Designing rich data visualizations, dynamic trajectory maps, and fluid animations is dramatically faster in modern CSS and JavaScript than in low-level graphics APIs.
-- **Strict Decoupling:** The UI layer is purely a **presentation and telemetry client**. It does not calculate orbital mechanics or fire thrusters directly.
-- **Micro-Protocols for Communication:** The web view communicates with the C++ flight computers via strict, typed binary protocols over local IPC / WebSockets.
-- **Physical Fallback:** In the event of total screen failure, astronauts have mechanical buttons for critical abort and parachute deployment triggers.
-
----
-
-## 3. Hardware-in-the-Loop (HITL) Simulation
-
-SpaceX follows a core mantra: **"Test what you fly, and fly what you test."**
-
-Because you cannot launch a multimillion-dollar rocket every time a developer merges a pull request, SpaceX maintains massive continuous integration test farms running **Hardware-in-the-Loop (HITL)** simulations.
-
-```tsx
-// Mental Model: How HITL bridges physical hardware with virtual space
-interface SimulationEngine {
-  physics: OrbitalPhysicsModel
-  virtualSensors: SimulatedIMUAndGPS
-  targetHardware: FlightComputerNode[]
-}
-
-async function runFlightSimulation(flightCode: BinaryPayload) {
-  const flightComputer = connectPhysicalFlightController(flightCode)
-  
-  while (simulationTime < ORBIT_INSERTION_TIME) {
-    // 1. Feed real flight computer with simulated physical sensor telemetry
-    const sensorReadings = physicsEngine.stepSensors(telemetryStep)
-    flightComputer.feedSensors(sensorReadings)
-    
-    // 2. Capture physical actuator output signals from the real hardware
-    const engineGimbalCommands = flightComputer.readActuatorOutputs()
-    
-    // 3. Apply output to virtual physics environment
-    physicsEngine.applyForces(engineGimbalCommands)
-  }
-}
-```
-
-### What makes HITL so powerful?
-- Real flight computer boards are mounted in racks and connected to simulated sensor inputs (gyroscopes, star trackers, pressure transducers).
-- The flight computers believe they are actively flying in microgravity, unaware that the physics inputs are coming from a high-fidelity simulator.
-- Every commit, bugfix, or trajectory optimization is executed across hundreds of virtual flights with wind shears, engine anomalies, and sensor dropouts before touching an actual rocket.
-
----
-
-## 4. Engineering Lessons Every Developer Can Apply
-
-You don't need to build orbital rockets to benefit from SpaceX’s engineering principles:
-
-### 1. Decouple Control Logic from the UI Layer
-Never mix your business-critical state logic with UI rendering. By keeping the Crew Dragon touchscreen as a stateless telemetry and input shell communicating over clean APIs with autonomous backend services, they achieved rapid UI evolution without risking vehicle safety.
-
-### 2. Design for Graceful Degradation & Healing
-Instead of trying to eliminate every possible runtime anomaly with bloated defensive boilerplate, build systems that assume failure is inevitable. Implement circuit breakers, consensus health checks, and fast worker restarts.
-
-### 3. Comprehensive Mocking of Hostile Environments
-If your integration tests only test the happy path, your code will fail under production load. Simulate network timeouts, corrupted payloads, database failovers, and latency spikes in your CI/CD pipelines.
-
-### 4. Simplicity is a Prerequisite for Reliability
-As Elon Musk frequently emphasizes in SpaceX engineering reviews: *"The best part is no part. The best process is no process."* In code, every line you don't write has zero bugs and requires zero maintenance. Avoid premature micro-optimizations and unnecessary architectural bloat.
-
----
-
-## 5. Autonomous Flight Control, Compilation, and Deployment Workflows
-
-A large share of SpaceX's reliability comes from how flight software is structured, compiled, and shipped before liftoff:
-
-- **Autopilot Control Loops and Design Patterns**: Real-time guidance, navigation, and control (GNC) code on Falcon 9, Dragon, and Starship avoids non-deterministic runtime behavior. Flight loops rely on explicit finite-state machines, fixed-size statically allocated buffers (no surprise heap allocation during ascent), and strict cyclic execution budgets so thruster and gimbal commands run on predictable millisecond ticks.
-- **Compilation and Deployment Workflows**: Flight binaries are cross-compiled in hermetic build environments with deterministic dependencies, tracked under strict version control, and automatically routed through Software-in-the-Loop (SITL) and Hardware-in-the-Loop (HITL) test racks before a release is signed for mission hardware.
-- **Mission Flexibility Without Fragility**: Mission-specific flight parameters (orbital inclinations, payload mass properties, landing zone coordinates) are separated into validated configuration tables rather than hard-coded branches inside core flight control loops.
-
----
-
 ## Frequently Asked Questions
 
+### What programming language does SpaceX use?
+
+SpaceX uses C++ for its flight software. It also uses Python for testing and JavaScript for the Crew Dragon displays.
+
+### Does SpaceX use Linux?
+
+Yes. The software team has said its onboard computers run Linux with the PREEMPT_RT patch, apart from microcontrollers that run code directly.
+
 ### How does SpaceX's autopilot software architecture work?
-SpaceX runs real-time C/C++ guidance, navigation, and control loops on stripped-down Linux across three independent flight computers in a Triple Modular Redundancy (TMR) cluster. Each computer verifies calculations across dual cores in lockstep, and vehicle actuators act only on 2-out-of-3 consensus over the voting bus.
+
+The C++ flight software reads the sensors, works out where the vehicle is, and calculates the next command. Several computers do this at the same time, and controllers near the hardware compare their commands before acting.
 
 ### What software design patterns do SpaceX flight systems use?
-Flight systems favor explicit state machines, strict decoupling between control logic and telemetry/UI layers (such as Crew Dragon's Chromium displays), bounded memory allocation, and modular message-passing interfaces so individual subsystems can fail or restart without corrupting vehicle state.
 
-### How does SpaceX handle software compilation and deployment workflows?
-Changes go through version-controlled builds in reproducible environments and automated SITL and HITL simulation suites that replay sensor telemetry, engine anomalies, and wind shears on physical flight boards prior to launch deployment.
+Known patterns include redundant computers, actor-judge checking, fixed task priorities, no memory allocation during flight, and a display that is separate from flight control.
 
 ### How does SpaceX spacecraft software respond to hardware failures and bit-flips?
-When radiation triggers a single-event upset or one processor's dual cores disagree, that node flags itself faulty and reboots cleanly while the remaining two flight computers continue commanding thrusters and avionics without dropping a flight cycle.
 
----
+The other computers keep flying the vehicle while the faulty one is ignored. The faulty computer can restart and rejoin once it recovers.
 
-## Conclusion
+### Does Crew Dragon really run JavaScript?
 
-SpaceX's greatest software breakthrough wasn't an exotic new programming language. It was the disciplined application of **fault-tolerant distributed architecture**, **triple modular redundancy**, **strict boundary isolation**, and **uncompromising simulation**.
-
-Next time you design a web application, distributed service, or mission-critical API, ask yourself: *How would this system behave if a node vanished right now?* Design for resilience from day one.
+Yes, for the displays. The flight control software is written in C++.
 
 <NewsletterCallout
   context="I break down real-world software architecture, AI systems, and search engineering weekly in The Art of Visibility."

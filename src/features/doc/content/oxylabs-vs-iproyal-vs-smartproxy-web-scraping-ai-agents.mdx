@@ -1,188 +1,196 @@
 ---
-title: "Oxylabs vs Decodo (Smartproxy) vs IPRoyal: 2027 Proxy Review"
-description: "Oxylabs vs Decodo (Smartproxy) vs IPRoyal review for 2027: compare residential proxy pricing, Oxylabs Web Scraper API, uptime, and non-expiring GBs."
+title: "Oxylabs vs SmartProxy vs IPRoyal: 2027 Proxy Pricing"
+description: "Oxylabs vs SmartProxy vs IPRoyal compared for 2027: residential proxy prices at 10, 100, and 500 GB, traffic expiry, IP pools, and who should pick each one."
 image: /blogs/oxylabs-vs-iproyal-vs-smartproxy-web-scraping-ai-agents.jpg
 imageAlt: "Minimalist matte-white globe with colored country pins wired into a 3-port proxy router hub, bypassing a frosted-glass barrier into a wooden crawler robot stacking data tiles beside coins and a dollar price tag on sunlit cream paper"
-imageCaption: "Choosing between Oxylabs (175M+ IPs and Web Scraper API), IPRoyal (non-expiring GBs), and Decodo/Smartproxy (mid-market per-GB value) depends on monthly crawl volume and target difficulty."
+imageCaption: "Oxylabs, IPRoyal, and SmartProxy sell the same basic product with very different billing rules."
 category: guides
 createdAt: 2026-12-21
-updatedAt: 2026-12-21
+updatedAt: 2026-12-25
 new: true
 ---
 
 <Callout title="At a Glance">
 
-**Pick Oxylabs** for mission-critical B2B scraping, tough anti-bot targets, or a managed **Web Scraper API** backed by **175M+ IPs**. **Pick IPRoyal** if you run bursty jobs and want **non-expiring pay-as-you-go traffic**. **Pick Smartproxy (Decodo)** for the lowest predictable per-GB rate between **10 GB and 250 GB/month**.
+**SmartProxy** has the lowest published price of the three, at $85 for 100 GB. **Oxylabs** has the largest pool (175M+ IPs) and a managed scraping API. **IPRoyal** traffic never expires, which suits irregular work.
 
-- **Best Enterprise & Scraper API**: Oxylabs (175M+ IPs across 195+ countries, high-trust compliance).
-- **Best Bursty / Non-Expiring PAYG**: IPRoyal (64M+ IPs, unused GBs roll over indefinitely).
-- **Best Mid-Market Per-GB Value**: Decodo / Smartproxy (115M+ IPs, starts around \$3.00-\$4.00/GB).
+- **Lowest price**: SmartProxy, from $0.90/GB on a 10 GB pack that lasts 30 days.
+- **Production scraping and a managed API**: Oxylabs, from $15/month.
+- **Irregular jobs**: IPRoyal, about $5.51/GB at 10 GB, with no expiry date.
 
 </Callout>
 
-Picking the wrong residential proxy provider quietly destroys scraper margins. Buy an expiring monthly subscription for irregular cron jobs and half your gigabytes vanish at billing reset; buy a small budget pool for hardened e-commerce targets and retries double your bandwidth bill.
+The three providers look similar until you check how they bill. Oxylabs sells monthly credits, SmartProxy sells traffic packs that last 30 days, and IPRoyal sells traffic that stays in your account until you use it. That difference often matters more than the price per GB.
 
-In this **2027 Oxylabs vs Decodo (Smartproxy) vs IPRoyal review**, we compare residential proxy pool sizes, per-GB pricing, uptime reliability, traffic rollover rules, and **Oxylabs Web Scraper API** for web scraping, Apify Actors, and AI agent pipelines.
+I compared the prices on each vendor's own pricing page in December 2026. This is a pricing and terms comparison, not a speed or success rate benchmark, so test any provider on your own target sites before you buy a large plan.
 
 <EditorialResourceBox
   variant="tldr"
-  title="Best Proxy & Scraping Infrastructure by Workload"
-  subtitle="Match your provider to your monthly bandwidth pattern and anti-bot friction instead of overpaying for unused GBs."
+  title="Which proxy provider fits your workload"
+  subtitle="Start with your traffic pattern, then check the price."
 >
   <EditorialResourceItem
-    id="oxylabsResidential"
+    id="smartproxy"
     placement="tldr_top"
-    title="Oxylabs Residential Proxies (175M+ IPs)"
-    tag="Highest Scale"
-    note="Enterprise residential network across 195+ countries built for high success rates on hardened targets."
+    title="SmartProxy Residential Proxies"
+    tag="Lowest price"
+    note="Traffic packs from $9 for 10 GB to $750 for 1 TB. Each pack lasts 30 days."
     ctaLabel="View pricing"
   />
   <EditorialResourceItem
-    id="oxylabsScraperApi"
+    id="oxylabsResidential"
     placement="tldr_top"
-    title="Oxylabs Developers Web Scraper API"
-    tag="Zero Proxy Ops"
-    note="Skip proxy rotation and headless browser maintenance with structured HTML/JSON scraping over HTTP."
-    ctaLabel="Explore API"
+    title="Oxylabs Residential Proxies"
+    tag="Largest pool"
+    note="175M+ IPs. Plans start at $15/month, and credits work across proxies and the scraping API."
+    ctaLabel="View pricing"
   />
   <EditorialResourceItem
     id="iproyal"
     placement="tldr_top"
     title="IPRoyal Residential Proxies"
-    tag="Never Expires"
-    note="Non-expiring pay-as-you-go bandwidth ideal for side projects, local dev testing, and sporadic crawls."
-    ctaLabel="View pricing"
-  />
-  <EditorialResourceItem
-    id="smartproxy"
-    placement="tldr_top"
-    title="Smartproxy (Decodo) Proxies"
-    tag="Best Mid-Tier"
-    note="115M+ residential IPs with strong \$3.00-\$4.00/GB mid-volume pricing and clean developer dashboards."
+    tag="Never expires"
+    note="Buy traffic once and use it over months. Good for testing and seasonal jobs."
     ctaLabel="View pricing"
   />
 </EditorialResourceBox>
 
 ---
 
-## Oxylabs vs Decodo (Smartproxy) vs IPRoyal: Side-by-Side (2027)
+## Oxylabs vs SmartProxy vs IPRoyal: side by side
 
-Here is how all three providers compare on the numbers that actually decide unit economics:
-
-| Feature / Criteria | <AffiliateLink id="oxylabsResidential" placement="inline_table">Oxylabs</AffiliateLink> | <AffiliateLink id="iproyal" placement="inline_table">IPRoyal</AffiliateLink> | <AffiliateLink id="smartproxy" placement="inline_table">Smartproxy (Decodo)</AffiliateLink> |
+| Criteria | <AffiliateLink id="oxylabsResidential" placement="inline_table">Oxylabs</AffiliateLink> | <AffiliateLink id="smartproxy" placement="inline_table">SmartProxy</AffiliateLink> | <AffiliateLink id="iproyal" placement="inline_table">IPRoyal</AffiliateLink> |
 | :--- | :--- | :--- | :--- |
-| **Residential IP Pool** | **175M+ IPs** (195+ countries) | 64M to 68M+ IPs (195+ countries) | 115M+ IPs (195+ locations) |
-| **Entry / PAYG Pricing** | ~\$5.00 to \$8.00/GB (promos ~\$4-\$6/GB) | ~\$7.00 to \$7.35/GB single-GB PAYG | \$4.00/GB PAYG / \$3.75/GB (3 GB) |
-| **Mid-Volume Rate (25-100 GB)** | ~\$4.00 to \$5.00/GB | ~\$4.00/GB (100 GB bundle) | **\$2.75 to \$3.50/GB** |
-| **High-Volume Bulk Floor** | Down to ~\$2.00/GB (1 TB+) | Down to **\$1.75/GB** (bulk) | Down to \$2.00/GB (1 TB) |
-| **Unused Traffic Rollover** | Resets monthly | **Never expires** | Resets monthly |
-| **Managed Scraper API** | Flagship <AffiliateLink id="oxylabsScraperApi" placement="inline_table">Web Scraper API</AffiliateLink> | Basic proxy focus | Available (smaller API suite) |
-| **Best Fit For** | Production B2B pipelines, tough anti-bot targets, AI RAG ingestion | Irregular crawls, testing, solo builders | Steady 10-250 GB/mo SaaS & agency scraping |
+| **Residential IPs (vendor claim)** | 175M+ | 100M+ | 64M+ |
+| **Smallest purchase** | $15/month (3 GB at $5/GB) | $9 for 10 GB | About $7.35 for 1 GB |
+| **100 GB** | About $400 | $85 | Up to $551 |
+| **Lowest published rate** | $2/GB on the $2,500 plan | $0.50/GB at 10 TB | $1.75/GB at 10 TB with a subscription |
+| **When traffic expires** | End of the monthly cycle | 30 days | Never |
+| **Managed scraping API** | Yes, from $0.50 per 1,000 results | Yes | Yes |
+| **Best fit** | Production pipelines | Steady work on a small budget | Irregular or seasonal jobs |
+
+Prices were checked in December 2026. Promotions are not included.
 
 ---
 
-## Real-World Monthly Cost Math (3 Practical Scenarios)
+## What each provider costs at 10, 100, and 500 GB
 
-Headline "starting from \$2/GB" banners hide how much you actually pay at indie or startup scale. Here is how realistic workloads compare:
+| Monthly traffic | SmartProxy | IPRoyal | Oxylabs |
+| :--- | :--- | :--- | :--- |
+| **10 GB** | $9 | About $55 | About $50 |
+| **100 GB** | $85 | Up to $551 | About $400 |
+| **500 GB** | About $410 | Up to $2,755 | About $1,750 |
 
-| Workload Scenario | Best Pick | Why the Math Wins |
-| :--- | :--- | :--- |
-| **5 GB over 3 months** (dev testing & bursty jobs) | **<AffiliateLink id="iproyal" placement="inline_math">IPRoyal</AffiliateLink>** | Buying 5-10 GB once with **zero expiration** beats losing unused monthly quota on expiring plans. |
-| **50 GB/month steady** (B2B lead & directory SaaS) | **<AffiliateLink id="smartproxy" placement="inline_math">Decodo / Smartproxy</AffiliateLink>** | Around **\$150/month (\$3.00/GB)** with 115M+ IPs and crisp city/ZIP targeting. |
-| **High-friction e-commerce, SERP, or AI agent feeds** | **<AffiliateLink id="oxylabsResidential" placement="inline_math">Oxylabs</AffiliateLink>** | Cleaner **175M+ IP pool** reduces failed retries, and the **Web Scraper API** eliminates headless browser maintenance. |
+The SmartProxy figure for 500 GB combines a 300 GB pack with two 100 GB packs. The Oxylabs figures assume extra traffic is billed at the plan's own rate. IPRoyal publishes no rate between 10 GB and 10 TB, so its 100 and 500 GB figures use the 10 GB rate. A larger order may cost less.
 
-Remember that **retry rate multiplies your real per-GB cost**. A \$3/GB proxy with a 60% success rate effectively costs **\$5/GB** once you count failed page loads and wasted compute. Plug your own monthly GB or page count into our interactive [2027 Residential Proxy Cost Calculator](/tools/residential-proxy-cost-calculator) to compare exact invoices with retry overhead included.
-
----
-
-## Oxylabs Review: Reliability, Uptime & Web Scraper API Pricing
-
-<AffiliateLink id="oxylabsResidential" placement="inline_review">Oxylabs</AffiliateLink> sits at the top of the market for reliability, uptime, compliance standards, and pool depth (**175M+ residential IPs**). Compared against enterprise peers like Bright Data, Oxylabs gives developers a cleaner onboarding path while keeping strong pass rates on hardened e-commerce, SERP, and travel sites.
-
-### Where Oxylabs Wins (Pros)
-
-- **Deepest Global Pool (175M+ IPs)**: Lower IP reuse means fewer CAPTCHAs, steady uptime, and cleaner pass rates on protected endpoints.
-- **Dedicated <AffiliateLink id="oxylabsScraperApi" placement="inline_review">Oxylabs Web Scraper API</AffiliateLink>**: Instead of managing Playwright clusters, TLS fingerprints, and proxy rotation yourself, send one HTTP request and receive parsed HTML or JSON (entry API tiers start around \$49/month with usage credits).
-- **Flexible Credit Ecosystem**: Higher tiers let engineering teams share monthly budgets across residential proxies and specialized scraper APIs.
-
-### Where Oxylabs Falls Short (Cons)
-
-- Monthly subscriptions reset unused traffic at the end of the billing cycle, so casual side projects rarely maximize their quota.
-- Entry per-GB rates sit higher than Decodo's 3-to-50 GB tiers unless you hit volume pricing or promotional entry tiers.
+Failed requests use bandwidth too. If a $3/GB proxy completes only 60% of your requests, you really pay $5/GB. A cheap pool stops being cheap when your targets block it. You can add a retry percentage in the [residential proxy cost calculator](/tools/residential-proxy-cost-calculator).
 
 ---
 
-## IPRoyal Review: Why Non-Expiring Traffic Beats Subscriptions for Solo Builders
+## Oxylabs: best for production scraping
 
-<AffiliateLink id="iproyal" placement="inline_review">IPRoyal</AffiliateLink> solves the #1 annoyance developers have with proxy vendors: watching paid gigabytes evaporate on the 1st of the month.
+<AffiliateLink id="oxylabsResidential" placement="inline_review">Oxylabs</AffiliateLink> is the most established of the three for business use. Its current plans are Starter at $15/month, Basic at $100, Flexible at $500, and Enterprise from $2,500. A plan gives you credits to spend on proxies or on the <AffiliateLink id="oxylabsScraperApi" placement="inline_review">Web Scraper API</AffiliateLink>.
 
-- **Traffic Never Expires**: Buy 10 GB or 50 GB once, use 2 GB this week while building an Actor or debugging selectors, and keep the remaining 8 GB waiting months later.
-- **Zero Monthly Commitment**: Ideal when you are still validating [low-competition Apify Actor ideas](/blog/profitable-apify-actor-ideas-low-competition) and do not have steady daily customer volume yet.
-- **Trade-off**: Its 64M-to-68M IP pool is smaller than Oxylabs (175M+) or Decodo (115M+), and single-GB entry rates (~$7/GB) only become ultra-cheap when buying larger bundles.
+**What you get**
 
----
+- 175M+ residential IPs, the largest pool in this comparison.
+- A scraping API that handles proxies, retries, and page rendering for you. Prices run from $0.50 per 1,000 results on small volumes, and custom sites that need JavaScript cost $1.50 per 1,000.
+- One balance for proxies and the API, so you can move spend between them.
 
-## Smartproxy (Decodo) Review: The Mid-Market Sweet Spot
+**What to watch**
 
-Rebranded as **Decodo**, <AffiliateLink id="smartproxy" placement="inline_review">Smartproxy</AffiliateLink> hits the cleanest middle ground between budget accessibility and enterprise breadth.
-
-- **115M+ Residential IPs**: Enough global coverage and city/ZIP targeting for serious SEO rank tracking, price monitoring, and SaaS enrichment.
-- **Aggressive Mid-Tier Rates**: Pay-as-you-go at \$4.00/GB and 10-to-100 GB monthly plans between **\$2.75 and \$3.50/GB** undercut most legacy enterprise tiers cleanly.
-- **Trade-off**: Monthly subscription bandwidth resets every billing cycle, so you should estimate consistent monthly usage before locking into a larger tier.
+- There is no pay-as-you-go option now, and unused credits expire at the end of the cycle.
+- Free trials are given on request, after approval.
+- At 100 GB it costs several times more than SmartProxy.
 
 ---
 
-## Raw Residential Proxies vs Web Scraper APIs for AI Agents
+## IPRoyal: best when your traffic is irregular
 
-If you are building **autonomous AI agents, MCP tools, or RAG pipelines** (see [Building Autonomous AI Agents With Next.js & n8n](/blog/building-autonomous-ai-agents-nextjs-n8n)), decide early between raw proxies and a managed scraping API:
+<AffiliateLink id="iproyal" placement="inline_review">IPRoyal</AffiliateLink> traffic does not expire. Buy 10 GB, use 2 GB while you build a scraper, and the other 8 GB is still there months later.
 
-- **Use Raw Residential Proxies** (IPRoyal, Decodo, or Oxylabs Residential) when you already control fast HTTP/`CheerioCrawler` scripts and want rock-bottom unit costs per 1,000 records (as detailed in [How Much Can Developers Earn from Apify Actors?](/blog/how-much-can-developers-earn-from-apify-actors)).
-- **Use <AffiliateLink id="oxylabsScraperApi" placement="inline_body">Oxylabs Web Scraper API</AffiliateLink>** when your AI agent needs reliable, fresh web context from heavily protected sites without your team maintaining headless Chrome clusters or anti-bot patches every week.
+**What you get**
+
+- Traffic you can hold for as long as you need.
+- No monthly commitment, which helps while you are still testing [Apify Actor ideas](/blog/profitable-apify-actor-ideas-low-competition).
+- A 5% discount if you choose a recurring order.
+
+**What to watch**
+
+- The pool is the smallest of the three, at 64M+ IPs.
+- At steady monthly volume you pay for flexibility you may not need.
 
 ---
 
-## Final Verdict: Which Proxy Provider Should You Buy?
+## SmartProxy: lowest price, less public evidence
 
-- **Buy <AffiliateLink id="oxylabsResidential" placement="verdict">Oxylabs Residential Proxies</AffiliateLink> or <AffiliateLink id="oxylabsScraperApi" placement="verdict">Oxylabs Web Scraper API</AffiliateLink>** if scraping directly powers customer revenue, hits tough anti-bot defenses, or feeds production AI agents where uptime beats saving \$1/GB.
-- **Buy <AffiliateLink id="iproyal" placement="verdict">IPRoyal</AffiliateLink>** if your traffic is irregular, seasonal, or still in early prototyping and you never want unused GBs to expire.
-- **Buy <AffiliateLink id="smartproxy" placement="verdict">Smartproxy (Decodo)</AffiliateLink>** if you run steady 10 GB to 250 GB/month crawls and want the sharpest mid-market price per gigabyte.
+<AffiliateLink id="smartproxy" placement="inline_review">SmartProxy</AffiliateLink> (smartproxy.ai) sells residential traffic in packs: $9 for 10 GB, $52 for 60 GB, $85 for 100 GB, $240 for 300 GB, and $750 for 1 TB.
 
-Migrating off an enterprise contract or also comparing Web Unlocker, AI-native scrapers, and self-hosted stacks? Read our full [Best Bright Data Alternatives (2027)](/blog/best-bright-data-alternatives) guide.
+**What you get**
+
+- The lowest price per GB here at every volume I checked.
+- Country, state, and city targeting, with HTTP and SOCKS5 support.
+- Sticky sessions that typically hold for 5 to 120 minutes.
+
+**What to watch**
+
+- The company claims 100M+ IPs and a 99.5% success rate. I could not find independent tests that confirm either number.
+- Packs last 30 days, so buy close to what you will use.
+- Some categories, including finance and government sites, are not supported.
+
+Buy the 10 GB pack first and measure your own success rate before moving a production job.
+
+---
+
+## Raw proxies or a scraping API for AI agents?
+
+If you are building AI agents, MCP tools, or RAG pipelines, decide this before you pick a vendor.
+
+- **Use raw residential proxies** when you already have working HTTP scrapers and want the lowest cost per record. The margins are covered in [how much developers earn from Apify Actors](/blog/how-much-can-developers-earn-from-apify-actors).
+- **Use a managed API** such as <AffiliateLink id="oxylabsScraperApi" placement="inline_body">Oxylabs Web Scraper API</AffiliateLink> when an agent needs a protected page on demand and nobody on your team wants to maintain browsers.
+
+For the agent side of the setup, see [building autonomous AI agents with Next.js and n8n](/blog/building-autonomous-ai-agents-nextjs-n8n).
+
+---
+
+## Which one should you buy?
+
+- **Buy <AffiliateLink id="oxylabsResidential" placement="verdict">Oxylabs</AffiliateLink>** if scraping supports paying customers and you want a large pool, an API, and account support.
+- **Buy <AffiliateLink id="iproyal" placement="verdict">IPRoyal</AffiliateLink>** if your traffic comes in bursts and you hate losing unused gigabytes.
+- **Buy <AffiliateLink id="smartproxy" placement="verdict">SmartProxy</AffiliateLink>** if price comes first and you can test a small pack before you commit.
+
+Still deciding between more vendors? The [Bright Data alternatives guide](/blog/best-bright-data-alternatives) also covers Webshare, Apify, Firecrawl, and self-hosted tools.
 
 ---
 
 ## Frequently Asked Questions
 
-### Which is better for web scraping in 2027: Oxylabs, IPRoyal, or Smartproxy (Decodo)?
+### Which is better for web scraping in 2027: Oxylabs, IPRoyal, or SmartProxy?
 
-Oxylabs is best for high-scale production scraping and managed Web Scraper API workflows across 175M+ IPs. Smartproxy (Decodo) offers the strongest mid-volume per-GB value (10-250 GB/mo), while IPRoyal wins for irregular workloads because its traffic never expires.
+Oxylabs suits production scraping because it has the largest pool of the three and a managed API. SmartProxy is the cheapest at $85 for 100 GB. IPRoyal is better for irregular work because its traffic never expires.
 
 ### Does Oxylabs residential proxy traffic expire?
 
-Yes, standard Oxylabs monthly proxy plans reset unused bandwidth at the end of each billing cycle. If you run sporadic jobs where traffic sits idle for weeks, IPRoyal's non-expiring rollover model avoids wasted spend.
+Yes. Oxylabs plans give you monthly credits, and unused credits expire at the end of the billing cycle. If your traffic sits idle for weeks, IPRoyal is a better fit.
 
-### Is Smartproxy now called Decodo?
+### Is SmartProxy the same company as Decodo?
 
-Yes. Smartproxy rebranded to Decodo while keeping its 115M+ residential IP pool, pay-as-you-go \$4/GB wallet option, and mid-tier monthly plans ranging from \$2.75 to \$3.75/GB.
+No. This guide covers SmartProxy at smartproxy.ai. Decodo used the Smartproxy name in the past at a different domain, and it says it now operates only under its own Decodo domains. Reviews written about one do not apply to the other.
 
-### When should developers use Oxylabs Web Scraper API instead of raw residential proxies?
+### When should I use Oxylabs Web Scraper API instead of residential proxies?
 
-Choose Oxylabs Web Scraper API when target websites deploy strict JavaScript challenges, dynamic rendering, or frequent layout checks, letting you fetch clean HTML or parsed JSON over a single API call without maintaining Playwright infrastructure.
+Use the API when your targets need JavaScript rendering or block simple requests, and you would rather pay per result than maintain browsers. Prices start at $0.50 per 1,000 results.
 
-### Which proxy provider is cheapest for low-volume scraping or prototyping?
+### Which proxy provider is cheapest for small projects?
 
-For sporadic sub-10 GB prototyping stretched across multiple months, IPRoyal is usually cheapest in real dollars because unused gigabytes never expire. For steady 3 GB to 50 GB monthly usage, Decodo (Smartproxy) starts lower at \$3.00 to \$3.75/GB.
+SmartProxy has the lowest price if you use the traffic within 30 days, at $9 for 10 GB. If 10 GB will last you several months, IPRoyal may cost less overall because nothing expires.
 
-### How does Oxylabs vs Decodo compare to Bright Data for web scraping?
+### Which proxies work best for AI agents and MCP tools?
 
-Bright Data targets large enterprise compliance teams with complex custom contracts and higher setup overhead. For indie founders, agencies, and mid-size engineering teams, Oxylabs (175M+ IPs + Web Scraper API) and Decodo/Smartproxy (115M+ IPs at \$2.75-\$4.00/GB) deliver faster self-serve onboarding with lower friction.
-
-### What proxy setup works best for AI agents and MCP data tools?
-
-Lightweight HTTP scrapers paired with residential proxies give the lowest cost per query on open B2B directories, while managed endpoints like Oxylabs Web Scraper API provide faster reliability when an AI agent must fetch protected live web pages on demand.
+Residential proxies with a simple HTTP scraper cost the least on open sites. A managed API is easier when an agent must fetch protected pages on demand.
 
 <NewsletterCallout
-  context="I share data-backed breakdowns on web scraping economics, AI agents, and developer distribution in The Art of Visibility."
+  context="I write about web scraping costs, AI agents, and developer distribution in The Art of Visibility."
   serviceNote="Building a custom web scraper, Apify Actor, or AI data extraction pipeline?"
   serviceSlug="blog-proxy-comparison"
 />

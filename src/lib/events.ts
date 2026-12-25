@@ -34,5 +34,11 @@ export function trackEvent(input: Event) {
   const event = eventSchema.parse(input)
   if (event && typeof window !== "undefined") {
     posthog.capture(event.name, event.properties)
+
+    // GA4 follows the visitor's consent choice through gtag consent mode.
+    const { gtag } = window as typeof window & {
+      gtag?: (...args: unknown[]) => void
+    }
+    gtag?.("event", event.name, event.properties ?? {})
   }
 }

@@ -1,12 +1,11 @@
 ---
-title: Server Components vs Client Components in Next.js - When to Use Each
+title: "Server vs Client Components in Next.js: When to Use Each"
 description: Clear mental model for Server vs Client Components in Next.js App Router, reducing JS bundle size while keeping interactive islands fast.
 image: https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop
 imageAlt: Code editor displaying TypeScript and React Server Components boundaries in Next.js App Router
 category: Web development
 createdAt: 2026-08-04
 updatedAt: 2026-12-19
-new: true
 ---
 
 If you're building with the Next.js App Router, you've probably hit this moment: something breaks, you slap `"use client"` at the top of the file, and it works. That reflex is understandable, and expensive. Every Client Component ships JavaScript the browser must download, parse, and hydrate. Choosing the wrong boundary is one of the fastest ways to slow a modern React app down.

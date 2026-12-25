@@ -1,10 +1,10 @@
 ---
 title: "VizioRoom: AI-Powered Interior Designer"
-description: "AI interior design SaaS built with Next.js, Clerk auth, Replicate image generation, Paddle credit billing, Appwrite storage, and Firebase."
+description: "AI interior design SaaS built with Next.js, Clerk auth, Replicate image generation, Paddle credit billing, Appwrite storage, and Neon Postgres."
 image: /project-showcase/vizioroom-showcase.png
 imageAlt: "VizioRoom AI interior designer web application transforming uploaded room photos into custom aesthetic styles"
 createdAt: "2024-12-01"
-updatedAt: "2026-12-16"
+updatedAt: "2026-12-25"
 ---
 
 ## Features
@@ -15,7 +15,7 @@ updatedAt: "2026-12-16"
 - **Custom Style Options** — Modern, Minimal, Bohemian, etc.
 - **Optional Prompts** — Add personal notes to guide AI
 - **Credit-Based System** — Purchase credits via Paddle gateway
-- **Cloud Storage** using Appwrite & Firebase
+- **Image Storage** using Appwrite
 
 ---
 
@@ -27,7 +27,7 @@ updatedAt: "2026-12-16"
 | **Clerk**      | User Authentication              |
 | **Replicate**  | AI Model for Room Redesigns      |
 | **Paddle**     | Payment Gateway for Credits      |
-| **Firebase**   | Room Metadata/Realtime Database  |
+| **Neon + Drizzle** | User, Credit & Design Data    |
 | **Appwrite**   | File & Image Storage             |
 | **Tailwind CSS**| Styling and UI                  |
 
@@ -51,7 +51,7 @@ Select from pre-defined interior styles such as:
 - Custom (via prompt)
 
 ### 4. Let AI Work Its Magic
-Using the Replicate API, your image is transformed into a stunning design based on your choices.
+Using the Replicate API, your image is transformed into a new design based on your choices.
 
 ### 5. Save & Download
 Save your new room design or download it for future inspiration.
@@ -107,14 +107,13 @@ Users upload a photo of any room, pick a design style or enter a custom prompt, 
 Each redesign deducts one credit from the user's account; purchasing credit packs runs through Paddle checkout with server-verified webhooks updating user balances.
 
 ### What database and authentication stack powers VizioRoom?
-VizioRoom uses Clerk for account authentication, Appwrite for file storage, and NeonDB/Firebase for user and design metadata.
+VizioRoom uses Clerk for account authentication, Appwrite for file storage, and Neon Postgres with Drizzle ORM for users, credits, and design records.
 
 ---
 
 ## Links
 
 - [Live Demo](https://vizio-room-designer.vercel.app/)
-- [GitHub](https://github.com/Kashan-2912/ai-interior-designer)
 
 <NewsletterCallout
   context="Follow The Art of Visibility for AI image pipelines, SaaS billing architecture, and search growth playbooks."

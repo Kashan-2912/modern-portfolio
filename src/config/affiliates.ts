@@ -55,7 +55,7 @@ export const AFFILIATES = {
     isAffiliate: true,
   },
   smartproxy: {
-    name: "Smartproxy (Decodo)",
+    name: "SmartProxy",
     url: "https://www.smartproxy.ai/register/?invitation_code=RYGQ8S",
     network: "direct",
     category: "proxies",

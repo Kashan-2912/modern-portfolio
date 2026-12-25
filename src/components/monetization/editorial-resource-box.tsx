@@ -134,8 +134,8 @@ export function EditorialResourceBox({
     <aside
       className={
         variant === "tldr"
-          ? "not-prose my-6 rounded-xl border border-edge bg-muted/30 p-4 sm:p-5"
-          : "not-prose my-6 rounded-xl border border-edge bg-muted/20 p-4 sm:p-5"
+          ? "group/resource-box not-prose my-6 rounded-xl border border-edge bg-muted/30 p-4 sm:p-5"
+          : "group/resource-box not-prose my-6 rounded-xl border border-edge bg-muted/20 p-4 sm:p-5"
       }
     >
       <div className="mb-3 space-y-1">
@@ -168,9 +168,9 @@ export function EditorialResourceBox({
       </ul>
 
       {showDisclosure && (
-        <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground/80">
-          Disclosure: Some reference links above are affiliate or referral links.
-          They cost you nothing extra and help fund independent testing.
+        <p className="mt-3 hidden text-[11px] leading-relaxed text-muted-foreground/80 group-has-[a[rel~=sponsored]]/resource-box:block">
+          Some links above are affiliate links. I may earn a commission if you
+          buy, at no extra cost to you.
         </p>
       )}
     </aside>

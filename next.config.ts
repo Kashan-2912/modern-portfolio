@@ -50,27 +50,33 @@ const nextConfig: NextConfig = {
     ]
   },
   async rewrites() {
-    return [
-      {
-        source: "/blog/:slug.mdx",
-        destination: "/doc.mdx/:slug",
-      },
-      {
-        source: "/blog/:slug",
-        destination: "/doc.mdx/:slug",
-        has: [
-          {
-            type: "header",
-            key: "accept",
-            value: "(?<accept>.*text/markdown.*)",
-          },
-        ],
-      },
-      {
-        source: "/rss",
-        destination: "/blog/rss",
-      },
-    ]
+    return {
+      // Must run before the prerendered article, or the HTML page wins.
+      beforeFiles: [
+        {
+          source: "/blog/:slug((?!rss$)[^/.]+)",
+          destination: "/doc.mdx/:slug",
+          has: [
+            {
+              type: "header",
+              key: "accept",
+              value: "(?<accept>.*text/markdown.*)",
+            },
+          ],
+        },
+      ],
+      afterFiles: [
+        {
+          source: "/blog/:slug.mdx",
+          destination: "/doc.mdx/:slug",
+        },
+        {
+          source: "/rss",
+          destination: "/blog/rss",
+        },
+      ],
+      fallback: [],
+    }
   },
   async headers() {
     return [

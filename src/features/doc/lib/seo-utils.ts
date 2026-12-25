@@ -15,10 +15,21 @@ export function getReadingTimeMinutes(wordCount: number): number {
 }
 
 export function stripMarkdownFormatting(text: string): string {
+  // Odd segments are inline code: keep them exactly as written.
   return text
-    .replace(/<[^>]+>/g, " ")
+    .split(/`([^`]+)`/)
+    .map((segment, index) =>
+      index % 2 === 1
+        ? segment
+        : segment
+            .replace(/<\/?[A-Za-z][^>]*>/g, "")
+            .replace(/\*\*|__|~~/g, "")
+            .replace(/(^|[^\w*])[*_](\S(?:[^*_]*\S)?)[*_](?![\w*])/g, "$1$2")
+            .replace(/\\([\\$*_{}[\]()<>#~|])/g, "$1")
+    )
+    .join("`")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/[*_`~]/g, "")
+    .replace(/`/g, "")
     .replace(/\s+/g, " ")
     .trim()
 }
@@ -46,17 +57,20 @@ export function extractFaqsFromMdx(
     const current = matches[i]
     const next = matches[i + 1]
     const question = stripMarkdownFormatting(current[1])
-    const rawBlock = faqSection.slice(
-      (current.index ?? 0) + current[0].length,
-      next ? next.index : faqSection.length
-    )
+    const rawBlock = faqSection
+      .slice(
+        (current.index ?? 0) + current[0].length,
+        next ? next.index : faqSection.length
+      )
+      // Promo cards sit after the last answer and are not part of it.
+      .replace(/<EditorialResourceBox[\s\S]*?<\/EditorialResourceBox>/g, "")
+      .replace(/<[A-Z]\w*(?:[^>"']|"[^"]*"|'[^']*')*\/>/g, "")
     const answerLines = rawBlock
       .split(/\r?\n/)
       .filter((line) => {
         const trimmed = line.trim()
         return (
           trimmed !== "---" &&
-          !trimmed.startsWith("<") &&
           !trimmed.startsWith("*Enjoyed") &&
           !trimmed.startsWith("*Building") &&
           !trimmed.startsWith("*Have you")

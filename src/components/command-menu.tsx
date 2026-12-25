@@ -102,8 +102,8 @@ const MENU_LINKS: CommandLinkItem[] = [
       "proxy",
       "Bright Data",
       "Oxylabs",
-      "Decodo",
-      "Smartproxy",
+      "SmartProxy",
+      "Webshare",
       "IPRoyal",
       "bandwidth",
     ],
@@ -133,7 +133,7 @@ const PORTFOLIO_LINKS: CommandLinkItem[] = [
   },
   {
     title: "Projects",
-    href: "/#projects",
+    href: "/projects",
     icon: BoxIcon,
   },
   {

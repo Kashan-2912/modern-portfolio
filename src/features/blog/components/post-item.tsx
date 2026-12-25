@@ -2,14 +2,14 @@ import { format } from "date-fns"
 import Image from "next/image"
 import Link from "next/link"
 
-import type { Doc } from "@/features/doc/types/document"
+import type { PostPreview } from "@/features/doc/types/document"
 import { cn } from "@/lib/utils"
 
 export function PostItem({
   post,
   shouldPreloadImage,
 }: {
-  post: Doc
+  post: PostPreview
   shouldPreloadImage?: boolean
 }) {
   return (
@@ -29,7 +29,8 @@ export function PostItem({
             width={1200}
             height={630}
             quality={85}
-            priority={shouldPreloadImage}
+            sizes="(min-width: 768px) 368px, (min-width: 640px) 50vw, 100vw"
+            loading={shouldPreloadImage ? "eager" : "lazy"}
           />
 
           <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-black/10 ring-inset dark:ring-white/10" />
