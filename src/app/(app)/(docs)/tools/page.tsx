@@ -7,11 +7,12 @@ import { SITE_INFO } from "@/config/site"
 import { pageAlternates, socialMetadata } from "@/lib/social-metadata"
 
 import { calculateEditorCosts } from "./ai-podcast-video-editor-cost-calculator/pricing"
+import { calculateApifyCosts } from "./apify-cost-calculator/pricing"
 import { quote } from "./newsletter-cost-calculator/pricing"
 import { calculateProxyCosts } from "./residential-proxy-cost-calculator/pricing"
 
 const TOOLS_DESCRIPTION =
-  "Free interactive cost calculators for developers and creators. Compare 2027 residential proxy rates, AI video/podcast editors, and newsletter bills with zero signup."
+  "Free interactive cost calculators for developers and creators. Compare Apify plans, residential proxies, AI video editors, and newsletter bills. No signup."
 
 export const metadata: Metadata = {
   title: { absolute: "Free Developer & Creator Cost Calculators (2027)" },
@@ -74,7 +75,26 @@ export default function Tools() {
     (r) => r.id === "async" || r.id === "descript" || r.id === "riverside"
   )
 
+  const apifyPreview = calculateApifyCosts(
+    { mode: "store", actorId: "google-maps", results: 25000 },
+    false
+  ).rows.filter((r) => r.fits)
+
   const tools: ToolCardItem[] = [
+    {
+      href: "/tools/apify-cost-calculator",
+      category: "Web Scraping",
+      title: "Apify pricing calculator (2027)",
+      description:
+        "Pick an Actor and a monthly volume, or price your own scraper, to see the cost on every Apify plan.",
+      caption: "25,000 Google Maps places · monthly billing",
+      rows: apifyPreview.map((row, idx) => ({
+        label: row.name,
+        value: row.total,
+        highlight: idx === 0,
+      })),
+      maxValue: Math.max(...apifyPreview.map((r) => r.total), 1),
+    },
     {
       href: "/tools/ai-podcast-video-editor-cost-calculator",
       category: "Video & Podcast",
