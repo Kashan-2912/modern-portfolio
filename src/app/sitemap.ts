@@ -11,6 +11,7 @@ const STATIC_PAGES = {
   "/privacy": "2026-12-25",
   "/testimonials": "2026-12-25",
   "/tools": "2026-12-25",
+  "/tools/apify-cost-calculator": "2026-12-25",
   "/tools/newsletter-cost-calculator": "2026-12-25",
   "/tools/residential-proxy-cost-calculator": "2026-12-25",
   "/tools/ai-podcast-video-editor-cost-calculator": "2026-12-25",

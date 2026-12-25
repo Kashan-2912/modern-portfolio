@@ -111,7 +111,11 @@ export default function Page() {
           If your team spends more engineering hours fixing headless browser
           fingerprints and CAPTCHAs than building product features, a managed
           Web Scraper API or turnkey Actor often beats raw proxy billing. You
-          can also explore{" "}
+          can price that option in the{" "}
+          <Link href="/tools/apify-cost-calculator">
+            Apify pricing calculator
+          </Link>
+          , or explore{" "}
           <Link href="/blog/how-much-can-developers-earn-from-apify-actors">
             how developers monetize Apify Actors
           </Link>{" "}

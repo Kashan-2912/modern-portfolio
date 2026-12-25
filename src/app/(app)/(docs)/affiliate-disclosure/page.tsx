@@ -25,7 +25,8 @@ export default function AffiliateDisclosurePage() {
       <ul>
         <li>Amazon Associates</li>
         <li>Async, MailCheap, and Semrush</li>
-        <li>Oxylabs, IPRoyal, and SmartProxy</li>
+        <li>Apify</li>
+        <li>Oxylabs, IPRoyal, and SmartProxy (smartproxy.ai)</li>
         <li>Educative and Udemy</li>
         <li>Railway (referral credits)</li>
       </ul>

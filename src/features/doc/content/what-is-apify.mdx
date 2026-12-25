@@ -1,0 +1,194 @@
+---
+title: "What Is Apify? Uses, Cost, and Safety (2027)"
+description: "What Apify is, how Actors work, what people use it for, and what it costs. Includes a plain account of the November 2026 security breach and who should skip it."
+image: /blogs/what-is-apify.jpg
+imageAlt: "Illustration of a web page passing through an Apify Actor and coming out as a table of rows"
+imageCaption: "An Actor takes an input, such as a search term, and returns structured data."
+category: guides
+createdAt: 2026-12-25
+updatedAt: 2026-12-25
+new: true
+---
+
+<Callout title="At a Glance">
+
+**Apify is a cloud platform for collecting data from websites.** You pick a ready-made tool called an **Actor**, give it an input such as a search term, and download the results as a table or JSON. You can also run scrapers you write yourself.
+
+- **Used for**: lead lists, price checks, reviews, social media data, and data for AI apps.
+- **Cost**: free plan with $5 of usage a month, then $19 a month and up.
+- **Legit**: yes. It was founded in 2015 and is based in Prague.
+- **Know before you sign up**: it had a serious security breach in November 2026, covered below.
+
+</Callout>
+
+This guide uses Apify's own documentation, prices, and incident report, plus public reviews, all read in December 2026.
+
+---
+
+## What does Apify do?
+
+Many websites show useful data but give you no easy way to download it. Apify runs a program that opens the pages, reads the data, and saves it in a clean format. That is called web scraping.
+
+It has two parts:
+
+- **A marketplace.** The <AffiliateLink id="apifyStore" placement="what_it_does">Apify Store</AffiliateLink> lists more than 160,000 tools by Apify's count. Some are made by Apify and most by outside developers.
+- **A cloud platform.** It provides the servers, proxies, schedules, and storage, so you don't have to set those up.
+
+## What is an Apify Actor?
+
+An Actor is a small program that does one job on Apify's servers. Google Maps Scraper is an Actor, and so is Instagram Scraper.
+
+Every Actor works the same way:
+
+1. **You give it an input.** For example, "dentists" in "Austin, Texas", up to 200 results.
+2. **It runs in the cloud.** You can close your laptop.
+3. **You get a dataset.** Download it as CSV, Excel, or JSON, or send it to another app through the API.
+
+You can start a run by hand, on a schedule, from your own code, or by [asking Claude to do it](/blog/claude-web-scraping-apify-mcp).
+
+## What is Apify used for?
+
+| Goal | Example | Typical Actor |
+| :--- | :--- | :--- |
+| <AffiliateLink id="apifyLeads" placement="use_case_table">Lead generation</AffiliateLink> | Find local businesses with phone numbers and websites | Google Maps Scraper |
+| Review tracking | Collect customer reviews for several branches | Google Maps Reviews Scraper |
+| Social media research | Compare posts under a hashtag | Instagram Scraper, TikTok Scraper |
+| Price checks | Record competitor prices every week | Amazon Product Scraper |
+| <AffiliateLink id="apifyAiData" placement="use_case_table">Data for AI apps</AffiliateLink> | Turn a help center into text a chatbot can use | Website Content Crawler |
+| Search tracking | Save Google results for a list of keywords | Google Search Scraper |
+
+---
+
+## How much does Apify cost?
+
+The free plan gives you $5 of usage each month without a credit card. Paid plans are $19, $199, and $999 a month, and each includes usage worth the same as its fee.
+
+Most popular Actors charge per result. On the $19 plan, 1,000 Google Maps places cost $3 and 1,000 Instagram results cost $2.30. The [Apify pricing guide](/blog/apify-pricing) has more examples, and the [calculator](/tools/apify-cost-calculator) works out your own total.
+
+<AffiliateLink glow id="apifySignup" placement="after_cost">Try Apify's free plan</AffiliateLink>
+
+---
+
+## Is Apify legit?
+
+Yes. Apify Technologies s.r.o. is a registered company in Prague, Czech Republic, and has been running since 2015. In December 2026 it scored 4.8 out of 5 on Trustpilot from 927 reviews.
+
+Reviewers often praise the large choice of Actors and the time saved. The usual complaints are about costs that need watching, unused credits that expire, and unexpected charges from automated runs. You can avoid most of that by setting a spending limit.
+
+Quality also varies between Actors, because outside developers make most of them. Before you pay for one, check its rating, its number of users, and when it was last updated.
+
+## Is Apify safe?
+
+Apify has a SOC 2 Type II report and says it follows GDPR and CCPA. It also had a **serious security breach on November 9 and 10, 2026**, and you should know about it before you store anything sensitive there.
+
+According to [Apify's own report](https://blog.apify.com/apify-security-incident-november-2026/):
+
+- **Scale**: 476,551 accounts were affected in some way.
+- **What was read**: 356,809 account records, which include names, emails, billing details, hashed (scrambled) passwords, and two-factor login secrets. For 627 accounts, the attacker also read stored datasets.
+- **What was not accessed**: full card numbers, plain-text passwords, identity documents, and secret Actor inputs.
+- **What Apify did**: it closed all sessions within 47 minutes of detecting the attack, replaced at-risk API tokens and proxy passwords, and emailed each affected user.
+
+The report is detailed, which is a good sign, but the breach was large. If you use Apify:
+
+- **Had an account in November 2026?** Change your password there and anywhere you reused it. Set up two-factor login again if Apify emailed you about it.
+- **Use a password you use nowhere else**, and turn on two-factor login.
+- **Never paste an API token into Actor code.** The attack began with a staff token left in public code.
+- **Download your data and delete old datasets**, especially if they contain personal details.
+- **Ignore emails asking for your password or login codes.** Apify says it never asks for them.
+
+## Is Apify legal?
+
+Using Apify is legal, but you are responsible for what you collect. Its terms say the customer must follow the law and may only process data they are allowed to access.
+
+Public business facts, such as opening hours or product prices, carry less risk. Take more care with personal data, content behind a login, and copyrighted text or images. Privacy laws such as GDPR can apply to names and emails even when they are public. This is general information, so ask a lawyer about a large or sensitive project.
+
+---
+
+## Apify pros and cons
+
+**What it does well**
+
+- You can get data from popular sites without writing code.
+- The free plan is enough for a real test.
+- It handles servers, proxies, schedules, and exports in one place.
+- It connects to AI tools such as Claude through [MCP](/blog/claude-web-scraping-apify-mcp).
+
+**Where it falls short**
+
+- Costs are harder to predict than a flat subscription.
+- Unused monthly usage expires.
+- The jump from $19 to $199 a month is steep.
+- Actor quality depends on the developer, and an Actor can stop working when a site changes.
+- The November 2026 breach is a fair reason to limit what you store there.
+
+## Who should use Apify, and who shouldn't?
+
+**Use it if** you need data from well-known sites, you want results today, or you are building an AI tool that needs live web data.
+
+**Skip it if** you scrape one simple site at high volume, you need a fixed monthly price, or your company can't send data to an outside service. Look at the [best Apify alternatives](/blog/apify-alternatives) or the [best web scraping tools](/blog/best-web-scraping-tools) instead.
+
+Developers can also sell their own Actors. See [how much developers earn from Apify](/blog/how-much-can-developers-earn-from-apify-actors).
+
+## How to use Apify: your first run
+
+<Steps>
+
+<Step>Create a free account</Step>
+
+Sign up for the <AffiliateLink id="apifySignup" placement="first_run">free plan</AffiliateLink>. You don't need a card.
+
+<Step>Choose an Actor</Step>
+
+Search the Store for the site you need. Compare the rating, the number of users, and the price per 1,000 results.
+
+<Step>Start small</Step>
+
+Enter your search and limit it to 10 or 20 results. Turn off add-ons for the first run.
+
+<Step>Check the data and the cost</Step>
+
+Open the dataset and look for missing fields. Then check what the run cost and multiply it by the volume you need.
+
+<Step>Export or schedule it</Step>
+
+Download the file, or set a schedule if you need fresh data every day or week.
+
+</Steps>
+
+---
+
+## Frequently Asked Questions
+
+### What is Apify in simple terms?
+
+Apify is an online service that collects data from websites for you. You choose a ready-made tool, tell it what to look for, and download the results as a spreadsheet or JSON file.
+
+### What is Apify used for?
+
+People use it to build lead lists, track prices and reviews, study social media, and collect web content for AI apps and chatbots.
+
+### Is Apify free?
+
+Apify has a free plan with $5 of usage a month and no credit card. Paid plans start at $19 a month.
+
+### Is Apify legit and safe?
+
+Apify is a real company founded in 2015. It had a large security breach in November 2026 that affected 476,551 accounts. Apify says no plain-text passwords or full card numbers were accessed. Use a unique password, turn on two-factor login, and don't keep sensitive data there.
+
+### Do I need to know how to code to use Apify?
+
+No. You can run ready-made Actors by filling in a form. You need code only to build your own Actor or connect Apify to your own software.
+
+### Is Apify owned by Google?
+
+No. Apify is run by Apify Technologies s.r.o., a separate company in Prague. Its Google Maps and Google Search Actors are not Google products.
+
+### What is the difference between Apify and Firecrawl?
+
+Apify has ready-made tools for specific sites, such as Google Maps or Instagram. Firecrawl turns almost any web page into clean text for AI apps through one API.
+
+<NewsletterCallout
+  context="I write about web scraping, AI agents, and technical SEO in The Art of Visibility."
+  serviceNote="Need a data pipeline built on Apify or your own servers?"
+  serviceSlug="blog-what-is-apify"
+/>

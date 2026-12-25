@@ -34,6 +34,7 @@ const AFFILIATE_QUERY_KEYS = [
   "tag",
   "aff",
   "via",
+  "fpr",
 ]
 
 function shouldSkipUtm(href: string): boolean {

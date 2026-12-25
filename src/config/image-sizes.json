@@ -191,6 +191,14 @@
     "width": 1200,
     "height": 800
   },
+  "/blogs/apify-alternatives.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/blogs/apify-pricing.jpg": {
+    "width": 1200,
+    "height": 630
+  },
   "/blogs/best-ai-glasses-with-hud-display-students-engineers.jpg": {
     "width": 1200,
     "height": 630
@@ -207,6 +215,14 @@
     "width": 1200,
     "height": 630
   },
+  "/blogs/best-web-scraping-api.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/blogs/best-web-scraping-tools.jpg": {
+    "width": 1200,
+    "height": 630
+  },
   "/blogs/building-autonomous-ai-agents-nextjs-n8n.jpg": {
     "width": 1376,
     "height": 768
@@ -214,6 +230,10 @@
   "/blogs/can-meta-ai-glasses-solve-math-problems.jpg": {
     "width": 1376,
     "height": 768
+  },
+  "/blogs/claude-web-scraping-apify-mcp.jpg": {
+    "width": 1200,
+    "height": 630
   },
   "/blogs/educative-github-student-pack-free-6-months-guide.jpg": {
     "width": 1200,
@@ -258,6 +278,10 @@
   "/blogs/vercel-vs-cloudflare-free-tier-comparison.jpg": {
     "width": 1376,
     "height": 768
+  },
+  "/blogs/what-is-apify.jpg": {
+    "width": 1200,
+    "height": 630
   },
   "/duck.webp": {
     "width": 768,

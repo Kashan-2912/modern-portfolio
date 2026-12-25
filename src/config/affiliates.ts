@@ -12,6 +12,7 @@ export type AffiliateCategory =
   | "hosting"
   | "book"
   | "automation"
+  | "scraping"
   | "seo"
   | "education"
   | "newsletter"
@@ -54,6 +55,8 @@ export const AFFILIATES = {
     category: "proxies",
     isAffiliate: true,
   },
+  // smartproxy.ai is not Decodo. Decodo is the new name of smartproxy.com, and
+  // it lists only decodo.com and decodo.cn as its own domains.
   smartproxy: {
     name: "SmartProxy",
     url: "https://www.smartproxy.ai/register/?invitation_code=RYGQ8S",
@@ -80,6 +83,55 @@ export const AFFILIATES = {
     url: "https://oxylabs.go2cloud.org/SH7v",
     network: "direct",
     category: "proxies",
+    isAffiliate: true,
+  },
+  apify: {
+    name: "Apify",
+    url: "https://www.apify.com?fpr=lhqc7t",
+    network: "direct",
+    category: "scraping",
+    isAffiliate: true,
+  },
+  apifyPricing: {
+    name: "Apify Pricing",
+    url: "https://apify.com/pricing?fpr=lhqc7t",
+    network: "direct",
+    category: "scraping",
+    isAffiliate: true,
+  },
+  apifySignup: {
+    name: "Apify Free Plan",
+    url: "https://console.apify.com/sign-up?fpr=lhqc7t",
+    network: "direct",
+    category: "scraping",
+    isAffiliate: true,
+  },
+  apifyStore: {
+    name: "Apify Store",
+    url: "https://apify.com/store?fpr=lhqc7t",
+    network: "direct",
+    category: "scraping",
+    isAffiliate: true,
+  },
+  apifyMcp: {
+    name: "Apify MCP Server",
+    url: "https://mcp.apify.com/?fpr=lhqc7t",
+    network: "direct",
+    category: "scraping",
+    isAffiliate: true,
+  },
+  apifyAiData: {
+    name: "Apify for AI Data",
+    url: "https://apify.com/use-cases/data-for-generative-ai?fpr=lhqc7t",
+    network: "direct",
+    category: "scraping",
+    isAffiliate: true,
+  },
+  apifyLeads: {
+    name: "Apify for Lead Generation",
+    url: "https://apify.com/use-cases/lead-generation?fpr=lhqc7t",
+    network: "direct",
+    category: "scraping",
     isAffiliate: true,
   },
   railway: {

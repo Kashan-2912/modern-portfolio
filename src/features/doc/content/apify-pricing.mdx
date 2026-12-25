@@ -1,0 +1,198 @@
+---
+title: "Apify Pricing in 2027: What You Will Really Pay"
+description: "Apify pricing explained with real examples: Free, Starter, Scale, and Business plans, cost per 1,000 results, compute units, and the add-ons that surprise people."
+image: /blogs/apify-pricing.jpg
+imageAlt: "Illustration of a receipt showing an Apify plan fee plus extra usage, next to the four plan prices"
+imageCaption: "Your Apify bill is the plan fee plus any usage above the amount the plan includes."
+category: guides
+createdAt: 2026-12-25
+updatedAt: 2026-12-25
+new: true
+---
+
+<Callout title="At a Glance">
+
+Apify has a **free plan with $5 of usage a month** and paid plans at **$19, $199, and $999 a month**. Each paid plan includes usage worth the same as its fee, and you pay extra only when you go over.
+
+- **Trying it out**: Free. $5 covers about 1,250 Google Maps places.
+- **Most small projects**: Starter, at $19 a month.
+- **About 40,000 Google Maps places or more a month**: Scale, at $199.
+- **Watch out for**: contact add-ons, which can cost 20 times more on the free plan.
+
+</Callout>
+
+I took the plan prices from Apify's pricing page and the per-result prices from Apify's public API in December 2026. To check your own numbers, use the [Apify pricing calculator](/tools/apify-cost-calculator).
+
+---
+
+## How much does Apify cost?
+
+| Plan | Monthly | Billed yearly | Usage included | Most extra usage allowed | Compute unit |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Free** | $0 | $0 | $5 | None | $0.20 |
+| **Starter** | $19 | $17/month | $19 | $100 | $0.20 |
+| **Scale** | $199 | $179/month | $199 | $1,000 | $0.16 |
+| **Business** | $999 | $899/month | $999 | $5,000 | $0.13 |
+
+Three rules explain almost every bill:
+
+1. **You pay the plan fee, plus usage above the included amount.** If you are on Starter and use $30, you pay $19 plus $11.
+2. **Unused usage does not roll over.** It expires at the end of each billing cycle.
+3. **Extra usage is off until you turn it on.** Apify pauses when your included usage runs out. On a paid plan, you can raise the limit in your billing settings.
+
+You can see the current numbers on <AffiliateLink id="apifyPricing" placement="plans_table">Apify's pricing page</AffiliateLink>.
+
+## Is Apify free?
+
+Yes. The free plan costs nothing, needs no credit card, and gives you $5 of usage every month. You can't buy more usage on it, so your scrapers stop when the $5 is gone.
+
+This is what $5 buys on the free plan, before any add-ons:
+
+| Actor | Free plan price per 1,000 | What $5 covers |
+| :--- | :--- | :--- |
+| Google Maps Scraper | $4.00 | 1,250 places |
+| Google Maps Reviews Scraper | $0.60 | About 8,300 reviews |
+| Instagram Scraper | $2.70 | About 1,850 results |
+| TikTok Scraper | $3.70 | About 1,350 results |
+| Amazon Product Scraper | $5.00 | 1,000 products |
+| Zillow Search Scraper | $2.30 | About 2,170 listings |
+
+That is enough to test a scraper on real data before you decide.
+
+---
+
+## The two ways Apify charges you
+
+Apify calls its ready-made tools **Actors**. Each one uses one of two pricing models, shown on its page in the <AffiliateLink id="apifyStore" placement="pricing_models">Apify Store</AffiliateLink>.
+
+### Pay per event
+
+You pay a fixed price for each thing the Actor does, such as one place, one post, or one product. Most of the popular Actors work this way, and the price usually includes the computing cost. A few add platform usage on top, so check the Actor's pricing tab.
+
+Higher plans pay less for the same result:
+
+| Price per 1,000 | Free | Starter | Scale | Business |
+| :--- | :--- | :--- | :--- | :--- |
+| Google Maps places | $4.00 | $3.00 | $2.00 | $1.50 |
+| Google Maps reviews | $0.60 | $0.45 | $0.40 | $0.30 |
+| Instagram results | $2.70 | $2.30 | $1.90 | $1.50 |
+| TikTok results | $3.70 | $3.00 | $2.30 | $1.70 |
+| Amazon products | $5.00 | $4.00 | $3.50 | $3.00 |
+| Google Search pages | $4.50 | $2.50 | $1.95 | $1.80 |
+
+### Pay per usage
+
+You pay for the computing power, proxies, and storage a run uses. Scrapers you write yourself are billed this way, and so are some free Actors such as Website Content Crawler.
+
+The main cost is the **compute unit**: 1 GB of memory used for 1 hour. A run with 4 GB of memory for 15 minutes is one compute unit, which costs $0.20 on Free and Starter.
+
+Residential proxies are separate, at $8/GB on Free and Starter, $7.50/GB on Scale, and $7/GB on Business. On sites that need them, proxies can cost more than the computing.
+
+Apify estimates that Website Content Crawler costs about $0.20 per 1,000 pages with simple requests, and $0.50 to $5 per 1,000 pages with a full browser. Turn the browser off whenever the site works without it.
+
+---
+
+## What does a real job cost?
+
+These examples use Google Maps Scraper on monthly billing, without add-ons:
+
+| Places per month | Cheapest plan | Monthly total |
+| :--- | :--- | :--- |
+| 1,000 | Free | $0 |
+| 5,000 | Starter | $19 |
+| 10,000 | Starter | $30 |
+| 25,000 | Starter | $75 |
+| 50,000 | Scale | $199 |
+| 100,000 | Scale | $200 |
+| 250,000 | Scale | $500 |
+| 500,000 | Business | $999 |
+
+Look at 50,000 and 100,000 places: the total is almost the same. Once you are on Scale, use the full $199, because whatever is left expires.
+
+You reach the Starter limit at about 39,600 places. After that you need Scale, even though you may not use all of it.
+
+<AffiliateLink glow id="apifySignup" placement="after_examples">Try Apify's free plan</AffiliateLink>
+
+---
+
+## Add-ons that cost far more on the free plan
+
+Some add-ons have a very high price on the free plan and a normal one on paid plans. These are the prices for Google Maps Scraper:
+
+| Add-on, per 1,000 | Free | Starter | Difference |
+| :--- | :--- | :--- | :--- |
+| Business leads enrichment | $100 | $5 | 20 times more |
+| Email verification | $100 | $4 | 25 times more |
+| Social profile enrichment | $100 | $8 | 12.5 times more |
+| Company contacts enrichment | $2 | $2 | Same |
+
+On the free plan, 50 enriched leads use up your whole $5. If you need names and emails, test with a handful of records and then move to Starter.
+
+Filters also cost extra. On Google Maps Scraper each filter adds $1 per 1,000 places on Free and Starter, so collecting everything and filtering it yourself can be cheaper.
+
+## How to keep your Apify bill low
+
+- **Run a small test first.** Collect 10 to 50 results, open the run in Apify Console, and multiply its cost by your real volume.
+- **Set a maximum charge for each run.** The run stops when it reaches that amount.
+- **Set a result limit.** Many large bills come from a search that matched more pages than expected.
+- **Turn off add-ons you don't need.** Details, images, and reviews are billed separately.
+- **Run less often.** A weekly price check costs about a seventh of a daily one.
+- **Leave your usage limit low.** Raise it only when a job needs it.
+
+## Apify discounts
+
+- **Yearly billing**: 10% off every paid plan.
+- **Students**: 50% off Starter, Scale, and Business.
+- **Startups**: 30% off Scale.
+- **Nonprofits**: Apify offers a discount on request.
+- **Creator plan**: $1 a month for people who build Actors, with $500 of usage for the first six months. It limits which Store Actors you can run.
+
+I couldn't find a promo code published by Apify itself. Treat codes on coupon sites with caution.
+
+---
+
+## Is Apify worth the price?
+
+**It is usually worth it when** you need data from a popular site and don't want to build and fix a scraper. At 10,000 Google Maps places for $30, your own time would normally cost more.
+
+**It is usually not worth it when** you scrape one simple site at high volume. A scraper you host yourself with [low-cost proxies](/blog/oxylabs-vs-iproyal-vs-smartproxy-web-scraping-ai-agents) will cost less, as long as you can maintain it.
+
+If you are still deciding, read [what Apify is and who it suits](/blog/what-is-apify) or compare the [best Apify alternatives](/blog/apify-alternatives).
+
+---
+
+## Frequently Asked Questions
+
+### How much does Apify cost per month?
+
+Apify costs $0 on the free plan, $19 on Starter, $199 on Scale, and $999 on Business. Paid plans include usage worth the same as the fee, and you pay extra if you go over it.
+
+### Is Apify free to use?
+
+Yes. The free plan gives you $5 of usage each month without a credit card. You can't add more usage to the free plan, so Actors stop once the $5 is used.
+
+### What is an Apify compute unit?
+
+A compute unit is 1 GB of memory used for 1 hour. Running 4 GB of memory for 15 minutes also equals one compute unit. It costs $0.20 on Free and Starter, $0.16 on Scale, and $0.13 on Business.
+
+### Do unused Apify credits roll over?
+
+No. The usage included in your plan expires at the end of each billing cycle.
+
+### What happens when I run out of Apify credits?
+
+Apify pauses your Actors. On the free plan you wait for the next month or upgrade. On a paid plan you can raise your usage limit and pay for the extra usage.
+
+### How much does the Apify Google Maps scraper cost?
+
+It costs $4 per 1,000 places on Free, $3 on Starter, $2 on Scale, and $1.50 on Business. Reviews, images, filters, and contact details cost extra.
+
+### Is Apify cheaper than building my own scraper?
+
+For small and medium jobs on popular sites, usually yes, because you skip the development and repair work. For one simple site at high volume, your own scraper is usually cheaper.
+
+<NewsletterCallout
+  context="I write about web scraping costs, AI agents, and technical SEO in The Art of Visibility."
+  serviceNote="Need help choosing between Apify, an API, and a custom scraper?"
+  serviceSlug="blog-apify-pricing"
+/>

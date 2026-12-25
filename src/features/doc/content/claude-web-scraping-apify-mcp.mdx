@@ -1,0 +1,239 @@
+---
+title: "Claude Web Scraping: How to Connect Apify MCP"
+description: "Connect Apify to Claude.ai, Claude Desktop, or Claude Code step by step, then scrape with plain prompts. Includes costs, spending caps, and fixes for common errors."
+image: /blogs/claude-web-scraping-apify-mcp.jpg
+imageAlt: "Illustration of a chat message asking for a list of cafes, connected by a cable to a table of results"
+imageCaption: "Claude picks the tool, Apify runs it, and the results come back to your chat."
+category: AI engineering
+createdAt: 2026-12-25
+updatedAt: 2026-12-25
+new: true
+---
+
+<Callout title="At a Glance">
+
+To scrape websites with Claude, connect it to **Apify's MCP server** at `https://mcp.apify.com`. Claude can then find a scraper, run it, and read the results in your chat.
+
+- **Claude.ai and Claude Desktop**: open **Customize > Connectors**, search for Apify, and add the plugin.
+- **Claude Code**: run `/plugin install apify`.
+- **Cost**: Apify's free plan includes $5 of usage a month. Each run uses Apify credit as well as your Claude usage.
+- **First thing to do**: tell Claude the most it may spend on each run.
+
+</Callout>
+
+The steps below follow [Apify's Claude guide](https://docs.apify.com/integrations/claude-ai) as of December 2026. The no-account test near the end was run on December 25, 2026.
+
+---
+
+## Can Claude scrape websites by itself?
+
+Only in a small way. Claude can search the web and read some pages, which is enough for a few articles or one product page.
+
+It is a poor fit for collecting hundreds of rows. Some sites block it, some pages load their data with JavaScript, and long pages fill up the chat. A scraper does that work outside the chat and hands Claude a clean table.
+
+| Job | Claude alone | Claude with Apify |
+| :--- | :--- | :--- |
+| Summarize one article | Good | Not needed |
+| Compare three pricing pages | Usually fine | Not needed |
+| List 200 cafes with phone numbers | Poor | Good |
+| Collect 1,000 product reviews | Poor | Good |
+| Repeat the same job every week | Poor | Good, with a schedule |
+
+## What is the Apify MCP server?
+
+MCP (Model Context Protocol) is a standard way to give an AI app new tools. The <AffiliateLink id="apifyMcp" placement="what_is_mcp">Apify MCP server</AffiliateLink> gives Claude access to Actors, which are Apify's ready-made scrapers. If they are new to you, start with [what Apify is](/blog/what-is-apify).
+
+---
+
+## How to connect Apify to Claude.ai
+
+You need a Claude account and a <AffiliateLink id="apifySignup" placement="claude_ai_steps">free Apify account</AffiliateLink>.
+
+<Steps>
+
+<Step>Open the connector list</Step>
+
+In Claude.ai, open **Customize**, then **Connectors**. Go to the **Discover** tab and search for **Apify**.
+
+<Step>Add the plugin</Step>
+
+Choose the entry labeled **Plugin** and select **Add**. The one labeled **Desktop extension** works only in the desktop app.
+
+<Step>Connect your account</Step>
+
+Open the plugin's **Connectors** tab, select **Connect**, then **Continue**, and then **Add**. Sign in to Apify and select **Allow access**.
+
+<Step>Check the address before you allow it</Step>
+
+The permission page may warn that the app is not verified. Apify says this is expected. Make sure the redirect address is `https://claude.ai/api/mcp/auth_callback`.
+
+<Step>Test it</Step>
+
+Start a new chat and type: "Search for web scraping Actors on Apify." Claude should list some Actors.
+
+</Steps>
+
+**Prefer to add it by hand?** In **Customize > Connectors**, select **Add**, then **Add custom connector**. Name it Apify and enter `https://mcp.apify.com`. On Team and Enterprise plans, only an owner can do this.
+
+## How to connect Apify to Claude Desktop
+
+The steps are the same as for Claude.ai. The plugin and the custom connector both use Apify's hosted server, so there is nothing to install.
+
+There is also a separate Apify desktop extension. Apify recommends the plugin or connector instead, because the extension can fall back to an older version and stop loading its tools.
+
+## How to connect Apify to Claude Code
+
+Run this inside Claude Code:
+
+```text
+/plugin install apify
+```
+
+If it can't find the plugin, add Apify's plugin source first:
+
+```text
+/plugin marketplace add apify/apify-claude-code-plugin
+/plugin install apify@apify
+```
+
+Then sign in:
+
+1. Type `/mcp` and select **plugin:apify:apify**.
+2. Select **Enable**, open it again, and select **Authenticate**.
+3. Select **Allow access** in the browser tab that opens.
+
+If you only want the MCP server without the plugin's extra skills, run this in your terminal and then sign in with `/mcp`:
+
+```bash
+claude mcp add --transport http apify https://mcp.apify.com
+```
+
+On a server with no browser, set your token as `APIFY_TOKEN` before you start Claude Code. Keep it out of your code and your prompts.
+
+---
+
+## Prompts you can copy
+
+Say what you want, how many results, which fields, and the most you will spend.
+
+**Local business list**
+
+```text
+Use Apify to find 50 coffee shops in Austin, Texas.
+Return name, address, phone, website, rating, and review count.
+Do not turn on paid add-ons. Spend at most $1.
+Show me the Actor and its price before you run it.
+```
+
+**Review summary**
+
+```text
+Get the 200 newest Google reviews for this place: [paste the Maps link].
+Spend at most $1. Group the complaints by topic and quote one example for each.
+```
+
+**Content for a chatbot**
+
+```text
+Crawl https://docs.example.com with Apify, up to 100 pages.
+Use simple HTTP requests, not a browser, if the pages work without JavaScript.
+Tell me which pages were empty or failed.
+```
+
+Asking to see the Actor and its price first is the most useful habit. It stops Claude from choosing an expensive one without telling you.
+
+---
+
+## How much does it cost?
+
+You pay for two things: your Claude plan and your Apify usage. These are Apify's free plan prices without add-ons:
+
+| Job | Apify cost |
+| :--- | :--- |
+| 50 Google Maps places | About $0.20 |
+| 200 Google Maps reviews | About $0.12 |
+| 500 Instagram results | About $1.35 |
+| 1,000 Google Maps places | About $4.00 |
+
+The free plan stops at $5 a month, so it is a safe place to learn. Be careful with contact enrichment. It costs $100 per 1,000 leads on the free plan and $5 on the $19 plan. The [Apify pricing guide](/blog/apify-pricing) explains why, and the [calculator](/tools/apify-cost-calculator) covers bigger jobs.
+
+## How to stop Claude from overspending
+
+- **Give every run a limit.** Runs accept a setting called `maxTotalChargeUsd`. Write "set maxTotalChargeUsd to 1" in your prompt.
+- **Keep approval on.** In Claude's tool permissions, choose **Ask first** for tools that start runs.
+- **Limit the tools.** You can allow only the Actors you use by adding them to the server address:
+
+```text
+https://mcp.apify.com?tools=compass/crawler-google-places,apify/instagram-scraper
+```
+
+This replaces the default tools, so list everything you need. In Claude.ai you can't edit a custom connector, so remove it and add it again with the new address.
+
+## Try it without an Apify account
+
+You can search Apify's catalog without signing in, as long as you ask only for the read-only tools:
+
+```text
+https://mcp.apify.com?tools=search-actors,fetch-actor-details,search-apify-docs,fetch-apify-docs
+```
+
+In my test, this address connected without a token and offered exactly those four tools. A search for "google maps" returned Google Maps Scraper first, with its price, rating, and number of users. The plain address, `https://mcp.apify.com`, refused the connection without a token.
+
+So you can compare Actors and prices for free, and create an account only when you want to run one.
+
+---
+
+## Common problems and fixes
+
+| Problem | Fix |
+| :--- | :--- |
+| Claude doesn't see any Apify tools | Select **+** in the chat, open **Connectors**, and turn Apify on |
+| "Unauthorized" or "Invalid token" | Remove the connector, add it again, and sign in |
+| Wrong Apify account | Choose **Wrong account?** on the permission page |
+| Claude says the run finished but shows no data | Ask it to read the items from the run's dataset |
+| An Actor asks for approval | Open the link Claude gives you, approve it in Apify, and ask Claude to run it again |
+| A long run seems stuck | Check it in Apify Console. It may still be running |
+| Tools disappear in Claude Desktop | Update and restart the app, then add the connector again |
+
+## Stay safe
+
+- **Treat scraped text as untrusted.** A web page can contain hidden instructions written for AI tools. Read what Claude plans to do before you approve it.
+- **Disconnect when you finish.** You can remove access in Apify Console under **Settings > Integrations**.
+- **Limit personal data.** You are responsible for what you collect, even when an AI collects it for you.
+- **Protect your account.** Apify had a [large security breach in November 2026](/blog/what-is-apify#is-apify-safe), so use a unique password and two-factor login.
+
+If you are building your own app and not using a chat, see [how to build an AI agent with Next.js and n8n](/blog/building-autonomous-ai-agents-nextjs-n8n) or the [best web scraping APIs](/blog/best-web-scraping-api).
+
+---
+
+## Frequently Asked Questions
+
+### Can Claude scrape a website?
+
+Claude can read some single pages by itself. To collect many rows, or data from sites that load with JavaScript, connect it to a scraping tool such as Apify through MCP.
+
+### How do I connect Apify to Claude?
+
+In Claude.ai, open Customize, then Connectors, search for Apify, and add the plugin. Then select Connect and sign in to Apify. In Claude Code, run /plugin install apify and sign in through /mcp.
+
+### What is the Apify MCP server URL?
+
+The address is https://mcp.apify.com. You sign in with your Apify account the first time you connect.
+
+### Is the Apify MCP server free?
+
+Connecting is free. Running Actors uses your Apify credit, and the free plan includes $5 of usage a month.
+
+### Do I need an Apify API token for Claude?
+
+Usually not. Claude.ai, Claude Desktop, and Claude Code can all sign in through your browser. You need a token only for a setup without a browser.
+
+### Which is better for Claude, Apify or Firecrawl?
+
+Use Apify for data from specific sites, such as Google Maps, Instagram, or Amazon. Use Firecrawl when you want clean text from ordinary web pages. You can connect both.
+
+<NewsletterCallout
+  context="I write about AI agents, MCP tools, and technical SEO in The Art of Visibility."
+  serviceNote="Want an AI agent that collects and uses live web data?"
+  serviceSlug="blog-claude-apify-mcp"
+/>

@@ -72,6 +72,12 @@ const MENU_LINKS: CommandLinkItem[] = [
     icon: CalculatorIcon,
   },
   {
+    title: "Apify pricing calculator (2027)",
+    href: "/tools/apify-cost-calculator",
+    icon: CalculatorIcon,
+    keywords: ["tools", "Apify", "Actor", "web scraping", "compute units"],
+  },
+  {
     title: "Newsletter platform cost calculator",
     href: "/tools/newsletter-cost-calculator",
     icon: CalculatorIcon,
